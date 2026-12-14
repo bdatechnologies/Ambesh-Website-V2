@@ -29,10 +29,10 @@ export const Route = createFileRoute("/admin/pages/insights")({
 // ─── EXACT 1:1 Default content matching the live insights.tsx ───────────────────
 const EXACT_DEFAULT_INSIGHTS_CONTENT = {
   hero: {
-    eyebrow: "Insights",
-    heading: "Systems, scaling, and *practical AI leverage.*",
+    eyebrow: "Insights & Ideas",
+    heading: "A Curious Mind.\n*A World of Possibilities.*",
     description:
-      "Essays, frameworks, and guides on how to simplify operations, reduce founder dependence, and install automated leverage.",
+      "My thoughts, discoveries and lessons from the world of AI, technology and entrepreneurship. Shared with the hope that something I learn helps you move forward.",
     search_placeholder: "Search articles...",
   },
   articles: {
@@ -41,7 +41,7 @@ const EXACT_DEFAULT_INSIGHTS_CONTENT = {
       "If every decision, client issue, and operational query flows through you, you haven't built a company - you've built a high-paying job. Here is how to step out of the loop.",
     art1_date: "July 12, 2026",
     art1_read_time: "6 min read",
-    art1_category: "Systems",
+    art1_category: "Entrepreneurship",
     art1_slug: "founder-dependency-trap",
     art1_url: "#",
 
@@ -50,7 +50,7 @@ const EXACT_DEFAULT_INSIGHTS_CONTENT = {
       "Most corporate AI implementations fail because leaders attempt to automate complex reasoning before stabilizing basic workflows. Let's look at the real opportunity.",
     art2_date: "June 28, 2026",
     art2_read_time: "8 min read",
-    art2_category: "AI & Tech",
+    art2_category: "Artificial Intelligence",
     art2_slug: "pragmatic-ai-use-cases",
     art2_url: "#",
 
@@ -59,7 +59,7 @@ const EXACT_DEFAULT_INSIGHTS_CONTENT = {
       "How to translate long-term goals into clear, department-level weekly actions that teams can execute autonomously without constant leadership check-ins.",
     art3_date: "May 15, 2026",
     art3_read_time: "5 min read",
-    art3_category: "Strategy",
+    art3_category: "Perspectives",
     art3_slug: "90-day-strategy-sprint",
     art3_url: "#",
 
@@ -68,18 +68,18 @@ const EXACT_DEFAULT_INSIGHTS_CONTENT = {
       "SOPs languish in shared drives because they are written like compliance manuals. Here is a framework for creating action-oriented guides that drive consistency.",
     art4_date: "April 02, 2026",
     art4_read_time: "7 min read",
-    art4_category: "Systems",
+    art4_category: "Automation",
     art4_slug: "writing-useful-sops",
     art4_url: "#",
   },
   newsletter: {
-    eyebrow: "Newsletter",
-    heading: "Get systems advice directly in your *inbox.*",
+    eyebrow: "AI with Ambesh",
+    heading: "The World Is Changing.\n*Never Stop Learning.*",
     description:
-      "Every fortnight, I share practical SOP templates, automation ideas, and AI prompts that founders are using to scale operations and reclaim their time.",
-    email_placeholder: "Enter your email address",
-    btn_text: "Join Private Letter",
-    disclaimer: "Zero spam. Unsubscribe in a single click.",
+      "I share what I'm discovering, experimenting with and learning about AI. My hope is that it helps you discover new possibilities of your own.",
+    email_placeholder: "Your email address",
+    btn_text: "Join the Newsletter",
+    disclaimer: "Free to join. Unsubscribe anytime.",
     recipient_email: "hello@ambesh.com",
   },
 };
@@ -528,10 +528,10 @@ function InsightsPageEditor() {
                         <div className="space-y-6">
                           <div className="grid gap-6 sm:grid-cols-2">
                             {[
-                              { num: 1, defaultCat: "Systems" },
-                              { num: 2, defaultCat: "AI & Tech" },
-                              { num: 3, defaultCat: "Strategy" },
-                              { num: 4, defaultCat: "Systems" },
+                              { num: 1, defaultCat: "Entrepreneurship" },
+                              { num: 2, defaultCat: "Artificial Intelligence" },
+                              { num: 3, defaultCat: "Perspectives" },
+                              { num: 4, defaultCat: "Automation" },
                             ].map((art) => {
                               const tKey = `art${art.num}_title`;
                               const eKey = `art${art.num}_excerpt`;
@@ -550,15 +550,16 @@ function InsightsPageEditor() {
                                       <FileText className="h-3.5 w-3.5" />
                                       Article #{art.num}
                                     </span>
-                                    <div className="w-36">
+                                    <div className="w-44">
                                       <select
                                         value={secContent[cKey] || art.defaultCat}
                                         onChange={(e) => updateField("articles", cKey, e.target.value)}
                                         className="w-full rounded-lg border border-white/10 bg-slate-900 px-2.5 py-1.5 text-xs text-white focus:outline-none"
                                       >
-                                        <option value="Systems">Systems</option>
-                                        <option value="AI & Tech">AI & Tech</option>
-                                        <option value="Strategy">Strategy</option>
+                                        <option value="Artificial Intelligence">Artificial Intelligence</option>
+                                        <option value="Automation">Automation</option>
+                                        <option value="Entrepreneurship">Entrepreneurship</option>
+                                        <option value="Perspectives">Perspectives</option>
                                       </select>
                                     </div>
                                   </div>

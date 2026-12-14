@@ -52,7 +52,14 @@ export function Marquee({
         style={{ animation: `marquee ${speed}s linear infinite${reverse ? " reverse" : ""}` }}
       >
         {[...items, ...items].map((item, i) => (
-          <div key={i} className={itemClassName} aria-hidden={i >= items.length || undefined}>
+          <div
+            key={i}
+            className={itemClassName}
+            // The second copy only exists for the seamless loop: hide it from
+            // assistive tech and keep its links out of the tab order.
+            aria-hidden={i >= items.length || undefined}
+            inert={i >= items.length || undefined}
+          >
             {item}
           </div>
         ))}

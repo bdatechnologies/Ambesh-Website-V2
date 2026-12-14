@@ -44,22 +44,22 @@ const ASK_AI: { name: string; href: string; icon: ReactNode }[] = [
   {
     name: "ChatGPT",
     href: `https://chatgpt.com/?q=${q}`,
-    icon: <img src="/ai-logos/chatgpt.png" alt="" className="h-full w-full object-contain dark:invert" />,
+    icon: <img src="/ai-logos/chatgpt.png" alt="" loading="lazy" className="h-full w-full object-contain dark:invert" />,
   },
   {
     name: "Perplexity",
     href: `https://www.perplexity.ai/search?q=${q}`,
-    icon: <img src="/ai-logos/perplexity.svg" alt="" className="h-full w-full object-contain" />,
+    icon: <img src="/ai-logos/perplexity.svg" alt="" loading="lazy" className="h-full w-full object-contain" />,
   },
   {
     name: "Claude",
     href: `https://claude.ai/new?q=${q}`,
-    icon: <img src="/ai-logos/claude.svg" alt="" className="h-full w-full object-contain" />,
+    icon: <img src="/ai-logos/claude.svg" alt="" loading="lazy" className="h-full w-full object-contain" />,
   },
   {
     name: "Gemini",
     href: "https://gemini.google.com/app",
-    icon: <img src="/ai-logos/gemini.svg" alt="" className="h-full w-full object-contain" />,
+    icon: <img src="/ai-logos/gemini.svg" alt="" loading="lazy" className="h-full w-full object-contain" />,
   },
 ];
 
@@ -84,7 +84,7 @@ export function SiteFooter() {
             <div className="flex flex-col md:border-r md:border-rule md:pr-12 md:pt-[42px]">
               <div className="flex h-10 items-center gap-3">
                 <img
-                  src="/atlogo-blue.png"
+                  src="/atlogo-blue.webp"
                   alt="Ambesh Kumar Tiwari logo"
                   className="h-10 w-10 shrink-0 rounded-lg object-contain"
                 />

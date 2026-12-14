@@ -9,6 +9,7 @@ const PAGES: { path: string; priority: string; changefreq: string }[] = [
   { path: "/book", priority: "0.8", changefreq: "monthly" },
   { path: "/wall-of-love", priority: "0.7", changefreq: "weekly" },
   { path: "/ventures", priority: "0.7", changefreq: "monthly" },
+  { path: "/insights", priority: "0.7", changefreq: "weekly" },
   { path: "/podcast", priority: "0.7", changefreq: "weekly" },
   { path: "/contact", priority: "0.7", changefreq: "yearly" },
   { path: "/privacy", priority: "0.3", changefreq: "yearly" },

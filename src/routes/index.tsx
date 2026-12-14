@@ -85,6 +85,11 @@ const heroStats = [
   { v: "9.5/10", l: "Average session rating", icon: Star },
 ];
 
+// Responsive WebP versions of the hero portrait (the page's LCP image).
+const HERO_SRCSET =
+  "/ambesh-hero-cutout-400.webp 400w, /ambesh-hero-cutout-640.webp 640w, /ambesh-hero-cutout-940.webp 940w";
+const HERO_SIZES = "(min-width: 1024px) 480px, 90vw";
+
 const HERO_AI_LOGOS = [
   { name: "Meta AI", src: "/logos/ai/meta.svg", pos: "left-[4%] top-[12%]", anim: "animate-float-2" },
   { name: "Gemini", src: "/logos/ai/gemini.svg", pos: "left-[20%] top-[-1%]", anim: "animate-float-3" },
@@ -94,13 +99,13 @@ const HERO_AI_LOGOS = [
 ];
 
 const proofLogos = [
-  { name: "Forbes India", src: "/logos/forbes-india.svg", className: "h-5 sm:h-8" },
-  { name: "Mid-day", src: "/logos/mid-day.png", className: "h-5 sm:h-8" },
-  { name: "Disrupt", src: "/logos/disrupt.png", className: "h-10 sm:h-14" },
-  { name: "Navbharat Times", src: "/logos/navbharat-times.png", className: "h-5 sm:h-8" },
-  { name: "Dailyhunt", src: "/logos/dailyhunt-full.png", className: "h-8 sm:h-16" },
-  { name: "Thrive Global", src: "/logos/thrive-global.svg", className: "h-4 sm:h-6" },
-  { name: "NewsTrack", src: "/logos/newstrack.jpg", className: "h-5 sm:h-8", solid: true },
+  { name: "Forbes India", src: "/logos/forbes-india.svg", width: 367, height: 100, className: "h-5 sm:h-8" },
+  { name: "Mid-day", src: "/logos/mid-day.png", width: 600, height: 136, className: "h-5 sm:h-8" },
+  { name: "Disrupt", src: "/logos/disrupt.png", width: 300, height: 150, className: "h-10 sm:h-14" },
+  { name: "Navbharat Times", src: "/logos/navbharat-times.png", width: 366, height: 149, className: "h-5 sm:h-8" },
+  { name: "Dailyhunt", src: "/logos/dailyhunt-full.png", width: 300, height: 150, className: "h-8 sm:h-16" },
+  { name: "Thrive Global", src: "/logos/thrive-global.svg", width: 303, height: 32, className: "h-4 sm:h-6" },
+  { name: "NewsTrack", src: "/logos/newstrack.jpg", width: 190, height: 90, className: "h-5 sm:h-8", solid: true },
 ];
 
 const beliefs = [
@@ -311,7 +316,12 @@ function HomePage() {
                     </div>
                   ))}
                   <img
-                    src="/ambesh-hero-cutout.png"
+                    src="/ambesh-hero-cutout-640.webp"
+                    srcSet={HERO_SRCSET}
+                    sizes={HERO_SIZES}
+                    width={940}
+                    height={1100}
+                    decoding="async"
                     alt="Ambesh Kumar Tiwari"
                     className="absolute bottom-0 left-1/2 h-[97%] w-auto max-w-none -translate-x-1/2 origin-bottom drop-shadow-[0_20px_30px_rgba(15,23,42,0.35)] transition-transform duration-700 ease-out group-hover:scale-[1.03] [mask-image:linear-gradient(to_bottom,black_88%,transparent)]"
                     loading="eager"
@@ -376,6 +386,8 @@ function HomePage() {
                 <img
                   key={l.name}
                   src={l.src}
+                  width={l.width}
+                  height={l.height}
                   alt={l.name}
                   title={l.name}
                   className={`${l.className} w-auto object-contain opacity-80 ${l.solid ? "featured-logo-solid" : "featured-logo"}`}
@@ -469,7 +481,7 @@ function HomePage() {
                 title: cms.howIHelp?.card1_title || "Build.",
                 eyebrow: cms.howIHelp?.card1_eyebrow || "AI Solutions & Automation",
                 desc: cms.howIHelp?.card1_desc || "I build AI products and intelligent systems that simplify work and unlock new possibilities for businesses.",
-                image: "/service-os.jpg",
+                image: "/service-os.webp",
                 href: "/work",
                 cta: "Explore My Work",
               },
@@ -478,7 +490,7 @@ function HomePage() {
                 title: cms.howIHelp?.card2_title || "Advise.",
                 eyebrow: cms.howIHelp?.card2_eyebrow || "AI Strategy & Adoption",
                 desc: cms.howIHelp?.card2_desc || "I help business leaders identify AI opportunities, make informed decisions and move from exploration to implementation.",
-                image: "/service-transformation.jpg",
+                image: "/service-transformation.webp",
                 href: "/contact",
                 search: { service: "strategy" },
                 cta: "Work With Me",
@@ -488,7 +500,7 @@ function HomePage() {
                 title: cms.howIHelp?.card3_title || "Educate.",
                 eyebrow: cms.howIHelp?.card3_eyebrow || "AI Training & Speaking",
                 desc: cms.howIHelp?.card3_desc || "I help teams and professionals understand AI, develop practical skills and confidently apply them in everyday work.",
-                image: "/service-ai-training.jpg",
+                image: "/service-ai-training.webp",
                 href: "https://bdatechnologies.com/ai-training",
                 cta: "Explore Training",
               },
@@ -749,37 +761,37 @@ function HomePage() {
               {
                 title: "Landmark Group, Dubai",
                 desc: "Practical AI & automation training for retail operations teams.",
-                image: "/training/landmark-group-dubai.jpg",
+                image: "/training/landmark-group-dubai.webp",
                 href: "/work",
               },
               {
                 title: "TATA Digital",
                 desc: "AI consulting & training program for cross-functional digital teams.",
-                image: "/service-transformation.jpg",
+                image: "/service-transformation.webp",
                 href: "/work",
               },
               {
                 title: "NICASA of NIRC of ICAI",
                 desc: "AI training for finance professionals across ICAI chapters.",
-                image: "/training/icai-nirc-new-delhi.jpg",
+                image: "/training/icai-nirc-new-delhi.webp",
                 href: "/work",
               },
               {
                 title: "Ministry of Finance, Tanzania",
                 desc: "AI awareness & practical use program for government officials.",
-                image: "/training/ministry-of-finance-tanzania.jpg",
+                image: "/training/ministry-of-finance-tanzania.webp",
                 href: "/work",
               },
               {
                 title: "Future Engagements",
                 desc: "New case studies and training programs are added regularly.",
-                image: "/service-os.jpg",
+                image: "/service-os.webp",
                 href: "/work",
               },
               {
                 title: "Recent Workshops",
                 desc: "Fresh AI workshops and consulting across emerging industries.",
-                image: "/service-ai-training.jpg",
+                image: "/service-ai-training.webp",
                 href: "/work",
               },
             ]}

@@ -10,7 +10,7 @@ const nav: NavLink[] = [
   { label: "Ventures", to: "/ventures" },
   { label: "Book", to: "/book" },
   { label: "Podcast", to: "/podcast" },
-  { label: "Blog", to: "/insights" },
+  { label: "Insights", to: "/insights" },
 ];
 
 const pillBase =
@@ -69,7 +69,7 @@ export function SiteHeader() {
         <div className="flex items-center justify-between">
           <Link to="/" onClick={() => setOpen(false)} className="group flex items-center gap-2.5">
             <img
-              src="/atlogo-blue.png"
+              src="/atlogo-blue.webp"
               alt="Ambesh Kumar Tiwari logo"
               className={`h-9 w-9 shrink-0 rounded-lg object-contain transition-transform duration-500 group-hover:scale-105 ${scrolled ? "scale-85" : "scale-100"
                 }`}

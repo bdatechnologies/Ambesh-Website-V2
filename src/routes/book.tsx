@@ -70,13 +70,13 @@ export const Route = createFileRoute("/book")({
 });
 
 const pressLogos = [
-  { name: "Forbes India", src: "/logos/forbes-india.svg", className: "h-5 sm:h-8" },
-  { name: "Mid-day", src: "/logos/mid-day.png", className: "h-5 sm:h-8" },
-  { name: "Disrupt", src: "/logos/disrupt.png", className: "h-10 sm:h-14" },
-  { name: "Navbharat Times", src: "/logos/navbharat-times.png", className: "h-5 sm:h-8" },
-  { name: "Dailyhunt", src: "/logos/dailyhunt-full.png", className: "h-8 sm:h-16" },
-  { name: "Thrive Global", src: "/logos/thrive-global.svg", className: "h-4 sm:h-6" },
-  { name: "NewsTrack", src: "/logos/newstrack.jpg", className: "h-5 sm:h-8", solid: true },
+  { name: "Forbes India", src: "/logos/forbes-india.svg", width: 367, height: 100, className: "h-5 sm:h-8" },
+  { name: "Mid-day", src: "/logos/mid-day.png", width: 600, height: 136, className: "h-5 sm:h-8" },
+  { name: "Disrupt", src: "/logos/disrupt.png", width: 300, height: 150, className: "h-10 sm:h-14" },
+  { name: "Navbharat Times", src: "/logos/navbharat-times.png", width: 366, height: 149, className: "h-5 sm:h-8" },
+  { name: "Dailyhunt", src: "/logos/dailyhunt-full.png", width: 300, height: 150, className: "h-8 sm:h-16" },
+  { name: "Thrive Global", src: "/logos/thrive-global.svg", width: 303, height: 32, className: "h-4 sm:h-6" },
+  { name: "NewsTrack", src: "/logos/newstrack.jpg", width: 190, height: 90, className: "h-5 sm:h-8", solid: true },
 ];
 
 function BookPage() {
@@ -268,6 +268,8 @@ function BookPage() {
                 <img
                   key={l.name}
                   src={l.src}
+                  width={l.width}
+                  height={l.height}
                   alt={l.name}
                   title={l.name}
                   className={`${l.className} w-auto object-contain opacity-80 ${l.solid ? "featured-logo-solid" : "featured-logo"}`}

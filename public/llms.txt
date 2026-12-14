@@ -6,13 +6,21 @@ Ambesh Kumar Tiwari is based in Delhi, India. He works with founder-led business
 
 ## Pages
 
-- [Home](/): Business Systems Consultant, AI Trainer and founder of BDA Technologies. Helps founder-led businesses build clear systems and use AI in daily work.
+- [Home](/): Entrepreneur, author and AI educator. Helps businesses build better systems, empower people and make AI part of everyday work.
 - [About](/about): Background, story, beliefs and the three roles Ambesh plays as entrepreneur, builder and teacher.
-- [AI Training](/training): Practical AI training for leadership teams, departments and full teams. Formats, outcomes and organisations served.
-- [Clients](/clients): Selected AI training engagements and business systems implementation work.
+- [Ventures](/ventures): Companies and products Ambesh has built, including BDA Technologies, LinkAssist.ai, Automation School, HireAssist, TaskAssist, SalesAssist and AdsAssist.
+- [Insights](/insights): Essays and ideas on artificial intelligence, automation, entrepreneurship and perspectives.
 - [Book](/book): Accelerate with AI, a practical book on AI adoption for professionals and teams.
 - [Podcast](/podcast): Inspire with Ambesh, conversations with founders and operators building with systems and AI.
-- [Contact](/contact): Book a free 30-minute Business Systems Diagnostic.
+- [Wall of Love](/wall-of-love): Reviews from Google and from clients, students and readers.
+- [AI Training](/training): Practical AI training for leadership teams, departments and full teams.
+- [Contact](/contact): Get in touch about consulting, training, speaking or collaboration.
+
+## For AI agents
+
+- Every page above can be fetched as Markdown by sending the header `Accept: text/markdown`. Responses use `Content-Type: text/markdown` and `Vary: Accept`.
+- Pages that do not exist return HTTP 404 with a short Markdown body listing where to look next.
+- [XML sitemap](/sitemap.xml): Every public page with its last update.
 
 ## Optional
 

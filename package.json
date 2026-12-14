@@ -10,7 +10,9 @@
     "start": "node .output/server/index.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test": "node --test --experimental-strip-types --no-warnings \"src/**/*.test.ts\"",
+    "test:agents": "node --test scripts/agent-endpoints.test.mjs"
   },
   "dependencies": {
     "@cloudflare/vite-plugin": "^1.25.5",
