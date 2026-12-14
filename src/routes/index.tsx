@@ -273,7 +273,7 @@ function HomePage() {
                   <StrategyCallButton size="lg" label="Work With Me" className="w-full justify-center sm:w-auto" />
                   <Link
                     to="/work"
-                    className="group inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border border-rule px-8 sm:w-auto text-base font-semibold text-ink transition-all duration-300 hover:border-accent dark:text-white"
+                    className="group hidden h-14 w-full items-center justify-center gap-2 rounded-full border border-rule px-8 sm:inline-flex sm:w-auto text-base font-semibold text-ink transition-all duration-300 hover:border-accent dark:text-white"
                   >
                     Explore My Work
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
