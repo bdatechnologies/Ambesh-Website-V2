@@ -23,13 +23,14 @@ import { buildMeta, jsonLd, breadcrumbSchema, faqSchema, SITE_URL, PERSON_ID } f
 import { TrainingFaq, TRAINING_FAQS } from "@/components/TrainingFaq";
 import { TrainingTestimonials } from "@/components/TrainingTestimonials";
 import { TrainingIndustries } from "@/components/TrainingIndustries";
+import { EngagementGrid } from "@/components/EngagementGrid";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { usePageContent, mergeContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_TRAINING_CONTENT } from "@/lib/cms-defaults";
 import { RichHeading } from "@/components/RichHeading";
 
-export const Route = createFileRoute("/training")({
+export const Route = createFileRoute("/training/")({
   loader: async () => {
     return await getPageContent("training");
   },
@@ -91,15 +92,15 @@ export const Route = createFileRoute("/training")({
 
 /** Logo strip: only organisations from documented engagements, each linking to its record. */
 const TRUSTED_ORGS: { name: string; slug: string; logo?: string; w?: number; h?: number }[] = [
-  { name: "ICSI", slug: "icsi-ai-training", logo: "/logos/clients/icsi.png", w: 90, h: 62 },
-  { name: "Landmark Group", slug: "landmark-group-ai-training", logo: "/logos/landmark-group.png", w: 253, h: 78 },
-  { name: "Tata Digital", slug: "tata-digital-ai-curriculum", logo: "/logos/clients/tata-digital.png", w: 112, h: 71 },
-  { name: "Ministry of Finance, Tanzania", slug: "ministry-of-finance-tanzania-ai-training", logo: "/logos/tanzania-mof.png", w: 300, h: 297 },
-  { name: "Bank of Tanzania", slug: "bank-of-tanzania-ai-training" },
-  { name: "Bank of Sudan", slug: "bank-of-sudan-ai-training" },
-  { name: "IEEE", slug: "ieee-vizag-ai-session" },
-  { name: "IFERP", slug: "iferp-ai-training" },
-  { name: "Growth School", slug: "growth-school-gen-ai-b2b" },
+  { name: "ICSI", slug: "training-in-icsi", logo: "/logos/clients/icsi.png", w: 90, h: 62 },
+  { name: "Landmark Group", slug: "training-in-landmark-group", logo: "/logos/landmark-group.png", w: 253, h: 78 },
+  { name: "Tata Digital", slug: "training-in-tata-digital", logo: "/logos/clients/tata-digital.png", w: 112, h: 71 },
+  { name: "Ministry of Finance, Tanzania", slug: "training-in-ministry-of-finance-tanzania", logo: "/logos/tanzania-mof.png", w: 300, h: 297 },
+  { name: "Bank of Tanzania", slug: "training-in-bank-of-tanzania" },
+  { name: "Bank of Sudan", slug: "training-in-bank-of-sudan" },
+  { name: "IEEE", slug: "training-in-ieee" },
+  { name: "IFERP", slug: "training-in-iferp" },
+  { name: "Growth School", slug: "training-in-growth-school" },
 ];
 
 function parseStat(
@@ -181,19 +182,6 @@ function TrainingPage() {
       .filter((x) => x.title);
   }, [cms.beyond]);
 
-  // Dynamic Engagements
-  const engagementsList = useMemo(() => {
-    const e = cms.engagements as Record<string, string>;
-    return [1, 2, 3]
-      .map((n) => ({
-        name: e[`e${n}_name`],
-        location: e[`e${n}_location`],
-        format: e[`e${n}_format`],
-        image: e[`e${n}_image`],
-        link: e[`e${n}_link`],
-      }))
-      .filter((x) => x.name);
-  }, [cms.engagements]);
 
   return (
     <div className="relative w-full bg-canvas min-h-screen" style={{ backgroundImage: "none" }}>
@@ -295,7 +283,7 @@ function TrainingPage() {
             {TRUSTED_ORGS.map((o) => (
               <li key={o.name}>
                 <Link
-                  to="/work/$slug"
+                  to="/training/$slug"
                   params={{ slug: o.slug }}
                   title={o.name}
                   className="flex h-12 items-center opacity-75 grayscale transition hover:opacity-100 hover:grayscale-0"
@@ -494,8 +482,11 @@ function TrainingPage() {
         </div>
       </section>
 
-      {/* NAMED ENGAGEMENTS */}
-      <section className="relative isolate overflow-hidden bg-premium-side-gradient py-14 md:py-24 lg:py-32">
+      {/* ENGAGEMENTS (all nine documented engagements) */}
+      <section
+        id="engagements"
+        className="relative isolate scroll-mt-24 overflow-hidden bg-premium-side-gradient py-14 md:py-24 lg:py-32"
+      >
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
           x={50}
@@ -516,61 +507,7 @@ function TrainingPage() {
             </h2>
           </Reveal>
 
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {engagementsList.map((e, i) => (
-              <Reveal key={e.name} delay={60 + i * 80}>
-                <article className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-rule bg-white shadow-soft transition-transform duration-300 hover:-translate-y-1 dark:bg-white/5">
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    {e.image ? (
-                      <img
-                        src={e.image}
-                        alt={`AI workshop participants with Ambesh Kumar Tiwari at ${e.name}, ${e.location}`}
-                        loading="lazy"
-                        decoding="async"
-                        width={900}
-                        height={675}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1b2470] via-[#2a3aa8] to-[#3b4fd8]">
-                        <span className="font-display text-5xl font-extrabold tracking-tight text-white/90">
-                          {e.name}
-                        </span>
-                      </div>
-                    )}
-                    <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink shadow-soft backdrop-blur">
-                      <MapPin className="h-3.5 w-3.5 text-accent" />
-                      {e.location}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-ink">
-                      {e.name}
-                    </h3>
-                    <p className="mt-2 text-[15px] text-ink-soft">{e.format}</p>
-                    {e.link && (
-                      <a
-                        href={e.link}
-                        className="group/cta mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-ink transition-colors hover:text-accent"
-                      >
-                        {cms.engagements.cta_text}
-                        <ArrowRight className="h-4 w-4 transition-transform group-hover/cta:translate-x-1" />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-          <Reveal>
-            <Link
-              to="/work"
-              className="group mt-10 inline-flex items-center gap-2 text-base font-semibold text-ink underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent"
-            >
-              Explore all nine documented engagements
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </Reveal>
+          <EngagementGrid />
         </div>
       </section>
 

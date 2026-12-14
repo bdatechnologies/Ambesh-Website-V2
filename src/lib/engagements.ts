@@ -1,5 +1,5 @@
 /**
- * AI training engagement library (/work).
+ * AI training engagements, shown on /training and at /training/{slug}.
  *
  * Public copy only. Internal verification notes and evidence checklists are
  * deliberately NOT stored here: this file ships in the site bundle, and those
@@ -30,6 +30,8 @@ export type EngagementPhoto = {
 
 export type Engagement = {
   slug: string;
+  /** Former /work/{legacySlug} address; permanently redirected to the new page. */
+  legacySlug?: string;
   organisation: string;
   /** Short label used on cards when the full name is long. */
   shortName?: string;
@@ -53,7 +55,8 @@ export type Engagement = {
 
 export const ENGAGEMENTS: Engagement[] = [
   {
-    slug: "icsi-ai-training",
+    slug: "training-in-icsi",
+    legacySlug: "icsi-ai-training",
     organisation: "Institute of Company Secretaries of India (ICSI)",
     shortName: "ICSI",
     relationship: "personal",
@@ -81,7 +84,8 @@ export const ENGAGEMENTS: Engagement[] = [
     lastUpdated: "2026-12-15",
   },
   {
-    slug: "landmark-group-ai-training",
+    slug: "training-in-landmark-group",
+    legacySlug: "landmark-group-ai-training",
     organisation: "Landmark Group",
     relationship: "partner",
     deliveryPartner: "Through NetCom",
@@ -112,7 +116,8 @@ export const ENGAGEMENTS: Engagement[] = [
     lastUpdated: "2026-12-15",
   },
   {
-    slug: "bank-of-tanzania-ai-training",
+    slug: "training-in-bank-of-tanzania",
+    legacySlug: "bank-of-tanzania-ai-training",
     organisation: "Bank of Tanzania",
     relationship: "partner",
     deliveryPartner: "Through Traincrest",
@@ -139,7 +144,8 @@ export const ENGAGEMENTS: Engagement[] = [
     lastUpdated: "2026-12-15",
   },
   {
-    slug: "ministry-of-finance-tanzania-ai-training",
+    slug: "training-in-ministry-of-finance-tanzania",
+    legacySlug: "ministry-of-finance-tanzania-ai-training",
     organisation: "Ministry of Finance, Tanzania",
     shortName: "Ministry of Finance",
     relationship: "partner",
@@ -171,7 +177,8 @@ export const ENGAGEMENTS: Engagement[] = [
     lastUpdated: "2026-12-15",
   },
   {
-    slug: "tata-digital-ai-curriculum",
+    slug: "training-in-tata-digital",
+    legacySlug: "tata-digital-ai-curriculum",
     organisation: "Tata Digital",
     relationship: "team",
     period: "Date to be confirmed",
@@ -198,7 +205,8 @@ export const ENGAGEMENTS: Engagement[] = [
     lastUpdated: "2026-12-15",
   },
   {
-    slug: "ieee-vizag-ai-session",
+    slug: "training-in-ieee",
+    legacySlug: "ieee-vizag-ai-session",
     organisation: "IEEE, Visakhapatnam",
     shortName: "IEEE",
     relationship: "guest",
@@ -221,7 +229,8 @@ export const ENGAGEMENTS: Engagement[] = [
     lastUpdated: "2026-12-15",
   },
   {
-    slug: "iferp-ai-training",
+    slug: "training-in-iferp",
+    legacySlug: "iferp-ai-training",
     organisation: "IFERP (Institute For Engineering Research and Publication)",
     shortName: "IFERP",
     relationship: "guest",
@@ -244,7 +253,8 @@ export const ENGAGEMENTS: Engagement[] = [
     lastUpdated: "2026-12-15",
   },
   {
-    slug: "growth-school-gen-ai-b2b",
+    slug: "training-in-growth-school",
+    legacySlug: "growth-school-gen-ai-b2b",
     organisation: "Growth School",
     relationship: "guest",
     period: "2024",
@@ -266,7 +276,8 @@ export const ENGAGEMENTS: Engagement[] = [
     lastUpdated: "2026-12-15",
   },
   {
-    slug: "bank-of-sudan-ai-training",
+    slug: "training-in-bank-of-sudan",
+    legacySlug: "bank-of-sudan-ai-training",
     organisation: "Bank of Sudan",
     relationship: "partner",
     deliveryPartner: "Through Traincrest",
@@ -290,9 +301,12 @@ export const ENGAGEMENTS: Engagement[] = [
   },
 ];
 
-export const engagementPath = (slug: string) => `/work/${slug}`;
+export const engagementPath = (slug: string) => `/training/${slug}`;
 
 export const getEngagement = (slug: string) => ENGAGEMENTS.find((e) => e.slug === slug);
+
+export const getEngagementByLegacySlug = (slug: string) =>
+  ENGAGEMENTS.find((e) => e.legacySlug === slug);
 
 export const publishedEngagements = () => ENGAGEMENTS.filter((e) => e.published);
 

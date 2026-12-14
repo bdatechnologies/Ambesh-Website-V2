@@ -118,19 +118,19 @@ const EXACT_DEFAULT_TRAINING_CONTENT = {
     e1_location: "Dubai, UAE",
     e1_format: "Corporate AI & Automation Training",
     e1_image: "/training/landmark-group-dubai.webp",
-    e1_link: "/work/landmark-group-ai-training",
+    e1_link: "/training/training-in-landmark-group",
 
     e2_name: "ICSI",
     e2_location: "India",
     e2_format: "AI for Professional Services",
     e2_image: "",
-    e2_link: "/work/icsi-ai-training",
+    e2_link: "/training/training-in-icsi",
 
     e3_name: "Ministry of Finance, Tanzania",
     e3_location: "Gurugram, India",
     e3_format: "Government AI Adoption",
     e3_image: "/training/ministry-of-finance-tanzania.webp",
-    e3_link: "/work/ministry-of-finance-tanzania-ai-training",
+    e3_link: "/training/training-in-ministry-of-finance-tanzania",
   },
   outcomes: {
     eyebrow: "After the training",

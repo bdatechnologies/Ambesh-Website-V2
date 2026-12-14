@@ -154,7 +154,7 @@ function ProfilePage() {
             <InfoList
               items={ENGAGEMENTS.map((e) => (
                 <>
-                  <Link to="/work/$slug" params={{ slug: e.slug }} className={linkClass}>
+                  <Link to="/training/$slug" params={{ slug: e.slug }} className={linkClass}>
                     {displayName(e)}
                   </Link>
                   : {e.comparisonSignal} {RELATIONSHIP_LABELS[e.relationship]}, {e.period}.
@@ -162,7 +162,7 @@ function ProfilePage() {
               ))}
             />
             <p>
-              <Link to="/work" className={linkClass}>
+              <Link to="/training" hash="engagements" className={linkClass}>
                 View the full engagement library
               </Link>
             </p>

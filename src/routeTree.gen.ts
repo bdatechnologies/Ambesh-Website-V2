@@ -24,12 +24,13 @@ import { Route as RefundRouteImport } from './routes/refund'
 import { Route as ResultsRouteImport } from './routes/results'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
-import { Route as TrainingRouteImport } from './routes/training'
 import { Route as VenturesRouteImport } from './routes/ventures'
 import { Route as WallOfLoveRouteImport } from './routes/wall-of-love'
 import { Route as WhyAmbeshRouteImport } from './routes/why-ambesh'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as TrainingIndexRouteImport } from './routes/training.index'
+import { Route as TrainingSlugRouteImport } from './routes/training.$slug'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
 import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 import { Route as AdminPagesAboutRouteImport } from './routes/admin/pages/about'
@@ -118,11 +119,6 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TrainingRoute = TrainingRouteImport.update({
-  id: '/training',
-  path: '/training',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const VenturesRoute = VenturesRouteImport.update({
   id: '/ventures',
   path: '/ventures',
@@ -147,6 +143,16 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/login',
   path: '/login',
   getParentRoute: () => AdminRouteRoute,
+} as any)
+const TrainingIndexRoute = TrainingIndexRouteImport.update({
+  id: '/training/',
+  path: '/training/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrainingSlugRoute = TrainingSlugRouteImport.update({
+  id: '/training/$slug',
+  path: '/training/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
   id: '/work/',
@@ -225,13 +231,14 @@ export interface FileRoutesByFullPath {
   '/results': typeof ResultsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/training': typeof TrainingRoute
   '/ventures': typeof VenturesRoute
   '/wall-of-love': typeof WallOfLoveRoute
   '/why-ambesh': typeof WhyAmbeshRoute
   '/admin/login': typeof AdminLoginRoute
+  '/training/$slug': typeof TrainingSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/training/': typeof TrainingIndexRoute
   '/work/': typeof WorkIndexRoute
   '/admin/pages/about': typeof AdminPagesAboutRoute
   '/admin/pages/book': typeof AdminPagesBookRoute
@@ -259,13 +266,14 @@ export interface FileRoutesByTo {
   '/results': typeof ResultsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/training': typeof TrainingRoute
   '/ventures': typeof VenturesRoute
   '/wall-of-love': typeof WallOfLoveRoute
   '/why-ambesh': typeof WhyAmbeshRoute
   '/admin/login': typeof AdminLoginRoute
+  '/training/$slug': typeof TrainingSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/training': typeof TrainingIndexRoute
   '/work': typeof WorkIndexRoute
   '/admin/pages/about': typeof AdminPagesAboutRoute
   '/admin/pages/book': typeof AdminPagesBookRoute
@@ -295,13 +303,14 @@ export interface FileRoutesById {
   '/results': typeof ResultsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/training': typeof TrainingRoute
   '/ventures': typeof VenturesRoute
   '/wall-of-love': typeof WallOfLoveRoute
   '/why-ambesh': typeof WhyAmbeshRoute
   '/admin/login': typeof AdminLoginRoute
+  '/training/$slug': typeof TrainingSlugRoute
   '/work/$slug': typeof WorkSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/training/': typeof TrainingIndexRoute
   '/work/': typeof WorkIndexRoute
   '/admin/pages/about': typeof AdminPagesAboutRoute
   '/admin/pages/book': typeof AdminPagesBookRoute
@@ -332,13 +341,14 @@ export interface FileRouteTypes {
     | '/results'
     | '/sitemap.xml'
     | '/terms'
-    | '/training'
     | '/ventures'
     | '/wall-of-love'
     | '/why-ambesh'
     | '/admin/login'
+    | '/training/$slug'
     | '/work/$slug'
     | '/admin/'
+    | '/training/'
     | '/work/'
     | '/admin/pages/about'
     | '/admin/pages/book'
@@ -366,13 +376,14 @@ export interface FileRouteTypes {
     | '/results'
     | '/sitemap.xml'
     | '/terms'
-    | '/training'
     | '/ventures'
     | '/wall-of-love'
     | '/why-ambesh'
     | '/admin/login'
+    | '/training/$slug'
     | '/work/$slug'
     | '/admin'
+    | '/training'
     | '/work'
     | '/admin/pages/about'
     | '/admin/pages/book'
@@ -401,13 +412,14 @@ export interface FileRouteTypes {
     | '/results'
     | '/sitemap.xml'
     | '/terms'
-    | '/training'
     | '/ventures'
     | '/wall-of-love'
     | '/why-ambesh'
     | '/admin/login'
+    | '/training/$slug'
     | '/work/$slug'
     | '/admin/'
+    | '/training/'
     | '/work/'
     | '/admin/pages/about'
     | '/admin/pages/book'
@@ -437,11 +449,12 @@ export interface RootRouteChildren {
   ResultsRoute: typeof ResultsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
-  TrainingRoute: typeof TrainingRoute
   VenturesRoute: typeof VenturesRoute
   WallOfLoveRoute: typeof WallOfLoveRoute
   WhyAmbeshRoute: typeof WhyAmbeshRoute
+  TrainingSlugRoute: typeof TrainingSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
+  TrainingIndexRoute: typeof TrainingIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
 
@@ -552,13 +565,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/training': {
-      id: '/training'
-      path: '/training'
-      fullPath: '/training'
-      preLoaderRoute: typeof TrainingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/ventures': {
       id: '/ventures'
       path: '/ventures'
@@ -593,6 +599,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/login'
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof AdminRouteRoute
+    }
+    '/training/': {
+      id: '/training/'
+      path: '/training'
+      fullPath: '/training/'
+      preLoaderRoute: typeof TrainingIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/training/$slug': {
+      id: '/training/$slug'
+      path: '/training/$slug'
+      fullPath: '/training/$slug'
+      preLoaderRoute: typeof TrainingSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/work/': {
       id: '/work/'
@@ -731,11 +751,12 @@ const rootRouteChildren: RootRouteChildren = {
   ResultsRoute: ResultsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
-  TrainingRoute: TrainingRoute,
   VenturesRoute: VenturesRoute,
   WallOfLoveRoute: WallOfLoveRoute,
   WhyAmbeshRoute: WhyAmbeshRoute,
+  TrainingSlugRoute: TrainingSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
+  TrainingIndexRoute: TrainingIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
 }
 export const routeTree = rootRouteImport

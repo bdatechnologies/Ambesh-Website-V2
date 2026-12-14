@@ -15,7 +15,7 @@ export function buildLlmsTxt() {
     ? [
         "## AI education engagements",
         "",
-        `- [Engagement library](${SITE_URL}/work): Documented AI training engagements, labelled by delivery type.`,
+        `- [AI training engagements](${SITE_URL}/training#engagements): Documented AI training engagements, labelled by delivery type.`,
         ...published.map(
           (e) => `- [${displayName(e)}](${SITE_URL}${engagementPath(e.slug)}): ${e.metaDescription}`,
         ),

@@ -25,20 +25,15 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         const lastmod = new Date().toISOString().slice(0, 10);
-        // The engagement library and its pages are listed only once approved.
+        // Engagement pages are listed only once approved.
         const published = publishedEngagements();
         const pages = [
           ...PAGES,
-          ...(published.length
-            ? [
-                { path: "/work", priority: "0.8", changefreq: "monthly" },
-                ...published.map((e) => ({
-                  path: engagementPath(e.slug),
-                  priority: "0.7",
-                  changefreq: "yearly",
-                })),
-              ]
-            : []),
+          ...published.map((e) => ({
+            path: engagementPath(e.slug),
+            priority: "0.7",
+            changefreq: "yearly",
+          })),
         ];
         const urls = pages.map(
           (p) => `  <url>
