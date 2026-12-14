@@ -84,7 +84,7 @@ export function SiteFooter() {
             <div className="flex flex-col md:border-r md:border-rule md:pr-12 md:pt-[42px]">
               <div className="flex h-10 items-center gap-3">
                 <img
-                  src="/atlogo.jpeg"
+                  src="/atlogo-blue.png"
                   alt="Ambesh Kumar Tiwari logo"
                   className="h-10 w-10 shrink-0 rounded-lg object-contain"
                 />

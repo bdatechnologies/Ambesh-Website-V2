@@ -794,12 +794,12 @@ export const EXACT_DEFAULT_INSIGHTS_CONTENT = {
 
 export const EXACT_DEFAULT_CONTACT_CONTENT = {
   hero: {
-    eyebrow: "Contact",
-    heading: "Let's build the system *your business needs.*",
+    eyebrow: "Let's Connect",
+    heading: "Great Things Begin\n*With a Conversation.*",
     heading_diagnostic: "Let's diagnose *your business.*",
     heading_podcast: "Pitch a conversation *for the podcast.*",
     subheading:
-      "Free 30-minute Business Systems Diagnostic. No pitch deck. A practical diagnosis of where the business is stuck and what the next 90 days should focus on.",
+      "Whether you want to explore AI, empower your team, build something meaningful or simply exchange ideas, I'd love to hear from you.",
     subheading_podcast:
       "Tell us about you, the story, and why now. If it is a fit, we will set up a recording.",
     badge_1: "24-hour response",

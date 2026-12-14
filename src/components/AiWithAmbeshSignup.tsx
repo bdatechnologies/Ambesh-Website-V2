@@ -5,15 +5,35 @@ import { GridVignetteBackground } from "@/components/ui/vignette-grid-background
 import { GridPulse } from "@/components/GridPulse";
 import { RichHeading } from "@/components/RichHeading";
 import { submitLeadToGHL } from "@/lib/ghl";
-import { TestimonialCard } from "@/components/TestimonialCard";
-import { TESTIMONIALS } from "@/lib/testimonials";
+import type { Testimonial } from "@/lib/testimonials";
 
-const SIGNUP_TESTIMONIAL = TESTIMONIALS.find((t) => t.id === "atul-gupta");
+// A newsletter reader's note shown beside the signup form.
+const SIGNUP_TESTIMONIAL: Testimonial = {
+  id: "yadunandan-shringi-newsletter",
+  context: "Newsletter reader",
+  quote: "My go-to read for practical AI ideas I can use at work the same week.",
+  name: "Yadunandan Shringi",
+  company: "ITC",
+  logo: "/logos/clients/itc.svg",
+};
 
+// Organisations whose people have trained with Ambesh. Logos from his own client strip.
 const ORGANISATIONS = [
-  { name: "TATA Digital", logo: undefined as string | undefined },
+  { name: "TATA Digital", logo: "/logos/clients/tata-digital.png" },
+  { name: "Amazon", logo: "/logos/clients/amazon.png" },
+  { name: "EY", logo: "/logos/clients/ey.png" },
+  { name: "Oracle", logo: "/logos/clients/oracle.png" },
+  { name: "HDFC Bank", logo: "/logos/clients/hdfc-bank.png" },
+  { name: "Capgemini", logo: "/logos/clients/capgemini.png" },
+  { name: "Stryker", logo: "/logos/clients/stryker.png" },
   { name: "Landmark Group", logo: "/logos/landmark-group.png" },
   { name: "ICAI", logo: "/logos/icai.png" },
+  { name: "ICSI", logo: "/logos/clients/icsi.png" },
+  { name: "Bombay Shaving Company", logo: "/logos/clients/bombay-shaving.png" },
+  { name: "DealShare", logo: "/logos/clients/dealshare.png" },
+  { name: "Spectra", logo: "/logos/clients/spectra.png" },
+  { name: "SEW", logo: "/logos/clients/sew.png" },
+  { name: "T10", logo: "/logos/clients/t10.png" },
   { name: "Ministry of Finance, Tanzania", logo: "/logos/tanzania-mof.png" },
 ];
 
@@ -86,26 +106,18 @@ export function AiWithAmbeshSignup() {
               strategies that help you stay ahead in the age of AI.
             </p>
 
-            <div className="mt-10">
-              <ul className="flex flex-wrap items-center gap-x-10 gap-y-5">
-                {ORGANISATIONS.map((org) => (
-                  <li key={org.name} className="flex items-center">
-                    {org.logo ? (
-                      <img
-                        src={org.logo}
-                        alt={org.name}
-                        loading="lazy"
-                        className="h-8 w-auto max-w-[9rem] object-contain md:h-10"
-                      />
-                    ) : (
-                      <span className="font-display text-xl font-extrabold tracking-tight text-ink">
-                        {org.name}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-4 md:mt-10 md:gap-x-10 md:gap-y-5">
+              {ORGANISATIONS.map((org) => (
+                <li key={org.name} className="flex items-center">
+                  <img
+                    src={org.logo}
+                    alt={org.name}
+                    loading="lazy"
+                    className="h-[18px] w-auto max-w-[5.5rem] object-contain mix-blend-multiply md:h-7 md:max-w-[7rem] dark:rounded-md dark:bg-white dark:p-1 dark:mix-blend-normal"
+                  />
+                </li>
+              ))}
+            </ul>
 
             <div className="mt-10 lg:max-w-[calc(100%_-_24.5rem)]">
               {status === "success" ? (
@@ -169,9 +181,34 @@ export function AiWithAmbeshSignup() {
             </div>
 
             {SIGNUP_TESTIMONIAL && (
-              <div className="mt-10 lg:absolute lg:-bottom-14 lg:right-10 lg:mt-0 lg:w-[22rem]">
-                <TestimonialCard t={{ ...SIGNUP_TESTIMONIAL, category: undefined }} variant="feature" dense />
-              </div>
+              <figure
+                className="relative mt-10 overflow-hidden rounded-[20px] border border-[oklch(0.35_0.17_250/0.18)] bg-[oklch(0.965_0.018_250)] p-6 text-ink shadow-lift lg:absolute lg:-bottom-14 lg:right-10 lg:mt-0 lg:w-[22rem]"
+              >
+                <p className="font-mono text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-[oklch(0.35_0.17_250)]">
+                  {SIGNUP_TESTIMONIAL.context}
+                </p>
+                <blockquote className="mt-5 font-serif text-xl italic leading-snug text-ink text-balance">
+                  &ldquo;{SIGNUP_TESTIMONIAL.quote}&rdquo;
+                </blockquote>
+                <figcaption className="mt-6 flex items-center justify-between gap-4">
+                  <div>
+                    <p className="flex items-center gap-2.5 whitespace-nowrap text-sm font-semibold tracking-wide text-[oklch(0.35_0.17_250)]">
+                      <span aria-hidden className="h-px w-6 bg-[oklch(0.35_0.17_250/0.5)]" />
+                      {SIGNUP_TESTIMONIAL.name}
+                    </p>
+                  </div>
+                  {SIGNUP_TESTIMONIAL.logo && (
+                    <span className="grid h-14 w-14 shrink-0 place-items-center">
+                      <img
+                        src={SIGNUP_TESTIMONIAL.logo}
+                        alt={SIGNUP_TESTIMONIAL.company ?? ""}
+                        loading="lazy"
+                        className="h-full w-full object-contain"
+                      />
+                    </span>
+                  )}
+                </figcaption>
+              </figure>
             )}
           </div>
         </Reveal>

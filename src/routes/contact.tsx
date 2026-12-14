@@ -1,11 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState, useMemo, type FormEvent } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   ArrowRight,
-  Calendar,
-  Clock,
-  ShieldCheck,
-  Sparkles,
   Plus,
   Minus,
   Mail,
@@ -21,24 +17,28 @@ import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_CONTACT_CONTENT } from "@/lib/cms-defaults";
 import { RichHeading } from "@/components/RichHeading";
-import { Capabilities } from "@/components/Capabilities";
 
+// Shown on the page and sent to Google as FAQ structured data.
 export const faqs = [
   {
-    q: EXACT_DEFAULT_CONTACT_CONTENT.faqs.q1,
-    a: EXACT_DEFAULT_CONTACT_CONTENT.faqs.a1,
+    q: "Can I invite Ambesh for a corporate AI workshop?",
+    a: "Yes. Share your audience profile, learning objectives and preferred dates through the enquiry form.",
   },
   {
-    q: EXACT_DEFAULT_CONTACT_CONTENT.faqs.q2,
-    a: EXACT_DEFAULT_CONTACT_CONTENT.faqs.a2,
+    q: "Is Ambesh available for keynote speaking?",
+    a: "Yes. Ambesh speaks at conferences, leadership meetings and industry events on practical AI adoption. Share the event, audience and date through the enquiry form to check availability.",
   },
   {
-    q: EXACT_DEFAULT_CONTACT_CONTENT.faqs.q3,
-    a: EXACT_DEFAULT_CONTACT_CONTENT.faqs.a3,
+    q: "Can you help my organisation implement AI?",
+    a: "Yes. Together with his team at BDA Technologies, Ambesh helps organisations turn AI opportunities into practical solutions, from identifying the right use cases to building and rolling them out.",
   },
   {
-    q: EXACT_DEFAULT_CONTACT_CONTENT.faqs.q4,
-    a: EXACT_DEFAULT_CONTACT_CONTENT.faqs.a4,
+    q: "Can I book a personal consultation?",
+    a: "Yes. Choose AI Strategy & Advisory in the enquiry form and share a little context about what you are working on. You will hear back with available times.",
+  },
+  {
+    q: "Are you open to international engagements?",
+    a: "Yes. Ambesh has delivered training and sessions across India, the UAE and Africa, and works both in person and virtually.",
   },
 ];
 
@@ -98,6 +98,28 @@ const SERVICE_LABELS: Record<ServiceKey, string> = {
   automation: "AI Implementation",
 };
 
+const INTERESTS = [
+  "AI Training & Workshops",
+  "Speaking & Keynotes",
+  "AI Strategy & Advisory",
+  "AI Implementation",
+  "Partnership & Collaboration",
+  "Media & Podcast",
+  "Something Else",
+];
+
+const EVENT_INTERESTS = ["AI Training & Workshops", "Speaking & Keynotes"];
+
+const LABEL_CLASS =
+  "mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-ink-muted font-mono-label";
+
+const INTEREST_FOR_SERVICE: Record<string, string> = {
+  training: "AI Training & Workshops",
+  strategy: "AI Strategy & Advisory",
+  diagnostic: "AI Strategy & Advisory",
+  automation: "AI Implementation",
+};
+
 function readQuery() {
   if (typeof window === "undefined") return { service: "", type: "" };
   const params = new URLSearchParams(window.location.search);
@@ -115,19 +137,15 @@ function ContactPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [service, setService] = useState("");
   const [type, setType] = useState("");
-  const [format, setFormat] = useState("");
+  const [interest, setInterest] = useState("");
 
   useEffect(() => {
     const q = readQuery();
     setService(q.service);
     setType(q.type);
-    if (q.service === "training") {
-      setFormat("Workshop (half-day to multi-day)");
-    } else if (q.service === "strategy") {
-      setFormat("Strategy sprint");
-    } else if (q.service === "automation") {
-      setFormat("Implementation build");
-    }
+    // Pre-select "What brings you here?" when arriving from a service-specific button.
+    if (q.type === "podcast") setInterest("Media & Podcast");
+    else if (q.service in INTEREST_FOR_SERVICE) setInterest(INTEREST_FOR_SERVICE[q.service]);
   }, []);
 
   const serviceLabel =
@@ -151,27 +169,21 @@ function ContactPage() {
     const form = e.currentTarget;
     setSubmitting(true);
     const data = new FormData(form);
-    const name = String(data.get("name") || "");
-    const email = String(data.get("email") || "");
-    const company = String(data.get("company") || "");
-    const designation = String(data.get("designation") || "");
-    const teamSize = String(data.get("teamSize") || "");
-    const selectedFormat = String(data.get("format") || "");
-    const timeline = String(data.get("timeline") || "");
-    const challenge = String(data.get("challenge") || "");
+    const field = (key: string) => String(data.get(key) || "");
 
     try {
       if (typeof submitLeadToGHL === "function") {
         await submitLeadToGHL({
           data: {
-            name,
-            email,
-            company,
-            designation,
-            teamSize,
-            format: selectedFormat,
-            timeline,
-            challenge,
+            name: field("name"),
+            email: field("email"),
+            phone: field("phone"),
+            company: field("company"),
+            interest: field("interest"),
+            audienceSize: field("audienceSize"),
+            format: field("format"),
+            eventDate: field("eventDate"),
+            challenge: field("challenge"),
             serviceLabel: isPodcast ? "Podcast guest pitch" : serviceLabel,
             pageUrl: typeof window !== "undefined" ? window.location.href : "",
           },
@@ -182,6 +194,7 @@ function ContactPage() {
     }
 
     form.reset();
+    setInterest("");
     setShowSuccessModal(true);
     setSubmitting(false);
   }
@@ -193,23 +206,6 @@ function ContactPage() {
       : cms.hero.heading;
 
   const heroSub = isPodcast ? cms.hero.subheading_podcast : cms.hero.subheading;
-
-  const statsList = useMemo(() => {
-    return [
-      { v: cms.sidebar.stat1_val, l: cms.sidebar.stat1_label },
-      { v: cms.sidebar.stat2_val, l: cms.sidebar.stat2_label },
-      { v: cms.sidebar.stat3_val, l: cms.sidebar.stat3_label },
-    ];
-  }, [cms.sidebar]);
-
-  const faqsList = useMemo(() => {
-    return [
-      { q: cms.faqs.q1, a: cms.faqs.a1 },
-      { q: cms.faqs.q2, a: cms.faqs.a2 },
-      { q: cms.faqs.q3, a: cms.faqs.a3 },
-      { q: cms.faqs.q4, a: cms.faqs.a4 },
-    ].filter((f) => f.q && f.a);
-  }, [cms.faqs]);
 
   return (
     <>
@@ -227,243 +223,141 @@ function ContactPage() {
               <RichHeading text={heroHeadingText} />
             </h1>
           </Reveal>
-          {serviceLabel && (
-            <Reveal delay={150}>
-              <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-rule bg-canvas px-4 py-1.5 text-xs font-semibold text-ink">
-                Inquiry for {serviceLabel}
-              </p>
-            </Reveal>
-          )}
           <Reveal delay={250}>
             <p className="mt-8 max-w-2xl text-lg text-ink-soft md:text-xl">{heroSub}</p>
-          </Reveal>
-          <Reveal delay={350}>
-            <div className="mt-10 flex flex-wrap items-center gap-6 text-sm text-ink-muted">
-              <span className="inline-flex items-center gap-2">
-                <Clock className="h-4 w-4 text-accent" /> {cms.hero.badge_1}
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <ShieldCheck className="h-4 w-4 text-accent" /> {cms.hero.badge_2}
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-accent" /> {cms.hero.badge_3}
-              </span>
-            </div>
           </Reveal>
         </div>
       </section>
 
-      {/* WHAT I AM HIRED FOR */}
-      <Capabilities />
-
-      {/* FORM + SIDEBAR */}
+      {/* FORM + FAQ */}
       <section className="relative bg-canvas">
-        <div className="container-edit relative pb-28 -mt-6 md:-mt-12">
-          <div className="grid gap-8 md:grid-cols-12">
-            <Reveal className="md:col-span-7">
+        <div className="container-edit relative pb-20 -mt-6 md:-mt-12">
+          <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-14">
+            <Reveal>
               <form
                 onSubmit={onSubmit}
-                className="rounded-3xl border border-rule bg-canvas p-6 shadow-lift md:p-10"
+                className="rounded-3xl border border-rule bg-canvas p-5 shadow-lift md:p-8"
               >
-                <div className="mb-6 flex items-center gap-3">
-                  <span className="icon-box flex h-10 w-10 items-center justify-center rounded-full border border-rule">
+                <div className="mb-6 flex items-start gap-3">
+                  <span className="icon-box flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-rule">
                     <Mail className="h-4 w-4 text-accent" />
                   </span>
                   <div>
-                    <h2 className="text-xl font-bold tracking-tight text-ink">
-                      {isPodcast ? cms.form.form_title_podcast : cms.form.form_title}
+                    <h2 className="text-lg font-bold tracking-tight text-ink md:text-xl">
+                      Tell me what's on your mind.
                     </h2>
                     <p className="text-sm text-ink-muted">
-                      {isPodcast
-                        ? cms.form.form_subtitle_podcast
-                        : cms.form.form_subtitle}
+                      A little context will help me understand how we can move forward together.
                     </p>
                   </div>
                 </div>
 
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <Field label={cms.form.label_name} name="name" required />
-                  <Field label={cms.form.label_email} name="email" type="email" required />
-                  <Field label={cms.form.label_company} name="company" required />
-                  <Field label={cms.form.label_designation} name="designation" required />
-                  <SelectField
-                    label={cms.form.label_teamsize}
-                    name="teamSize"
-                    options={["1 to 10", "10 to 50", "50 to 200", "200 to 1,000", "1,000+"]}
-                  />
-                  <SelectField
-                    label={cms.form.label_format}
-                    name="format"
-                    value={format}
-                    onChange={setFormat}
-                    options={[
-                      "Keynote",
-                      "Workshop (half-day to multi-day)",
-                      "Strategy sprint",
-                      "Implementation build",
-                      "Not sure yet",
-                    ]}
-                  />
-                  <SelectField
-                    label={cms.form.label_timeline}
-                    name="timeline"
-                    options={["This month", "Next 60 days", "Next quarter", "Exploring"]}
-                  />
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field label="Full name" name="name" autoComplete="name" required />
+                  <Field label="Email address" name="email" type="email" autoComplete="email" required />
+                  <Field label="Phone / WhatsApp" name="phone" type="tel" autoComplete="tel" required />
+                  <Field label="Organisation (optional)" name="company" autoComplete="organization" />
                 </div>
 
-                <div className="mt-6">
-                  <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-muted font-mono-label">
-                    {isPodcast
-                      ? cms.form.label_challenge_podcast
-                      : cms.form.label_challenge}
+                <div className="mt-4">
+                  <label htmlFor="contact-interest" className={LABEL_CLASS}>
+                    What brings you here?
+                  </label>
+                  <select
+                    id="contact-interest"
+                    name="interest"
+                    required
+                    value={interest}
+                    onChange={(e) => setInterest(e.target.value)}
+                    className="h-11 w-full rounded-xl border border-rule bg-canvas px-4 text-base text-ink transition-all focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15"
+                  >
+                    <option value="">Select one</option>
+                    {INTERESTS.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Event details only matter for training and speaking enquiries. */}
+                {EVENT_INTERESTS.includes(interest) && (
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                    <SelectField
+                      label="Audience size"
+                      name="audienceSize"
+                      placeholder="Select size"
+                      options={["Under 25", "25 to 50", "50 to 100", "100 to 250", "250 to 500", "500+"]}
+                    />
+                    <SelectField
+                      label="Preferred format"
+                      name="format"
+                      placeholder="Select format"
+                      options={["In person", "Virtual", "Hybrid", "Not sure yet"]}
+                    />
+                    <Field label="Expected event date" name="eventDate" type="date" />
+                  </div>
+                )}
+
+                <div className="mt-5">
+                  <label htmlFor="contact-message" className={LABEL_CLASS}>
+                    Tell me a little more
                   </label>
                   <textarea
+                    id="contact-message"
                     name="challenge"
-                    rows={5}
+                    rows={3}
                     required
-                    placeholder={
-                      isPodcast
-                        ? cms.form.placeholder_challenge_podcast
-                        : cms.form.placeholder_challenge
-                    }
-                    className="w-full rounded-xl border border-rule bg-canvas px-4 py-3 text-base text-ink transition-all focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15"
+                    className="w-full rounded-xl border border-rule bg-canvas px-4 py-2.5 text-base text-ink transition-all focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-premium group mt-8 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full text-base font-semibold disabled:opacity-60 text-white"
+                  className="btn-premium group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full text-base font-semibold disabled:opacity-60 text-white"
                 >
-                  {submitting ? "Sending..." : cms.form.submit_btn_text}
+                  {submitting ? "Sending..." : "Start a Conversation"}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </button>
 
-                <p className="mt-4 text-center text-xs text-ink-muted">
-                  {cms.form.bottom_note}
+                <p className="mt-3 text-center text-xs text-ink-muted">
+                  Your information will be treated confidentially.
                 </p>
               </form>
             </Reveal>
 
-            <Reveal delay={150} className="md:col-span-5">
-              <div className="sticky top-28 space-y-5">
-                <div className="relative overflow-hidden rounded-3xl bg-ink p-7 text-canvas shadow-lift">
-                  <div className="absolute inset-0 opacity-30 bg-gradient-brand" aria-hidden />
-                  <div className="relative">
-                    <Sparkles className="h-6 w-6 text-canvas/90" />
-                    <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-white">
-                      {cms.sidebar.sidebar_stat_heading}
-                    </h3>
-                    <ul className="mt-6 space-y-4">
-                      {statsList.map((x) => (
-                        <li
-                          key={x.l}
-                          className="flex items-baseline justify-between border-b border-canvas/10 pb-3 last:border-0"
-                        >
-                          <span className="text-sm text-canvas/70">{x.l}</span>
-                          <span className="text-2xl font-extrabold tracking-tighter text-canvas">
-                            {x.v}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-
-                <div className="rounded-3xl border border-rule bg-canvas p-7 shadow-soft">
-                  <p className="eyebrow flex items-center gap-2">
-                    <ShieldCheck className="h-3.5 w-3.5" /> {cms.sidebar.trust_eyebrow}
-                  </p>
-                  <h3 className="mt-2 text-lg font-bold tracking-tight text-ink">
-                    {cms.sidebar.trust_title}
-                  </h3>
-                  <ul className="mt-5 space-y-4 text-sm text-ink-soft">
-                    <li className="flex items-start gap-3">
-                      <Clock className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                      <span>
-                        <span className="font-semibold text-ink">{cms.sidebar.trust1_title}</span>
-                        {cms.sidebar.trust1_desc}
+            {/* FAQ */}
+            <Reveal delay={100} className="lg:pt-24">
+              <p className="eyebrow flex items-center gap-2">
+                <MessageCircle className="h-3.5 w-3.5" /> Frequently asked questions
+              </p>
+              <h2 className="mt-4 text-3xl font-extrabold leading-[1.05] tracking-tighter text-ink md:text-4xl">
+                <RichHeading text={"A Few Things\n*You Might Be Wondering.*"} />
+              </h2>
+              <ul className="mt-8 divide-y divide-rule border-y border-rule">
+                {faqs.map((f, i) => (
+                  <li key={`${f.q}-${i}`}>
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                      aria-expanded={openFaq === i}
+                      className="flex w-full items-center justify-between gap-4 py-4 text-left transition-colors hover:text-accent"
+                    >
+                      <span className="text-base font-semibold text-ink md:text-lg">{f.q}</span>
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-rule bg-canvas">
+                        {openFaq === i ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                       </span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                      <span>
-                        <span className="font-semibold text-ink">{cms.sidebar.trust2_title}</span>
-                        {cms.sidebar.trust2_desc}
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                      <span>
-                        <span className="font-semibold text-ink">{cms.sidebar.trust3_title}</span>
-                        {cms.sidebar.trust3_desc}
-                      </span>
-                    </li>
-                  </ul>
-                  <a
-                    href={whatsappUrl(waMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-90"
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                    {cms.sidebar.whatsapp_btn_text}
-                  </a>
-                  <a
-                    href={`mailto:${cms.sidebar.email_address || "hello@ambesh.com"}`}
-                    className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-rule bg-sand px-5 py-3 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-sand-deep"
-                  >
-                    <Mail className="h-4 w-4" />
-                    {cms.sidebar.email_btn_text}
-                  </a>
-                </div>
-              </div>
+                    </button>
+                    {openFaq === i && (
+                      <div className="pb-4 pr-12">
+                        <p className="text-sm text-ink-muted md:text-base">{f.a}</p>
+                      </div>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="relative isolate overflow-hidden bg-canvas bg-premium-side-gradient py-16">
-        <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
-        <div className="container-edit relative grid gap-12 md:grid-cols-12 md:gap-16">
-          <Reveal className="md:col-span-4">
-            <p className="eyebrow flex items-center gap-2">
-              <MessageCircle className="h-3.5 w-3.5" /> {cms.faqs.eyebrow}
-            </p>
-            <h2 className="mt-4 text-4xl font-extrabold leading-[1.05] tracking-tighter md:text-5xl text-ink">
-              <RichHeading text={cms.faqs.heading} />
-            </h2>
-            <p className="mt-5 text-base text-ink-muted">
-              {cms.faqs.subheading}
-            </p>
-          </Reveal>
-          <div className="md:col-span-8">
-            <ul className="divide-y divide-rule border-y border-rule">
-              {faqsList.map((f, i) => (
-                <li key={`${f.q}-${i}`}>
-                  <button
-                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 py-6 text-left transition-colors hover:text-accent"
-                  >
-                    <span className="text-lg font-semibold md:text-xl text-ink">{f.q}</span>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-rule bg-canvas">
-                      {openFaq === i ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                    </span>
-                  </button>
-                  {openFaq === i && (
-                    <div className="pb-6 pr-12">
-                      <p className="text-base text-ink-muted">{f.a}</p>
-                    </div>
-                  )}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-10">
-              <Link to="/" className="text-sm text-ink-muted hover:text-ink">
-                Back to home
-              </Link>
-            </div>
           </div>
         </div>
       </section>
@@ -522,22 +416,30 @@ function Field({
   name,
   required,
   type = "text",
+  autoComplete,
 }: {
   label: string;
   name: string;
   required?: boolean;
   type?: string;
+  autoComplete?: string;
 }) {
+  const id = `contact-${name}`;
   return (
     <div>
-      <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-muted font-mono-label">
+      <label
+        htmlFor={id}
+        className={LABEL_CLASS}
+      >
         {label}
       </label>
       <input
+        id={id}
         type={type}
         name={name}
         required={required}
-        className="h-12 w-full rounded-xl border border-rule bg-canvas px-4 text-base text-ink transition-all focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15"
+        autoComplete={autoComplete}
+        className="h-11 w-full rounded-xl border border-rule bg-canvas px-4 text-base text-ink transition-all focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15"
       />
     </div>
   );
@@ -547,28 +449,32 @@ function SelectField({
   label,
   name,
   options,
-  value,
-  onChange,
+  placeholder = "Select...",
+  required,
 }: {
   label: string;
   name: string;
   options: string[];
-  value?: string;
-  onChange?: (v: string) => void;
+  placeholder?: string;
+  required?: boolean;
 }) {
+  const id = `contact-${name}`;
   return (
     <div>
-      <label className="mb-2 block text-xs font-semibold uppercase tracking-wider text-ink-muted font-mono-label">
+      <label
+        htmlFor={id}
+        className={LABEL_CLASS}
+      >
         {label}
       </label>
       <select
+        id={id}
         name={name}
-        required
-        value={value}
-        onChange={onChange ? (e) => onChange(e.target.value) : undefined}
-        className="h-12 w-full rounded-xl border border-rule bg-canvas px-4 text-base text-ink transition-all focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15"
+        required={required}
+        defaultValue=""
+        className="h-11 w-full rounded-xl border border-rule bg-canvas px-4 text-base text-ink transition-all focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15"
       >
-        <option value="">Select...</option>
+        <option value="">{placeholder}</option>
         {options.map((o) => (
           <option key={o} value={o}>
             {o}
@@ -578,3 +484,4 @@ function SelectField({
     </div>
   );
 }
+

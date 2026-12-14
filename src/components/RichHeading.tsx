@@ -122,6 +122,10 @@ const AUTO_FORMAT_PATTERNS = [
     formatted: "Let's build the system *your business needs.*",
   },
   {
+    plain: "Great Things Begin With a Conversation.",
+    formatted: "Great Things Begin\n*With a Conversation.*",
+  },
+  {
     plain: "Let's diagnose your business.",
     formatted: "Let's diagnose *your business.*",
   },

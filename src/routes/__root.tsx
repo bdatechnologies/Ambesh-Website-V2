@@ -117,7 +117,7 @@ export const Route = createRootRoute({
         href: "https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,600;0,700;0,800;0,900;1,500&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@1,500&display=swap",
       },
       // Preload the hero image so the browser fetches it immediately (improves LCP)
-      { rel: "preload", href: "/ambesh-tiwari.jpg", as: "image", fetchPriority: "high" },
+      { rel: "preload", href: "/ambesh-hero-cutout.png", as: "image", fetchPriority: "high" },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
       { rel: "icon", href: "/favicon-512.png", type: "image/png", sizes: "512x512" },

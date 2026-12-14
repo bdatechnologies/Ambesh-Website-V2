@@ -6,7 +6,11 @@ const GHL_API_VERSION = "2021-07-28";
 type LeadPayload = {
   name: string;
   email: string;
+  phone?: string;
   company?: string;
+  interest?: string;
+  audienceSize?: string;
+  eventDate?: string;
   designation?: string;
   teamSize?: string;
   format?: string;
@@ -43,8 +47,9 @@ export const submitLeadToGHL = createServerFn({ method: "POST" })
         firstName: firstName || "",
         lastName: lastName || "",
         email: data.email,
+        ...(data.phone ? { phone: data.phone } : {}),
         companyName: data.company,
-        tags: ["ambesh.com", data.serviceLabel].filter(Boolean),
+        tags: ["ambesh.com", data.interest, data.serviceLabel].filter(Boolean),
         customFields: [
           {
             id: "9SrE2BqAumcvaZMeESO6", // Page source
@@ -84,14 +89,18 @@ export const submitLeadToGHL = createServerFn({ method: "POST" })
         "",
         `Name: ${data.name}`,
         `Email: ${data.email}`,
-        data.company ? `Company: ${data.company}` : "",
+        data.phone ? `Phone / WhatsApp: ${data.phone}` : "",
+        data.company ? `Organisation: ${data.company}` : "",
+        data.interest ? `What brings them here: ${data.interest}` : "",
+        data.audienceSize ? `Audience size: ${data.audienceSize}` : "",
         data.designation ? `Designation: ${data.designation}` : "",
         data.teamSize ? `Team size: ${data.teamSize}` : "",
         data.format ? `Preferred format: ${data.format}` : "",
+        data.eventDate ? `Expected event date: ${data.eventDate}` : "",
         data.timeline ? `Timeline: ${data.timeline}` : "",
-        data.serviceLabel ? `Interested in: ${data.serviceLabel}` : "",
+        data.serviceLabel ? `Came from button: ${data.serviceLabel}` : "",
         `Page source: ${data.pageUrl}`,
-        data.challenge ? "\nWhere time is being lost:" : "",
+        data.challenge ? "\nMessage:" : "",
         data.challenge || "",
       ]
         .filter(Boolean)

@@ -3,12 +3,11 @@ import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
 import { StrategyCallButton } from "./StrategyCallButton";
 
-type NavLink = { label: string; to: string };
+type NavLink = { label: string; to?: string; href?: string };
 
 const nav: NavLink[] = [
   { label: "About", to: "/about" },
   { label: "Ventures", to: "/ventures" },
-  { label: "Training", to: "/training" },
   { label: "Book", to: "/book" },
   { label: "Podcast", to: "/podcast" },
   { label: "Blog", to: "/insights" },
@@ -70,7 +69,7 @@ export function SiteHeader() {
         <div className="flex items-center justify-between">
           <Link to="/" onClick={() => setOpen(false)} className="group flex items-center gap-2.5">
             <img
-              src="/atlogo.jpeg"
+              src="/atlogo-blue.png"
               alt="Ambesh Kumar Tiwari logo"
               className={`h-9 w-9 shrink-0 rounded-lg object-contain transition-transform duration-500 group-hover:scale-105 ${scrolled ? "scale-85" : "scale-100"
                 }`}
@@ -81,17 +80,29 @@ export function SiteHeader() {
           </Link>
 
           <nav className="hidden items-center gap-0.5 lg:flex">
-            {nav.map((item) => (
-              <Link
-                key={item.label}
-                to={item.to}
-                activeProps={{ className: pillActive }}
-                inactiveProps={{ className: pillIdle }}
-                className={pillBase}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {nav.map((item) =>
+              item.href ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${pillBase} ${pillIdle}`}
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  activeProps={{ className: pillActive }}
+                  inactiveProps={{ className: pillIdle }}
+                  className={pillBase}
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -206,6 +217,24 @@ export function SiteHeader() {
                         }
                       }}
                     >
+                      {item.href ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => {
+                            setOpen(false);
+                            if (typeof navigator !== "undefined" && navigator.vibrate) {
+                              navigator.vibrate(6);
+                            }
+                          }}
+                          className="rounded-3xl border p-3.5 flex flex-col items-start justify-center gap-0.5 transition-colors block text-left w-full text-ink bg-black/[0.024] dark:bg-white/[0.03] border-rule/70 dark:border-white/[0.06] hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
+                        >
+                          <span className="text-[14px] font-bold tracking-tight">
+                            {item.label}
+                          </span>
+                        </a>
+                      ) : (
                       <Link
                         to={item.to}
                         onClick={() => {
@@ -226,6 +255,7 @@ export function SiteHeader() {
                           {item.label}
                         </span>
                       </Link>
+                      )}
                     </motion.div>
                   ))}
                   <motion.div

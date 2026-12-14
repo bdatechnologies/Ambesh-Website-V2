@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { BusinessSystemDiagram } from "@/components/BusinessSystemDiagram";
 import { ArrowDown, ArrowRight, ArrowUpRight, ImageIcon, Monitor } from "lucide-react";
 import { GridPulse } from "@/components/GridPulse";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/ventures")({
 });
 
 // Optional hero photo shown on the right of the page header. Leave undefined to show a placeholder.
-const HERO_PHOTO: string | undefined = undefined;
+const HERO_PHOTO: string | undefined = "/ventures/hero.webp";
 
 type Tone = "mint" | "blue" | "sand";
 
@@ -52,7 +53,12 @@ interface Venture {
   image?: string;
   /** Placeholder text shown until an image is added. Set to enable the showcase slot. */
   showcase?: string;
+  /** Show the connected-business diagram in the showcase slot. */
+  system?: boolean;
 }
+
+// Ventures left out of the logo strip under the hero (their cards further down still show).
+const HIDDEN_FROM_STRIP = new Set(["LinkAssist.ai", "Automation School", "SalesAssist"]);
 
 const VENTURES: Venture[] = [
   {
@@ -66,7 +72,7 @@ const VENTURES: Venture[] = [
     href: "https://bdatechnologies.com",
     tone: "mint",
     role: "Founder & CEO",
-    showcase: "Business systems and implementation showcase",
+    system: true,
   },
   {
     name: "LinkAssist.ai",
@@ -91,18 +97,6 @@ const VENTURES: Venture[] = [
     tone: "blue",
   },
   {
-    name: "BrandingChef",
-    logo: "/logos/brandingchef-icon.png",
-    square: true,
-    category: "AI product",
-    est: "2021",
-    headline: "Branding, made easier.",
-    body: "An AI-powered assistant for building and growing brands.",
-    cta: "Visit BrandingChef",
-    href: "https://brandingchef.com",
-    tone: "sand",
-  },
-  {
     name: "HireAssist",
     logo: "/logos/hireassist-tight.png",
     category: "AI product",
@@ -122,18 +116,6 @@ const VENTURES: Venture[] = [
     body: "An AI productivity tool for overwhelmed professionals.",
     cta: "Visit TaskAssist",
     href: "https://taskassist.in",
-    tone: "sand",
-  },
-  {
-    name: "QA Assist",
-    logo: "/logos/qaassist-tight.png",
-    square: true,
-    category: "AI product",
-    est: "2025",
-    headline: "Quality, built in.",
-    body: "An AI assistant for quality assurance and testing.",
-    cta: "Visit QA Assist",
-    href: "https://qaassist.in",
     tone: "sand",
   },
   {
@@ -229,6 +211,8 @@ function VentureCard({ v, row = false }: { v: Venture; row?: boolean }) {
           <p className={`mt-3 max-w-2xl text-base leading-[1.7] md:text-lg ${t.body}`}>{v.body}</p>
         </div>
       </div>
+
+      {v.system && <BusinessSystemDiagram />}
 
       {v.showcase !== undefined &&
         (v.image ? (
@@ -336,10 +320,10 @@ function VenturesPage() {
                 <p className="eyebrow eyebrow-blue inline-flex">What I build</p>
               </Reveal>
               <Reveal delay={100} eager>
-                <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-6xl lg:text-7xl">
+                <h1 className="mt-6 font-display text-[2.4rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink sm:text-5xl lg:text-[clamp(3rem,4.4vw,4rem)]">
                   Building today.
                   <br />
-                  <span className="font-serif font-semibold italic text-gradient-brand">
+                  <span className="font-serif font-semibold italic text-gradient-brand lg:whitespace-nowrap">
                     Empowering tomorrow.
                   </span>
                 </h1>
@@ -378,8 +362,9 @@ function VenturesPage() {
               {HERO_PHOTO ? (
                 <img
                   src={HERO_PHOTO}
-                  alt="Ambesh Kumar Tiwari at work"
-                  className="aspect-[4/5] w-full rounded-3xl object-cover"
+                  alt="Illustration of Ambesh Kumar Tiwari surrounded by hand-drawn notes: AI, automation, lead generation, branding, digital business and agents"
+                  className="aspect-[4/3] w-full rounded-3xl border border-rule object-cover object-[52%_50%] shadow-soft"
+                  loading="eager"
                 />
               ) : (
                 <div
@@ -397,7 +382,7 @@ function VenturesPage() {
 
           <Reveal delay={500}>
             <ul className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-6 border-t border-rule pt-10">
-              {VENTURES.map((v) => (
+              {VENTURES.filter((v) => !HIDDEN_FROM_STRIP.has(v.name)).map((v) => (
                 <li key={v.name} className="flex items-center justify-center">
                   {v.logo ? (
                     <img
@@ -451,7 +436,7 @@ function VenturesPage() {
                 </Reveal>
               ))}
             </div>
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               {VENTURES.slice(3).map((v, i) => (
                 <Reveal key={v.name} delay={i * 60}>
                   <ProductTile v={v} />
