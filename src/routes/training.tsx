@@ -21,7 +21,8 @@ import {
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { Reveal } from "@/components/Reveal";
 import { TypeLine } from "@/components/TypeLine";
-import { buildMeta, jsonLd, breadcrumbSchema, SITE_URL } from "@/lib/seo";
+import { buildMeta, jsonLd, breadcrumbSchema, faqSchema, SITE_URL, PERSON_ID } from "@/lib/seo";
+import { TrainingFaq, TRAINING_FAQS } from "@/components/TrainingFaq";
 import { whatsappUrl, WA_MESSAGES } from "@/lib/wa";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { ParticleField } from "@/components/ParticleField";
@@ -38,9 +39,9 @@ export const Route = createFileRoute("/training")({
   head: () => {
     const m = buildMeta({
       path: "/training",
-      title: "Corporate AI Training | India, UAE, Africa | Ambesh",
+      title: "Corporate AI Training & Workshops | Ambesh Kumar Tiwari",
       description:
-        "Hands-on corporate AI training for leadership, departments and professionals. Three formats. 5,000+ trained across 50+ organisations.",
+        "Hands-on corporate AI training for leaders, professionals, departments and technology teams, from AI awareness to AI capability. Customised programmes, keynotes and adoption programmes.",
       keywords:
         "corporate AI training India, leadership AI workshop, department AI training, AI workflow bootcamp, Ambesh Kumar Tiwari training",
     });
@@ -49,13 +50,15 @@ export const Route = createFileRoute("/training")({
       scripts: [
         jsonLd({
           "@context": "https://schema.org",
-          "@type": "Course",
-          name: "Corporate AI Training",
-          provider: { "@type": "Person", name: "Ambesh Kumar Tiwari", url: SITE_URL },
+          "@type": "Service",
+          name: "Corporate AI Training & Workshops",
+          serviceType: "Corporate AI training",
+          provider: { "@id": PERSON_ID },
           description:
-            "Hands-on AI workshops for leadership, departments and professionals. Built around real work, not generic demos.",
+            "Hands-on AI training for leaders, professionals, departments and technology teams, designed around each organisation's audience and objectives.",
           url: `${SITE_URL}/training`,
         }),
+        jsonLd(faqSchema(TRAINING_FAQS)),
         jsonLd(
           breadcrumbSchema([
             { name: "Home", path: "/" },
@@ -624,6 +627,9 @@ function TrainingPage() {
 
       {/* BELIEFS */}
       <Beliefs />
+
+      {/* FAQ */}
+      <TrainingFaq />
 
       {/* CTA */}
       <section className="cta-dark relative overflow-hidden border-b border-white/10">

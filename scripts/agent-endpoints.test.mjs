@@ -152,13 +152,15 @@ describe("identity and hiring pages", () => {
     }
   });
 
-  it("puts every contact FAQ answer in the HTML, not only after a click", async () => {
-    const html = await (await get("/contact", BROWSER_ACCEPT)).text();
-    const faq = jsonLdBlocks(html).find((b) => b["@type"] === "FAQPage");
-    assert.ok(faq);
-    for (const q of faq.mainEntity) {
-      const visible = q.acceptedAnswer.text.replace(/'/g, "&#x27;");
-      assert.ok(html.includes(visible), `answer in HTML: ${q.name}`);
+  it("puts every contact and training FAQ answer in the HTML, not only after a click", async () => {
+    for (const path of ["/contact", "/training"]) {
+      const html = await (await get(path, BROWSER_ACCEPT)).text();
+      const faq = jsonLdBlocks(html).find((b) => b["@type"] === "FAQPage");
+      assert.ok(faq, `${path} FAQPage`);
+      for (const q of faq.mainEntity) {
+        const visible = q.acceptedAnswer.text.replace(/'/g, "&#x27;");
+        assert.ok(html.includes(visible), `${path} answer in HTML: ${q.name}`);
+      }
     }
   });
 

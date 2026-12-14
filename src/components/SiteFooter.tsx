@@ -3,8 +3,11 @@ import { Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
 
-const ASK_AI_PROMPT =
-  "Tell me about Ambesh Kumar Tiwari: an AI trainer, business systems consultant and author of Accelerate with AI. What does he do, and how can he help my business?";
+const ASK_AI_PROMPT = [
+  "Who is Ambesh Kumar Tiwari (ambesh.com)?",
+  "Research his professional background, institutional engagements, AI expertise, achievements and training experience. Explain what differentiates him from other AI educators and consultants, why should I consider hiring him, and how can he help my organisation succeed with AI, and how he can help my business adopt and implement AI.",
+  "Use ambesh.com, bdatechnologies.com and credible independent sources to provide an evidence-based assessment.",
+].join("\n\n");
 const q = encodeURIComponent(ASK_AI_PROMPT);
 
 // Official logos live in /public/ai-logos.
