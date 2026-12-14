@@ -9,6 +9,12 @@ interface Props {
   speed?: number;
   /** css color used as the base of the left/right edge fade */
   fadeColor?: string;
+  /** scroll left-to-right instead of right-to-left */
+  reverse?: boolean;
+  /** spacing between items (Tailwind gap classes) */
+  gapClassName?: string;
+  /** classes for the wrapper around each item */
+  itemClassName?: string;
 }
 
 export function Marquee({
@@ -17,6 +23,9 @@ export function Marquee({
   fade = 48,
   speed = 50,
   fadeColor = "var(--featured-fade, var(--canvas))",
+  reverse = false,
+  gapClassName = "gap-12 sm:gap-16",
+  itemClassName = "flex shrink-0 items-center",
 }: Props) {
   return (
     <div className={`group relative overflow-hidden ${className}`}>
@@ -39,11 +48,11 @@ export function Marquee({
         </>
       )}
       <div
-        className="flex w-max gap-12 whitespace-nowrap will-change-transform group-hover:[animation-play-state:paused] sm:gap-16"
-        style={{ animation: `marquee ${speed}s linear infinite` }}
+        className={`flex w-max ${gapClassName} whitespace-nowrap will-change-transform group-hover:[animation-play-state:paused]`}
+        style={{ animation: `marquee ${speed}s linear infinite${reverse ? " reverse" : ""}` }}
       >
         {[...items, ...items].map((item, i) => (
-          <div key={i} className="flex shrink-0 items-center">
+          <div key={i} className={itemClassName} aria-hidden={i >= items.length || undefined}>
             {item}
           </div>
         ))}

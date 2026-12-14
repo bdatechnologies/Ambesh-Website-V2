@@ -3193,3 +3193,17 @@ html.lenis body {
     animation: none !important;
   }
 }
+
+/* Dot travelling along a connector (BusinessSystemDiagram) */
+@keyframes flow-x {
+  from { left: 0%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  to { left: 100%; opacity: 0; }
+}
+.flow-dot {
+  animation: flow-x 2.6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dot { animation: none; left: 50%; }
+}

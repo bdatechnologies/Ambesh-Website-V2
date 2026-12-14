@@ -15,7 +15,6 @@ import {
   Rocket,
   Building2,
   Star,
-  Check,
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { TypeLine } from "@/components/TypeLine";
@@ -30,10 +29,10 @@ import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_HOME_CONTENT } from "@/lib/cms-defaults";
 import { RichHeading } from "@/components/RichHeading";
 import { TestimonialCard } from "@/components/TestimonialCard";
-import { RotatingTestimonials } from "@/components/RotatingTestimonials";
+import { ReviewMarquee } from "@/components/ReviewMarquee";
 import { AiWithAmbeshSignup } from "@/components/AiWithAmbeshSignup";
 import { GridPulse } from "@/components/GridPulse";
-import { TESTIMONIALS, SPOTLIGHT_TESTIMONIAL } from "@/lib/testimonials";
+import { HOMEPAGE_REVIEWS, SPOTLIGHT_TESTIMONIAL } from "@/lib/testimonials";
 import { ParticleField } from "@/components/ParticleField";
 
 export const Route = createFileRoute("/")({
@@ -86,6 +85,14 @@ const heroStats = [
   { v: "9.5/10", l: "Average session rating", icon: Star },
 ];
 
+const HERO_AI_LOGOS = [
+  { name: "Meta AI", src: "/logos/ai/meta.svg", pos: "left-[4%] top-[12%]", anim: "animate-float-2" },
+  { name: "Gemini", src: "/logos/ai/gemini.svg", pos: "left-[20%] top-[-1%]", anim: "animate-float-3" },
+  { name: "ChatGPT", src: "/logos/ai/openai.svg", pos: "left-1/2 top-[-6%] -translate-x-1/2", anim: "animate-float-1" },
+  { name: "Claude", src: "/logos/ai/claude.svg", pos: "right-[18%] top-[0%]", anim: "animate-float-2" },
+  { name: "Perplexity", src: "/logos/ai/perplexity.svg", pos: "right-[0%] top-[16%]", anim: "animate-float-3" },
+];
+
 const proofLogos = [
   { name: "Forbes India", src: "/logos/forbes-india.svg", className: "h-5 sm:h-8" },
   { name: "Mid-day", src: "/logos/mid-day.png", className: "h-5 sm:h-8" },
@@ -94,15 +101,6 @@ const proofLogos = [
   { name: "Dailyhunt", src: "/logos/dailyhunt-full.png", className: "h-8 sm:h-16" },
   { name: "Thrive Global", src: "/logos/thrive-global.svg", className: "h-4 sm:h-6" },
   { name: "NewsTrack", src: "/logos/newstrack.jpg", className: "h-5 sm:h-8", solid: true },
-];
-
-const problems = [
-  "We know AI is important, but we don't know where to start.",
-  "We're using ChatGPT, but we know AI can do much more.",
-  "How can we prepare our team for the age of AI?",
-  "Which AI tools are actually worth investing in?",
-  "How can we automate repetitive work using AI?",
-  "How do we integrate AI into our existing business?",
 ];
 
 const beliefs = [
@@ -205,20 +203,6 @@ function HomePage() {
   const loaderData = Route.useLoaderData();
   const cms = usePageContent("home", EXACT_DEFAULT_HOME_CONTENT, loaderData);
   const [hoveredService, setHoveredService] = useState<number | null>(null);
-  const [spotIndex, setSpotIndex] = useState(0);
-  const problemsRef = useRef<HTMLDivElement>(null);
-  const featuredTestimonials = TESTIMONIALS.filter((t) => t.featured !== false);
-
-  const dynamicProblems = [
-    cms.problems?.problem_1,
-    cms.problems?.problem_2,
-    cms.problems?.problem_3,
-    cms.problems?.problem_4,
-    cms.problems?.problem_5,
-    cms.problems?.problem_6,
-  ].filter(Boolean) as string[];
-
-  const activeProblems = dynamicProblems.length > 0 ? dynamicProblems : problems;
 
   // Floating badges parsers
   const badge1Raw = cms.hero?.floatingBadge1 || "13+ Years of Experience";
@@ -235,34 +219,6 @@ function HomePage() {
   const badge3Parts = badge3Raw.trim().split(/\s+/);
   const badge3Num = badge3Parts[0] || "5,000+";
   const badge3Label = badge3Parts.length > 1 ? badge3Parts.slice(1).join(" ") : "Professionals Trained";
-
-  useEffect(() => {
-    const el = problemsRef.current;
-    if (!el) return;
-    let timer: ReturnType<typeof setInterval> | undefined;
-    let running = false;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting && !running) {
-            running = true;
-            timer = setInterval(() => {
-              setSpotIndex((i) => (i + 1) % activeProblems.length);
-            }, 1700);
-          } else if (!e.isIntersecting && running) {
-            running = false;
-            if (timer) clearInterval(timer);
-          }
-        }
-      },
-      { threshold: 0.25 },
-    );
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      if (timer) clearInterval(timer);
-    };
-  }, [activeProblems.length]);
 
   return (
     <div className="homepage-wrapper">
@@ -321,56 +277,55 @@ function HomePage() {
 
             <div className="animate-fade-in-up delay-200 lg:col-span-5">
               <div className="relative">
-                <div className="group relative aspect-[4/5] w-full overflow-hidden rounded-[20px] border border-rule shadow-lift">
-                  <div className="absolute inset-0 bg-black" />
+                <div className="group relative aspect-[4/5] w-full">
+                  {/* Arch backdrop: the cutout's head rises above it */}
                   <div
-                    className="absolute inset-0 opacity-15"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
-                      backgroundSize: "32px 32px",
-                    }}
+                    className="absolute inset-x-[7%] bottom-0 top-[18%] overflow-hidden rounded-t-full rounded-b-[28px] shadow-lift"
+                    style={{ background: "linear-gradient(165deg, var(--accent) 0%, #1e1b4b 85%)" }}
+                    aria-hidden
+                  >
+                    <div
+                      className="absolute inset-0 opacity-10"
+                      style={{
+                        backgroundImage:
+                          "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
+                        backgroundSize: "28px 28px",
+                      }}
+                    />
+                    <div className="absolute -top-16 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-white/25 blur-3xl" />
+                  </div>
+                  {/* Slow dashed orbit behind the head */}
+                  <div
+                    className="absolute left-1/2 top-[4%] aspect-square w-[92%] -translate-x-1/2 rounded-full border border-dashed animate-[spin_80s_linear_infinite]"
+                    style={{ borderColor: "color-mix(in oklab, var(--accent) 45%, transparent)" }}
+                    aria-hidden
                   />
-                  <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-                  <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+                  {/* AI tools orbiting the head */}
+                  {HERO_AI_LOGOS.map((l) => (
+                    <div
+                      key={l.name}
+                      className={`${l.pos} ${l.anim} absolute z-10 flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-white p-2 shadow-lift transition-transform duration-300 hover:scale-110 md:h-12 md:w-12 md:p-2.5`}
+                      title={l.name}
+                    >
+                      <img src={l.src} alt={l.name} className="h-full w-full object-contain" loading="eager" />
+                    </div>
+                  ))}
                   <img
-                    src="/ambesh-tiwari.jpg"
+                    src="/ambesh-hero-cutout.png"
                     alt="Ambesh Kumar Tiwari"
-                    className="absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-105"
+                    className="absolute bottom-0 left-1/2 h-[97%] w-auto max-w-none -translate-x-1/2 origin-bottom drop-shadow-[0_20px_30px_rgba(15,23,42,0.35)] transition-transform duration-700 ease-out group-hover:scale-[1.03] [mask-image:linear-gradient(to_bottom,black_88%,transparent)]"
                     loading="eager"
                     fetchPriority="high"
                   />
-                  <div
-                    className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-black/0"
-                    aria-hidden
-                  />
-                  <div className="absolute inset-0 flex flex-col justify-between p-8">
-                    <div className="flex items-center justify-between">
-                      <span
-                        className="h-2 w-2 rounded-full"
-                        style={{ background: "var(--accent)" }}
-                      />
-                      <span
-                        className="h-2 w-2 rounded-full"
-                        style={{ background: "var(--accent)" }}
-                      />
-                    </div>
-                    <div>
-                      <div className="h-px w-16 bg-white/40" />
-                      <p className="mt-4 font-serif text-xl italic text-white/90">
-                        &ldquo;{cms.hero?.quote || "The biggest opportunity with AI is how we rethink the way we work."}&rdquo;
-                      </p>
-                      <p className="mt-3 font-mono text-[0.65rem] font-bold uppercase tracking-[0.25em] text-white">
-                        Ambesh Kumar Tiwari
-                      </p>
-                    </div>
+                  <div className="absolute bottom-4 left-[6%] right-[6%] rounded-2xl border border-white/15 bg-black/45 px-4 py-3.5 backdrop-blur-md md:px-5 md:py-4">
+                    <p className="font-serif text-[14px] italic leading-snug text-white text-balance sm:text-[15px] md:text-base">
+                      &ldquo;{cms.hero?.quote || "The biggest opportunity with AI is how we rethink the way we work."}&rdquo;
+                    </p>
+                    <p className="mt-2 font-mono text-[0.6rem] font-bold uppercase tracking-[0.25em] text-white/80">
+                      Ambesh Kumar Tiwari
+                    </p>
                   </div>
                 </div>
-                <div
-                  className="absolute -bottom-4 -right-4 -z-10 h-full w-full rounded-[20px]"
-                  style={{ background: "var(--accent-soft)" }}
-                  aria-hidden
-                />
                 {/* Floating circle 1: Dynamic badge 1 */}
                 <div className="animate-float-1 absolute top-[22%] left-0 lg:-left-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-canvas/40 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
                   <span className="font-display text-[12px] md:text-lg font-extrabold text-gradient-brand animate-gradient hero-stat-solid-white">
@@ -468,11 +423,10 @@ function HomePage() {
         </div>
       </section>
 
-      {/* PROBLEM */}
+      {/* HOW I HELP */}
       <section
-        id="problems"
-        className="dark relative overflow-hidden bg-[oklch(0.18_0.04_260)] py-16 md:pb-28 md:pt-28 lg:pb-32 lg:pt-32 optimize-render"
-        style={{ containIntrinsicSize: "0 700px" }}
+        id="services"
+        className="dark relative overflow-hidden bg-[oklch(0.18_0.04_260)] py-16 md:py-24 lg:py-28 optimize-render"
       >
         <GridVignetteBackground
           className="opacity-50"
@@ -490,97 +444,12 @@ function HomePage() {
           aria-hidden
         />
         <div className="container-edit relative">
-          <div className="grid gap-12 md:grid-cols-12 md:items-start lg:gap-16">
-            <Reveal className="md:col-span-5">
-              <p className="eyebrow eyebrow-indigo flex items-center gap-2">
-                {cms.problems?.section_eyebrow || "The AI Opportunity"}
-              </p>
-              <h2 className="mt-4 pb-2 font-display text-[2.2rem] sm:text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink">
-                <RichHeading
-                  text={
-                    cms.problems?.section_heading ||
-                    "Everyone is talking about AI.\n*Few know how to put it to work.*"
-                  }
-                />
-              </h2>
-            </Reveal>
-            <Reveal delay={120} className="md:col-span-7">
-              <div className="space-y-4 text-ink-soft">
-                <TypeLine
-                  text={cms.problems?.section_subheading || "These are some of the most common challenges I hear from business leaders and professionals:"}
-                  className="text-ink text-xl md:text-2xl font-bold tracking-tight"
-                />
-              </div>
-              <div ref={problemsRef} className="relative mt-8">
-                <ul className="grid gap-4 sm:grid-cols-2">
-                  {activeProblems.map((p, i) => (
-                    <motion.li
-                      key={p}
-                      initial={{ opacity: 0, y: 24 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.3 }}
-                      transition={{
-                        duration: 0.55,
-                        delay: i * 0.09,
-                        ease: [0.22, 1, 0.36, 1],
-                      }}
-                      className="relative flex items-start gap-3 rounded-[20px] custom-theme-card-static pointer-events-none p-5 md:p-6 text-[15px] md:text-base leading-relaxed text-ink-soft"
-                    >
-                      <motion.div
-                        className="pointer-events-none absolute inset-0 rounded-[20px]"
-                        animate={{ opacity: i === spotIndex ? 1 : 0 }}
-                        transition={{ duration: 0.7, ease: "easeInOut" }}
-                        style={{
-                          boxShadow: "0 0 0 1.5px var(--accent), 0 0 30px -4px var(--accent)",
-                        }}
-                        aria-hidden
-                      />
-                      <motion.span
-                        className="problem-tick mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-brand text-white"
-                        initial={{ scale: 0, opacity: 0 }}
-                        whileInView={{ scale: 1, opacity: 1 }}
-                        viewport={{ once: true }}
-                        transition={{
-                          type: "spring",
-                          stiffness: 320,
-                          damping: 18,
-                          delay: i * 0.09 + 0.2,
-                        }}
-                        aria-hidden
-                      >
-                        <Check className="h-3.5 w-3.5" />
-                      </motion.span>
-                      <span>{p}</span>
-                    </motion.li>
-                  ))}
-                </ul>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* HOW I HELP */}
-      <section
-        id="services"
-        className="relative overflow-hidden bg-canvas py-16 md:py-24 optimize-render"
-      >
-        <GridVignetteBackground
-          className="hidden dark:block opacity-40"
-          x={50}
-          y={50}
-          intensity={100}
-          size={48}
-          horizontalVignetteSize={80}
-          verticalVignetteSize={60}
-        />
-        <div className="container-edit relative">
           <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-12">
             <Reveal className="md:col-span-7">
               <p className="eyebrow eyebrow-indigo flex items-center gap-2">
                 {cms.howIHelp?.section_eyebrow || "How I Help"}
               </p>
-              <h2 className="mt-4 font-display text-[2.2rem] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-4xl md:text-5xl">
+              <h2 className="mt-4 font-display text-[2.2rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink sm:text-4xl md:text-5xl">
                 <RichHeading
                   text={cms.howIHelp?.section_heading || "I build. I advise.\n*I educate.*"}
                 />
@@ -620,16 +489,20 @@ function HomePage() {
                 eyebrow: cms.howIHelp?.card3_eyebrow || "AI Training & Speaking",
                 desc: cms.howIHelp?.card3_desc || "I help teams and professionals understand AI, develop practical skills and confidently apply them in everyday work.",
                 image: "/service-ai-training.jpg",
-                href: "/training",
+                href: "https://bdatechnologies.com/ai-training",
                 cta: "Explore Training",
               },
             ].map(({ num, title, eyebrow, desc, image, href, cta, search }: any, i) => {
               const isHovered = hoveredService === i;
+              const isExternal = /^https?:\/\//.test(href);
+              const CardLink: any = isExternal ? "a" : Link;
+              const linkProps = isExternal
+                ? { href, target: "_blank", rel: "noopener noreferrer" }
+                : { to: href, search };
               return (
-                <Link
+                <CardLink
                   key={title}
-                  to={href}
-                  search={search}
+                  {...linkProps}
                   onMouseEnter={() => setHoveredService(i)}
                   onMouseLeave={() => setHoveredService(null)}
                   onFocus={() => setHoveredService(i)}
@@ -693,51 +566,10 @@ function HomePage() {
                       </span>
                     </div>
                   </div>
-                </Link>
+                </CardLink>
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* STATS */}
-      <section className="relative overflow-hidden bg-canvas bg-premium-side-gradient py-12 md:py-16">
-        <GridVignetteBackground
-          className="hidden dark:block opacity-35"
-          x={50}
-          y={50}
-          intensity={100}
-          size={48}
-          horizontalVignetteSize={80}
-          verticalVignetteSize={60}
-        />
-        <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
-        <div className="container-edit relative">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
-            {[
-              { v: cms.stats?.stat1_value || "5,000+", l: cms.stats?.stat1_label || "Professionals trained", icon: Users },
-              { v: cms.stats?.stat2_value || "150+", l: cms.stats?.stat2_label || "Sessions and engagements", icon: Rocket },
-              { v: cms.stats?.stat3_value || "11+", l: cms.stats?.stat3_label || "Industries delivered in", icon: Building2 },
-              { v: "100+", l: "Businesses worked with", icon: Briefcase },
-            ].map((st, i) => (
-              <Reveal key={st.l} delay={i * 60}>
-                <div className="relative h-full overflow-hidden rounded-[20px] bg-white p-4 text-center shadow-soft ring-1 ring-rule dark:bg-[var(--card,#111827)]">
-                  <div className="relative flex items-center justify-center gap-2">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-brand text-white shadow-glow">
-                      <st.icon className="h-3.5 w-3.5" />
-                    </div>
-                    <p className="stats-value font-display text-2xl font-extrabold tracking-tight text-gradient-brand animate-gradient md:text-3xl">
-                      <CountUp value={st.v} />
-                    </p>
-                  </div>
-                  <p className="stats-label relative mt-2 text-xs font-semibold uppercase leading-tight tracking-wider text-ink-muted">
-                    {st.l}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
         </div>
       </section>
 
@@ -769,7 +601,7 @@ function HomePage() {
           </Reveal>
 
           <div className="mt-10">
-            <RotatingTestimonials items={featuredTestimonials} />
+            <ReviewMarquee items={HOMEPAGE_REVIEWS} />
           </div>
         </div>
       </section>
