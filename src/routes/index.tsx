@@ -84,13 +84,19 @@ const HERO_SRCSET =
   "/ambesh-hero-cutout-400.webp 400w, /ambesh-hero-cutout-640.webp 640w, /ambesh-hero-cutout-940.webp 940w";
 const HERO_SIZES = "(min-width: 1024px) 480px, 90vw";
 
+// AI logos sit exactly on the dotted orbit: each one is placed by its angle on
+// the circle (degrees, 90 = top), so the line always passes through its centre.
 const HERO_AI_LOGOS = [
-  { name: "Meta AI", src: "/logos/ai/meta.svg", pos: "left-[4%] top-[12%]", anim: "animate-float-2" },
-  { name: "Gemini", src: "/logos/ai/gemini.svg", pos: "left-[20%] top-[-1%]", anim: "animate-float-3" },
-  { name: "ChatGPT", src: "/logos/ai/openai.svg", pos: "left-1/2 top-[-6%] -translate-x-1/2", anim: "animate-float-1" },
-  { name: "Claude", src: "/logos/ai/claude.svg", pos: "right-[18%] top-[0%]", anim: "animate-float-2" },
-  { name: "Perplexity", src: "/logos/ai/perplexity.svg", pos: "right-[0%] top-[16%]", anim: "animate-float-3" },
-];
+  { name: "Meta AI", src: "/logos/ai/meta.svg", angle: 150 },
+  { name: "Gemini", src: "/logos/ai/gemini.svg", angle: 120 },
+  { name: "ChatGPT", src: "/logos/ai/openai.svg", angle: 90 },
+  { name: "Claude", src: "/logos/ai/claude.svg", angle: 60 },
+  { name: "Perplexity", src: "/logos/ai/perplexity.svg", angle: 30 },
+].map((l) => ({
+  ...l,
+  left: `${50 + 50 * Math.cos((l.angle * Math.PI) / 180)}%`,
+  top: `${50 - 50 * Math.sin((l.angle * Math.PI) / 180)}%`,
+}));
 
 const proofLogos = [
   { name: "Forbes India", src: "/logos/forbes-india.svg", width: 367, height: 100, className: "h-5 sm:h-8" },
@@ -293,16 +299,32 @@ function HomePage() {
                     />
                     <div className="absolute -top-16 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-white/25 blur-3xl" />
                   </div>
-                  {/* AI tools orbiting the head */}
-                  {HERO_AI_LOGOS.map((l) => (
+                  {/* Dotted orbit with the AI tools sitting on the line */}
+                  <div
+                    className="pointer-events-none absolute left-1/2 top-[1%] aspect-square w-[94%] -translate-x-1/2"
+                    aria-hidden
+                  >
                     <div
-                      key={l.name}
-                      className={`${l.pos} ${l.anim} absolute z-10 flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-white p-2 shadow-lift transition-transform duration-300 hover:scale-110 md:h-12 md:w-12 md:p-2.5`}
-                      title={l.name}
-                    >
-                      <img src={l.src} alt={l.name} className="h-full w-full object-contain" loading="eager" />
-                    </div>
-                  ))}
+                      className="absolute inset-0 rounded-full border border-dashed"
+                      style={{ borderColor: "color-mix(in oklab, var(--accent) 45%, transparent)" }}
+                    />
+                  </div>
+                  <div className="absolute left-1/2 top-[1%] z-10 aspect-square w-[94%] -translate-x-1/2">
+                    {HERO_AI_LOGOS.map((l) => (
+                      <div
+                        key={l.name}
+                        className="absolute -translate-x-1/2 -translate-y-1/2"
+                        style={{ left: l.left, top: l.top }}
+                      >
+                        <div
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-white p-2 shadow-lift transition-transform duration-300 hover:scale-110 md:h-12 md:w-12 md:p-2.5"
+                          title={l.name}
+                        >
+                          <img src={l.src} alt={l.name} className="h-full w-full object-contain" loading="eager" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                   <img
                     src="/ambesh-hero-cutout-640.webp"
                     srcSet={HERO_SRCSET}
