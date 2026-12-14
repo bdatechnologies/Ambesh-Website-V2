@@ -316,7 +316,7 @@ function HomePage() {
                     fetchPriority="high"
                   />
                   <div className="absolute bottom-4 left-[6%] right-[6%] rounded-2xl border border-white/15 bg-black/45 px-4 py-3.5 backdrop-blur-md md:px-5 md:py-4">
-                    <p className="font-serif text-[14px] italic leading-snug text-white text-balance sm:text-[15px] md:text-base">
+                    <p className="font-serif text-[14px] italic leading-snug text-white text-pretty sm:text-[15px] md:text-base">
                       &ldquo;{cms.hero?.quote || "The biggest opportunity with AI is how we rethink the way we work."}&rdquo;
                     </p>
                     <p className="mt-2 font-mono text-[0.6rem] font-bold uppercase tracking-[0.25em] text-white/80">
