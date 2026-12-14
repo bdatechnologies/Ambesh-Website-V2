@@ -756,13 +756,13 @@ function HomePage() {
                 title: "Landmark Group, Dubai",
                 desc: "Hands-on AI and n8n automation workshop for non-technical teams.",
                 image: "/training/landmark-group-dubai.webp",
-                href: "/work/landmark-group-ai-training",
+                href: "/training/training-in-landmark-group",
               },
               {
                 title: "Tata Digital",
                 desc: "Team contribution: AI modules, assignments, capstone and learner support.",
                 image: "/service-transformation.webp",
-                href: "/work/tata-digital-ai-curriculum",
+                href: "/training/training-in-tata-digital",
               },
               {
                 title: "NICASA of NIRC of ICAI",
@@ -774,7 +774,7 @@ function HomePage() {
                 title: "Ministry of Finance, Tanzania",
                 desc: "AI awareness & practical use program for government officials.",
                 image: "/training/ministry-of-finance-tanzania.webp",
-                href: "/work/ministry-of-finance-tanzania-ai-training",
+                href: "/training/training-in-ministry-of-finance-tanzania",
               },
               {
                 title: "Future Engagements",

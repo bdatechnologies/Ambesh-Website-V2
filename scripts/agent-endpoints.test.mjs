@@ -178,22 +178,33 @@ describe("identity and hiring pages", () => {
 
 describe("engagement library", () => {
   const SLUGS = [
-    "icsi-ai-training",
-    "landmark-group-ai-training",
-    "bank-of-tanzania-ai-training",
-    "ministry-of-finance-tanzania-ai-training",
-    "tata-digital-ai-curriculum",
-    "ieee-vizag-ai-session",
-    "iferp-ai-training",
-    "growth-school-gen-ai-b2b",
-    "bank-of-sudan-ai-training",
+    "training-in-icsi",
+    "training-in-landmark-group",
+    "training-in-bank-of-tanzania",
+    "training-in-ministry-of-finance-tanzania",
+    "training-in-tata-digital",
+    "training-in-ieee",
+    "training-in-iferp",
+    "training-in-growth-school",
+    "training-in-bank-of-sudan",
   ];
 
-  it("serves /work as server-rendered HTML linking all nine engagements", async () => {
-    const res = await get("/work", BROWSER_ACCEPT);
+  it("lists all nine engagements on /training in the server-rendered HTML", async () => {
+    const res = await get("/training", BROWSER_ACCEPT);
     assert.equal(res.status, 200);
     const html = await res.text();
-    for (const slug of SLUGS) assert.ok(html.includes(`href="/work/${slug}"`), slug);
+    assert.ok(html.includes('id="engagements"'));
+    for (const slug of SLUGS) assert.ok(html.includes(`href="/training/${slug}"`), slug);
+  });
+
+  it("permanently redirects the retired /work addresses", async () => {
+    const lib = await get("/work", BROWSER_ACCEPT);
+    assert.equal(lib.status, 301);
+    assert.match(lib.headers.get("location") || "", /\/training#engagements$/);
+    const old = await get("/work/landmark-group-ai-training", BROWSER_ACCEPT);
+    assert.equal(old.status, 301);
+    assert.match(old.headers.get("location") || "", /\/training\/training-in-landmark-group$/);
+    assert.equal((await get("/work/not-a-real-engagement", BROWSER_ACCEPT)).status, 404);
   });
 
   it("gives every engagement its own H1, title, canonical, Article and breadcrumb", async () => {
@@ -201,14 +212,14 @@ describe("engagement library", () => {
     const llms = await (await get("/llms.txt")).text();
     const titles = new Set();
     for (const slug of SLUGS) {
-      const res = await get(`/work/${slug}`, BROWSER_ACCEPT);
+      const res = await get(`/training/${slug}`, BROWSER_ACCEPT);
       assert.equal(res.status, 200, slug);
       const html = await res.text();
       assert.match(html, /<h1[^>]*>[^<]+<\/h1>/, `${slug} H1`);
       const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
       assert.ok(title && !titles.has(title), `${slug} unique title`);
       titles.add(title);
-      assert.ok(html.includes(`<link rel="canonical" href="${CANONICAL}/work/${slug}"/>`), `${slug} canonical`);
+      assert.ok(html.includes(`<link rel="canonical" href="${CANONICAL}/training/${slug}"/>`), `${slug} canonical`);
       const blocks = jsonLdBlocks(html);
       const article = blocks.find((b) => b["@type"] === "Article");
       assert.equal(article?.author?.["@id"], `${CANONICAL}/#person`, `${slug} Article author`);
@@ -216,9 +227,9 @@ describe("engagement library", () => {
       assert.ok(!blocks.some((b) => ["Review", "Event", "EmployeeRole"].includes(b["@type"])), slug);
       // Drafts stay out of indexes; approved pages are listed.
       const draft = /<meta name="robots" content="noindex/.test(html);
-      const listed = sitemap.includes(`${CANONICAL}/work/${slug}<`);
+      const listed = sitemap.includes(`${CANONICAL}/training/${slug}<`);
       assert.equal(listed, !draft, `${slug} sitemap matches approval`);
-      assert.equal(llms.includes(`/work/${slug})`), !draft, `${slug} llms.txt matches approval`);
+      assert.equal(llms.includes(`/training/${slug})`), !draft, `${slug} llms.txt matches approval`);
     }
   });
 
@@ -234,20 +245,21 @@ describe("engagement library", () => {
     assert.equal(list?.itemListElement?.filter((i) => i.item["@type"] === "Course").length, 6);
     assert.ok(blocks.some((b) => b["@type"] === "BreadcrumbList"));
     assert.ok(blocks.some((b) => Array.isArray(b["@graph"]) && b["@graph"].some((n) => n["@type"] === "Person")));
-    for (const href of ['href="/profile"', 'href="/why-ambesh"', 'href="/work"', 'href="/contact?service=training"']) {
+    for (const href of ['href="/profile"', 'href="/why-ambesh"', 'href="/training/training-in-icsi"', 'href="/contact?service=training"']) {
       assert.ok(html.includes(href), `training links ${href}`);
     }
   });
 
   it("returns 404 for an unknown engagement", async () => {
-    const res = await get("/work/not-a-real-engagement", BROWSER_ACCEPT);
+    const res = await get("/training/not-a-real-engagement", BROWSER_ACCEPT);
     assert.equal(res.status, 404);
   });
 
-  it("links the library from training, profile and why-ambesh", async () => {
-    for (const path of ["/training", "/profile", "/why-ambesh"]) {
+  it("links engagements from profile and why-ambesh", async () => {
+    for (const path of ["/profile", "/why-ambesh"]) {
       const html = await (await get(path, BROWSER_ACCEPT)).text();
-      assert.ok(html.includes('href="/work"'), `${path} links to /work`);
+      assert.ok(html.includes('href="/training#engagements"'), `${path} links to the engagements`);
+      assert.ok(html.includes('href="/training/training-in-landmark-group"'), `${path} links an engagement page`);
     }
   });
 

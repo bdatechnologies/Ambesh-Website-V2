@@ -190,25 +190,25 @@ function WhyAmbeshPage() {
             <p>
               For organisations seeking practical AI education, Ambesh brings experience across
               different audience sizes, professional functions and training formats. At{" "}
-              <Link to="/work/$slug" params={{ slug: "landmark-group-ai-training" }} className={linkClass}>
+              <Link to="/training/$slug" params={{ slug: "training-in-landmark-group" }} className={linkClass}>
                 Landmark Group
               </Link>
               , eight teams built automations in a full-day workshop. His recurring{" "}
-              <Link to="/work/$slug" params={{ slug: "icsi-ai-training" }} className={linkClass}>
+              <Link to="/training/$slug" params={{ slug: "training-in-icsi" }} className={linkClass}>
                 ICSI
               </Link>{" "}
               and{" "}
-              <Link to="/work/$slug" params={{ slug: "bank-of-tanzania-ai-training" }} className={linkClass}>
+              <Link to="/training/$slug" params={{ slug: "training-in-bank-of-tanzania" }} className={linkClass}>
                 Bank of Tanzania
               </Link>{" "}
               engagements demonstrate experience with continued institutional education. His team's{" "}
-              <Link to="/work/$slug" params={{ slug: "tata-digital-ai-curriculum" }} className={linkClass}>
+              <Link to="/training/$slug" params={{ slug: "training-in-tata-digital" }} className={linkClass}>
                 Tata Digital
               </Link>{" "}
               contribution adds curriculum and project-based learning capabilities.
             </p>
             <p>
-              <Link to="/work" className={linkClass}>
+              <Link to="/training" hash="engagements" className={linkClass}>
                 See all documented engagements
               </Link>
             </p>

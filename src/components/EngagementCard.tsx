@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin } from "lucide-react";
 import { RELATIONSHIP_LABELS, displayName, type Engagement } from "@/lib/engagements";
 
-/** Card used in the /work library and in "selected engagements" strips. */
+/** Card for one documented engagement, used in the Training page grid. */
 export function EngagementCard({ e }: { e: Engagement }) {
   const photo = e.photos[0];
   return (
@@ -41,7 +41,7 @@ export function EngagementCard({ e }: { e: Engagement }) {
         <p className="mt-1 text-sm text-ink-muted">{e.period}</p>
         <p className="mt-3 text-[15px] leading-[1.6] text-ink-soft">{e.headline}</p>
         <Link
-          to="/work/$slug"
+          to="/training/$slug"
           params={{ slug: e.slug }}
           className="group/cta mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-ink transition-colors hover:text-accent"
         >
