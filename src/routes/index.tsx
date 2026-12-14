@@ -279,7 +279,7 @@ function HomePage() {
                 <div className="group relative aspect-[4/5] w-full">
                   {/* Arch backdrop: the cutout's head rises above it */}
                   <div
-                    className="absolute inset-x-[7%] bottom-0 top-[18%] overflow-hidden rounded-t-full rounded-b-[28px] shadow-lift"
+                    className="absolute inset-x-[7%] bottom-0 top-[24%] overflow-hidden rounded-t-full rounded-b-[28px] shadow-lift"
                     style={{ background: "linear-gradient(165deg, var(--accent) 0%, #1e1b4b 85%)" }}
                     aria-hidden
                   >
@@ -317,7 +317,7 @@ function HomePage() {
                     height={1100}
                     decoding="async"
                     alt="Ambesh Kumar Tiwari"
-                    className="absolute bottom-0 left-1/2 h-[97%] w-auto max-w-none -translate-x-1/2 origin-bottom drop-shadow-[0_20px_30px_rgba(15,23,42,0.35)] transition-transform duration-700 ease-out group-hover:scale-[1.03] [mask-image:linear-gradient(to_bottom,black_88%,transparent)]"
+                    className="absolute bottom-0 left-1/2 h-[90%] w-auto max-w-none -translate-x-1/2 origin-bottom drop-shadow-[0_20px_30px_rgba(15,23,42,0.35)] transition-transform duration-700 ease-out group-hover:scale-[1.03] [mask-image:linear-gradient(to_bottom,black_88%,transparent)]"
                     loading="eager"
                     fetchPriority="high"
                   />
@@ -331,7 +331,7 @@ function HomePage() {
                   </div>
                 </div>
                 {/* Floating circle 1: Dynamic badge 1 */}
-                <div className="animate-float-1 absolute top-[22%] left-0 lg:-left-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-canvas/40 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
+                <div className="animate-float-1 absolute top-[22%] left-0 lg:-left-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-white/95 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
                   <span className="font-display text-[12px] md:text-lg font-extrabold text-gradient-brand animate-gradient hero-stat-solid-white">
                     {badge1Num}
                   </span>
@@ -340,7 +340,7 @@ function HomePage() {
                   </span>
                 </div>
                 {/* Floating circle 2: Dynamic badge 2 */}
-                <div className="animate-float-2 absolute -bottom-10 right-0 lg:-bottom-10 lg:-right-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-canvas/40 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
+                <div className="animate-float-2 absolute -bottom-10 right-0 lg:-bottom-10 lg:-right-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-white/95 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
                   <span className="font-display text-[12px] md:text-lg font-extrabold text-gradient-brand animate-gradient hero-stat-solid-white">
                     {badge2Num}
                   </span>
@@ -349,7 +349,7 @@ function HomePage() {
                   </span>
                 </div>
                 {/* Floating circle 3: Dynamic badge 3 */}
-                <div className="animate-float-3 absolute top-[35%] right-0 lg:-right-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-canvas/40 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
+                <div className="animate-float-3 absolute top-[35%] right-0 lg:-right-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-white/95 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
                   <span className="font-display text-[12px] md:text-lg font-extrabold text-gradient-brand animate-gradient hero-stat-solid-white">
                     {badge3Num}
                   </span>
