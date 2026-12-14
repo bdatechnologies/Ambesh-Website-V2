@@ -207,7 +207,7 @@ export default function HomePageSections() {
                   "Custom workflow automations",
                   "Custom internal AI assistants",
                 ],
-                image: "/service-os.jpg",
+                image: "/service-os.webp",
                 href: "/work",
               },
               {
@@ -220,7 +220,7 @@ export default function HomePageSections() {
                   "SOPs & accountability setup",
                   "Sales, ops & marketing alignment",
                 ],
-                image: "/service-transformation.jpg",
+                image: "/service-transformation.webp",
                 href: "/work",
               },
               {
@@ -233,7 +233,7 @@ export default function HomePageSections() {
                   "Real-world AI workflows",
                   "Weekly AI adoption rhythms",
                 ],
-                image: "/service-ai-training.jpg",
+                image: "/service-ai-training.webp",
                 href: "/work",
               },
             ].map(({ num, title, eyebrow, desc, bullets, image, href }, i) => {

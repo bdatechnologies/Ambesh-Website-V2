@@ -27,7 +27,7 @@ const CARDS = [
   },
   {
     label: "03",
-    image: "/training/landmark-group-dubai.jpg",
+    image: "/training/landmark-group-dubai.webp",
     alt: "Ambesh with the Landmark Group team after an AI workshop in Dubai",
     position: "object-center",
     title: "Educator.",

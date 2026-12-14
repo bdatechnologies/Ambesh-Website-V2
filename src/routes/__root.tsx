@@ -28,6 +28,15 @@ declare module "react" {
   }
 }
 
+const GOOGLE_FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,600;0,700;0,800;0,900;1,500&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@1,500&display=swap";
+
+const FONT_SWAP_SCRIPT = `(function(){var l=document.getElementById("google-fonts");if(!l)return;var on=function(){l.media="all"};if(l.sheet)on();else l.addEventListener("load",on)})();`;
+
+// Injects the ElevenLabs widget script on the first user interaction, or after
+// 8 seconds without one, so it does not compete with the first page render.
+const WIDGET_LOADER_SCRIPT = `(function(){var done=false,ev=["pointerdown","keydown","touchstart","scroll","mousemove"];function load(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,load,{passive:true})});var s=document.createElement("script");s.src="https://unpkg.com/@elevenlabs/convai-widget-embed";s.async=true;document.head.appendChild(s)}ev.forEach(function(e){addEventListener(e,load,{passive:true,once:true})});addEventListener("load",function(){setTimeout(load,8000)})})();`;
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-canvas px-4">
@@ -111,13 +120,7 @@ export const Route = createRootRoute({
       // Preconnect to Google Fonts to eliminate DNS + TCP + TLS round-trips before fonts load
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      // Load the two custom fonts the design system uses
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,600;0,700;0,800;0,900;1,500&family=Inter:wght@400;500;600&family=Fraunces:ital,wght@1,500&display=swap",
-      },
-      // Preload the hero image so the browser fetches it immediately (improves LCP)
-      { rel: "preload", href: "/ambesh-hero-cutout.png", as: "image", fetchPriority: "high" },
+      // Google Fonts are loaded without blocking render; see RootShell.
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
       { rel: "icon", href: "/favicon-512.png", type: "image/png", sizes: "512x512" },
@@ -138,11 +141,14 @@ function RootShell({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
         {/* Light mode only: the day/night toggle was removed, so ignore any saved dark preference. */}
-        <script
-          src="https://unpkg.com/@elevenlabs/convai-widget-embed"
-          async
-          type="text/javascript"
-        />
+        {/* Load the font stylesheet without blocking first paint, then apply it. */}
+        <link rel="stylesheet" href={GOOGLE_FONTS_URL} media="print" id="google-fonts" />
+        <script dangerouslySetInnerHTML={{ __html: FONT_SWAP_SCRIPT }} />
+        <noscript>
+          <link rel="stylesheet" href={GOOGLE_FONTS_URL} />
+        </noscript>
+        {/* The voice widget is heavy (~500 KB), so load it after the first interaction. */}
+        <script dangerouslySetInnerHTML={{ __html: WIDGET_LOADER_SCRIPT }} />
       </head>
       <body>
         {children}
