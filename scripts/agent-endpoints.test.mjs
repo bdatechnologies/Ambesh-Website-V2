@@ -222,6 +222,23 @@ describe("engagement library", () => {
     }
   });
 
+  it("meets the training page SEO spec", async () => {
+    const html = await (await get("/training", BROWSER_ACCEPT)).text();
+    assert.match(html, /<title>Corporate AI Training &amp; Workshops in India \| Ambesh Kumar Tiwari<\/title>/);
+    const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+    assert.deepEqual(h1s, ["Corporate AI Training &amp; Workshops"]);
+    const blocks = jsonLdBlocks(html);
+    const service = blocks.find((b) => b["@type"] === "Service");
+    assert.equal(service?.provider?.["@id"], `${CANONICAL}/#person`);
+    const list = blocks.find((b) => b["@type"] === "ItemList");
+    assert.equal(list?.itemListElement?.filter((i) => i.item["@type"] === "Course").length, 6);
+    assert.ok(blocks.some((b) => b["@type"] === "BreadcrumbList"));
+    assert.ok(blocks.some((b) => Array.isArray(b["@graph"]) && b["@graph"].some((n) => n["@type"] === "Person")));
+    for (const href of ['href="/profile"', 'href="/why-ambesh"', 'href="/work"', 'href="/contact?service=training"']) {
+      assert.ok(html.includes(href), `training links ${href}`);
+    }
+  });
+
   it("returns 404 for an unknown engagement", async () => {
     const res = await get("/work/not-a-real-engagement", BROWSER_ACCEPT);
     assert.equal(res.status, 404);

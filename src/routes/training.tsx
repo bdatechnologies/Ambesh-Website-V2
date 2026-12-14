@@ -7,7 +7,6 @@ import {
   Bot,
   Briefcase,
   Building2,
-  Check,
   CheckCircle2,
   GraduationCap,
   Layers,
@@ -15,7 +14,6 @@ import {
   Mic,
   Rocket,
   Sparkles,
-  Star,
   Users,
   Workflow,
 } from "lucide-react";
@@ -24,20 +22,21 @@ import { Reveal } from "@/components/Reveal";
 import { buildMeta, jsonLd, breadcrumbSchema, faqSchema, SITE_URL, PERSON_ID } from "@/lib/seo";
 import { TrainingFaq, TRAINING_FAQS } from "@/components/TrainingFaq";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
-import { usePageContent } from "@/hooks/use-page-content";
+import { usePageContent, mergeContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_TRAINING_CONTENT } from "@/lib/cms-defaults";
 import { RichHeading } from "@/components/RichHeading";
-import { Beliefs } from "@/components/Beliefs";
 
 export const Route = createFileRoute("/training")({
   loader: async () => {
     return await getPageContent("training");
   },
-  head: () => {
+  head: ({ loaderData }) => {
+    const content = mergeContent(EXACT_DEFAULT_TRAINING_CONTENT, loaderData);
+    const programmes = content.formats as Record<string, string>;
     const m = buildMeta({
       path: "/training",
-      title: "Corporate AI Training & Workshops | Ambesh Kumar Tiwari",
+      title: "Corporate AI Training & Workshops in India | Ambesh Kumar Tiwari",
       description:
         "Hands-on corporate AI training for leaders, professionals, departments and technology teams, from AI awareness to AI capability. Customised programmes, keynotes and adoption programmes.",
       keywords:
@@ -56,6 +55,25 @@ export const Route = createFileRoute("/training")({
             "Hands-on AI training for leaders, professionals, departments and technology teams, designed around each organisation's audience and objectives.",
           url: `${SITE_URL}/training`,
         }),
+        jsonLd({
+          "@context": "https://schema.org",
+          "@type": "ItemList",
+          name: "AI training programmes",
+          itemListElement: [1, 2, 3, 4, 5, 6]
+            .filter((n) => programmes[`p${n}_title`])
+            .map((n, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: {
+                "@type": "Course",
+                name: programmes[`p${n}_title`],
+                description: programmes[`p${n}_body`],
+                audience: { "@type": "Audience", audienceType: programmes[`p${n}_audience`] },
+                provider: { "@id": PERSON_ID },
+                url: `${SITE_URL}/training#formats`,
+              },
+            })),
+        }),
         jsonLd(faqSchema(TRAINING_FAQS)),
         jsonLd(
           breadcrumbSchema([
@@ -68,6 +86,19 @@ export const Route = createFileRoute("/training")({
   },
   component: TrainingPage,
 });
+
+/** Logo strip: only organisations from documented engagements, each linking to its record. */
+const TRUSTED_ORGS: { name: string; slug: string; logo?: string; w?: number; h?: number }[] = [
+  { name: "ICSI", slug: "icsi-ai-training", logo: "/logos/clients/icsi.png", w: 90, h: 62 },
+  { name: "Landmark Group", slug: "landmark-group-ai-training", logo: "/logos/landmark-group.png", w: 253, h: 78 },
+  { name: "Tata Digital", slug: "tata-digital-ai-curriculum", logo: "/logos/clients/tata-digital.png", w: 112, h: 71 },
+  { name: "Ministry of Finance, Tanzania", slug: "ministry-of-finance-tanzania-ai-training", logo: "/logos/tanzania-mof.png", w: 300, h: 297 },
+  { name: "Bank of Tanzania", slug: "bank-of-tanzania-ai-training" },
+  { name: "Bank of Sudan", slug: "bank-of-sudan-ai-training" },
+  { name: "IEEE", slug: "ieee-vizag-ai-session" },
+  { name: "IFERP", slug: "iferp-ai-training" },
+  { name: "Growth School", slug: "growth-school-gen-ai-b2b" },
+];
 
 function parseStat(
   rawVal: string,
@@ -162,34 +193,6 @@ function TrainingPage() {
       .filter((x) => x.name);
   }, [cms.engagements]);
 
-  // Dynamic Outcomes
-  const outcomesList = useMemo(() => {
-    return [
-      cms.outcomes.outcome_1,
-      cms.outcomes.outcome_2,
-      cms.outcomes.outcome_3,
-      cms.outcomes.outcome_4,
-      cms.outcomes.outcome_5,
-      cms.outcomes.outcome_6,
-    ].filter(Boolean);
-  }, [cms.outcomes]);
-
-  // Dynamic Themes
-  const themesList = useMemo(() => {
-    return [
-      { quote: cms.themes.t1_quote, body: cms.themes.t1_body },
-      { quote: cms.themes.t2_quote, body: cms.themes.t2_body },
-      { quote: cms.themes.t3_quote, body: cms.themes.t3_body },
-    ];
-  }, [cms.themes]);
-
-  // Dynamic Industries
-  const industriesList = useMemo(() => {
-    return cms.industries.list
-      ? cms.industries.list.split(",").map((s) => s.trim()).filter(Boolean)
-      : [];
-  }, [cms.industries.list]);
-
   return (
     <div className="relative w-full bg-canvas min-h-screen" style={{ backgroundImage: "none" }}>
       {/* HERO */}
@@ -206,14 +209,16 @@ function TrainingPage() {
         <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
         <div className="container-edit relative pt-10 pb-20 md:pt-14 md:pb-24">
           <Reveal eager>
-            <p className="eyebrow eyebrow-orange flex items-center gap-2">
+            {/* The page's H1 is the descriptive service name, styled as the eyebrow;
+                the large statement below is presentational copy. */}
+            <h1 className="eyebrow eyebrow-orange flex w-fit items-center gap-2">
               <GraduationCap className="h-3.5 w-3.5" /> {cms.hero.eyebrow}
-            </p>
+            </h1>
           </Reveal>
           <Reveal delay={80} eager>
-            <h1 className="mt-5 max-w-4xl font-display text-[2.4rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink dark:text-white sm:text-5xl md:text-6xl lg:text-[4rem]">
+            <p className="mt-5 max-w-4xl font-display text-[2.4rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink dark:text-white sm:text-5xl md:text-6xl lg:text-[4rem]">
               <RichHeading text={cms.hero.heading} />
-            </h1>
+            </p>
           </Reveal>
           <Reveal delay={150} eager>
             <p className="mt-6 max-w-2xl text-lg leading-[1.6] text-ink-soft md:text-xl">
@@ -272,6 +277,44 @@ function TrainingPage() {
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* TRUSTED ORGANISATIONS (documented engagements only) */}
+      <section aria-labelledby="trusted-orgs" className="relative bg-canvas pt-12 md:pt-16">
+        <div className="container-edit">
+          <p
+            id="trusted-orgs"
+            className="text-center font-mono text-[0.7rem] font-bold uppercase tracking-[0.22em] text-ink-muted"
+          >
+            Organisations I have delivered AI education for
+          </p>
+          <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+            {TRUSTED_ORGS.map((o) => (
+              <li key={o.name}>
+                <Link
+                  to="/work/$slug"
+                  params={{ slug: o.slug }}
+                  title={o.name}
+                  className="flex h-12 items-center opacity-75 grayscale transition hover:opacity-100 hover:grayscale-0"
+                >
+                  {o.logo ? (
+                    <img
+                      src={o.logo}
+                      alt={o.name}
+                      width={o.w}
+                      height={o.h}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-10 w-auto object-contain"
+                    />
+                  ) : (
+                    <span className="font-display text-lg font-extrabold tracking-tight text-ink">{o.name}</span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -387,6 +430,12 @@ function TrainingPage() {
                 >
                   {cms.beyond.cta_text}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  to="/profile"
+                  className="mt-4 block text-sm font-semibold text-white/75 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white"
+                >
+                  Read the professional profile
                 </Link>
               </Reveal>
               <ul className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:col-span-7">
@@ -522,109 +571,6 @@ function TrainingPage() {
           </Reveal>
         </div>
       </section>
-
-      {/* OUTCOMES */}
-      <section id="outcomes" className="relative overflow-hidden bg-canvas py-14 md:py-24 lg:py-32">
-        <div className="container-edit relative">
-          <Reveal>
-            <p className="eyebrow flex items-center gap-2">
-              <CheckCircle2 className="h-3.5 w-3.5" /> {cms.outcomes.eyebrow}
-            </p>
-            <h2 className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] md:text-5xl text-ink">
-              <RichHeading text={cms.outcomes.heading} />
-            </h2>
-          </Reveal>
-          <div className="mt-12 grid gap-3 md:grid-cols-2">
-            {outcomesList.map((o) => (
-              <Reveal key={o} delay={60}>
-                <div className="custom-theme-card-static flex items-start gap-4 rounded-2xl p-5">
-                  <span className="problem-tick mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-brand text-white">
-                    <Check className="h-3.5 w-3.5" />
-                  </span>
-                  <p className="text-base text-ink">{o}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* THEMES */}
-      <section className="relative isolate overflow-hidden bg-premium-side-gradient py-14 md:py-24 lg:py-32">
-        <GridVignetteBackground
-          className="hidden dark:block opacity-40"
-          x={50}
-          y={50}
-          intensity={100}
-          size={48}
-          horizontalVignetteSize={80}
-          verticalVignetteSize={60}
-        />
-        <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
-        <div className="container-edit relative">
-          <Reveal>
-            <p className="eyebrow flex items-center gap-2">
-              <Sparkles className="h-3.5 w-3.5" /> {cms.themes.eyebrow}
-            </p>
-            <h2 className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] md:text-5xl text-ink">
-              <RichHeading text={cms.themes.heading} />
-            </h2>
-          </Reveal>
-
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {themesList.map((t) => (
-              <Reveal key={t.quote}>
-                <figure className="custom-theme-card-static flex h-full flex-col rounded-2xl p-7">
-                  <blockquote className="font-serif text-xl italic leading-snug text-ink">
-                    &ldquo;{t.quote}&rdquo;
-                  </blockquote>
-                  <figcaption className="mt-5 border-t border-rule pt-5 text-[15px] leading-[1.65] text-ink-soft">
-                    {t.body}
-                  </figcaption>
-                </figure>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal>
-            <div className="mt-12 flex items-center justify-center gap-2 text-sm text-ink-muted">
-              <Star className="h-4 w-4" style={{ fill: "var(--accent)", color: "var(--accent)" }} />
-              <span>
-                {cms.themes.footer_nps}
-              </span>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* INDUSTRIES */}
-      <section className="relative overflow-hidden bg-canvas py-14 md:py-24 lg:py-32">
-        <div className="container-edit relative">
-          <Reveal>
-            <p className="eyebrow flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5" /> {cms.industries.eyebrow}
-            </p>
-            <h2 className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] md:text-5xl text-ink">
-              <RichHeading text={cms.industries.heading} />
-            </h2>
-          </Reveal>
-          <Reveal>
-            <div className="mt-12 flex flex-wrap gap-2.5">
-              {industriesList.map((i) => (
-                <span
-                  key={i}
-                  className="inline-flex items-center rounded-full border border-rule bg-canvas px-5 py-2.5 text-sm font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-ink hover:shadow-sm"
-                >
-                  {i}
-                </span>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* BELIEFS */}
-      <Beliefs />
 
       {/* FAQ */}
       <TrainingFaq />
