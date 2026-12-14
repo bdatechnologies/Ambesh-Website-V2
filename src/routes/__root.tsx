@@ -7,7 +7,7 @@ import { PageTransition, FrozenRoute } from "@/components/PageTransition";
 import { AnimatePresence } from "framer-motion";
 import { useReveal } from "@/hooks/use-reveal";
 import Lenis from "lenis";
-import { SITE_URL, jsonLd, personSchema, organizationSchema } from "@/lib/seo";
+import { SITE_URL, DEFAULT_OG_IMAGE, jsonLd, personSchema, organizationSchema } from "@/lib/seo";
 import { applyElevenLabsTheme, applyElevenLabsLayout } from "@/lib/elevenLabsTheme";
 import { enhanceElevenLabsAnimations, updateElevenLabsOrbTheme } from "@/lib/elevenLabsAnimations";
 import { setupElevenLabsCollapse } from "@/lib/elevenLabsCollapse";
@@ -106,12 +106,12 @@ export const Route = createRootRoute({
       {
         property: "og:image",
         content:
-          "https://storage.googleapis.com/gpt-engineer-file-uploads/zfDSuVYBGngYqKphABVIppoL25e2/social-images/social-1776622875929-Ambesh__AI_Portfolio_2024_(1080_x_1080_px).webp",
+          DEFAULT_OG_IMAGE,
       },
       {
         name: "twitter:image",
         content:
-          "https://storage.googleapis.com/gpt-engineer-file-uploads/zfDSuVYBGngYqKphABVIppoL25e2/social-images/social-1776622875929-Ambesh__AI_Portfolio_2024_(1080_x_1080_px).webp",
+          DEFAULT_OG_IMAGE,
       },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:type", content: "website" },

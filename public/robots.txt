@@ -43,4 +43,4 @@ Allow: /
 User-agent: cohere-ai
 Allow: /
 
-Sitemap: https://ambeshtiwari.com/sitemap.xml
+Sitemap: https://ambesh.com/sitemap.xml
