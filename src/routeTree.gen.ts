@@ -16,6 +16,7 @@ import { Route as BookRouteImport } from './routes/book'
 import { Route as ClientsRouteImport } from './routes/clients'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as InsightsRouteImport } from './routes/insights'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PodcastRouteImport } from './routes/podcast'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -27,9 +28,10 @@ import { Route as TrainingRouteImport } from './routes/training'
 import { Route as VenturesRouteImport } from './routes/ventures'
 import { Route as WallOfLoveRouteImport } from './routes/wall-of-love'
 import { Route as WhyAmbeshRouteImport } from './routes/why-ambesh'
-import { Route as WorkRouteImport } from './routes/work'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
+import { Route as WorkIndexRouteImport } from './routes/work.index'
+import { Route as WorkSlugRouteImport } from './routes/work.$slug'
 import { Route as AdminPagesAboutRouteImport } from './routes/admin/pages/about'
 import { Route as AdminPagesBookRouteImport } from './routes/admin/pages/book'
 import { Route as AdminPagesContactRouteImport } from './routes/admin/pages/contact'
@@ -74,6 +76,11 @@ const ContactRoute = ContactRouteImport.update({
 const InsightsRoute = InsightsRouteImport.update({
   id: '/insights',
   path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PodcastRoute = PodcastRouteImport.update({
@@ -131,11 +138,6 @@ const WhyAmbeshRoute = WhyAmbeshRouteImport.update({
   path: '/why-ambesh',
   getParentRoute: () => rootRouteImport,
 } as any)
-const WorkRoute = WorkRouteImport.update({
-  id: '/work',
-  path: '/work',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -145,6 +147,16 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/login',
   path: '/login',
   getParentRoute: () => AdminRouteRoute,
+} as any)
+const WorkIndexRoute = WorkIndexRouteImport.update({
+  id: '/work/',
+  path: '/work/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkSlugRoute = WorkSlugRouteImport.update({
+  id: '/work/$slug',
+  path: '/work/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const AdminPagesAboutRoute = AdminPagesAboutRouteImport.update({
   id: '/pages/about',
@@ -205,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/clients': typeof ClientsRoute
   '/contact': typeof ContactRoute
   '/insights': typeof InsightsRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/podcast': typeof PodcastRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
@@ -216,9 +229,10 @@ export interface FileRoutesByFullPath {
   '/ventures': typeof VenturesRoute
   '/wall-of-love': typeof WallOfLoveRoute
   '/why-ambesh': typeof WhyAmbeshRoute
-  '/work': typeof WorkRoute
   '/admin/login': typeof AdminLoginRoute
+  '/work/$slug': typeof WorkSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/work/': typeof WorkIndexRoute
   '/admin/pages/about': typeof AdminPagesAboutRoute
   '/admin/pages/book': typeof AdminPagesBookRoute
   '/admin/pages/contact': typeof AdminPagesContactRoute
@@ -237,6 +251,7 @@ export interface FileRoutesByTo {
   '/clients': typeof ClientsRoute
   '/contact': typeof ContactRoute
   '/insights': typeof InsightsRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/podcast': typeof PodcastRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
@@ -248,9 +263,10 @@ export interface FileRoutesByTo {
   '/ventures': typeof VenturesRoute
   '/wall-of-love': typeof WallOfLoveRoute
   '/why-ambesh': typeof WhyAmbeshRoute
-  '/work': typeof WorkRoute
   '/admin/login': typeof AdminLoginRoute
+  '/work/$slug': typeof WorkSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/work': typeof WorkIndexRoute
   '/admin/pages/about': typeof AdminPagesAboutRoute
   '/admin/pages/book': typeof AdminPagesBookRoute
   '/admin/pages/contact': typeof AdminPagesContactRoute
@@ -271,6 +287,7 @@ export interface FileRoutesById {
   '/clients': typeof ClientsRoute
   '/contact': typeof ContactRoute
   '/insights': typeof InsightsRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/podcast': typeof PodcastRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
@@ -282,9 +299,10 @@ export interface FileRoutesById {
   '/ventures': typeof VenturesRoute
   '/wall-of-love': typeof WallOfLoveRoute
   '/why-ambesh': typeof WhyAmbeshRoute
-  '/work': typeof WorkRoute
   '/admin/login': typeof AdminLoginRoute
+  '/work/$slug': typeof WorkSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/work/': typeof WorkIndexRoute
   '/admin/pages/about': typeof AdminPagesAboutRoute
   '/admin/pages/book': typeof AdminPagesBookRoute
   '/admin/pages/contact': typeof AdminPagesContactRoute
@@ -306,6 +324,7 @@ export interface FileRouteTypes {
     | '/clients'
     | '/contact'
     | '/insights'
+    | '/llms.txt'
     | '/podcast'
     | '/privacy'
     | '/profile'
@@ -317,9 +336,10 @@ export interface FileRouteTypes {
     | '/ventures'
     | '/wall-of-love'
     | '/why-ambesh'
-    | '/work'
     | '/admin/login'
+    | '/work/$slug'
     | '/admin/'
+    | '/work/'
     | '/admin/pages/about'
     | '/admin/pages/book'
     | '/admin/pages/contact'
@@ -338,6 +358,7 @@ export interface FileRouteTypes {
     | '/clients'
     | '/contact'
     | '/insights'
+    | '/llms.txt'
     | '/podcast'
     | '/privacy'
     | '/profile'
@@ -349,9 +370,10 @@ export interface FileRouteTypes {
     | '/ventures'
     | '/wall-of-love'
     | '/why-ambesh'
-    | '/work'
     | '/admin/login'
+    | '/work/$slug'
     | '/admin'
+    | '/work'
     | '/admin/pages/about'
     | '/admin/pages/book'
     | '/admin/pages/contact'
@@ -371,6 +393,7 @@ export interface FileRouteTypes {
     | '/clients'
     | '/contact'
     | '/insights'
+    | '/llms.txt'
     | '/podcast'
     | '/privacy'
     | '/profile'
@@ -382,9 +405,10 @@ export interface FileRouteTypes {
     | '/ventures'
     | '/wall-of-love'
     | '/why-ambesh'
-    | '/work'
     | '/admin/login'
+    | '/work/$slug'
     | '/admin/'
+    | '/work/'
     | '/admin/pages/about'
     | '/admin/pages/book'
     | '/admin/pages/contact'
@@ -405,6 +429,7 @@ export interface RootRouteChildren {
   ClientsRoute: typeof ClientsRoute
   ContactRoute: typeof ContactRoute
   InsightsRoute: typeof InsightsRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   PodcastRoute: typeof PodcastRoute
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
@@ -416,7 +441,8 @@ export interface RootRouteChildren {
   VenturesRoute: typeof VenturesRoute
   WallOfLoveRoute: typeof WallOfLoveRoute
   WhyAmbeshRoute: typeof WhyAmbeshRoute
-  WorkRoute: typeof WorkRoute
+  WorkSlugRoute: typeof WorkSlugRoute
+  WorkIndexRoute: typeof WorkIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -468,6 +494,13 @@ declare module '@tanstack/react-router' {
       path: '/insights'
       fullPath: '/insights'
       preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/podcast': {
@@ -547,13 +580,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WhyAmbeshRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/work': {
-      id: '/work'
-      path: '/work'
-      fullPath: '/work'
-      preLoaderRoute: typeof WorkRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/admin/': {
       id: '/admin/'
       path: '/'
@@ -567,6 +593,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/login'
       preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof AdminRouteRoute
+    }
+    '/work/': {
+      id: '/work/'
+      path: '/work'
+      fullPath: '/work/'
+      preLoaderRoute: typeof WorkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/$slug': {
+      id: '/work/$slug'
+      path: '/work/$slug'
+      fullPath: '/work/$slug'
+      preLoaderRoute: typeof WorkSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/admin/pages/about': {
       id: '/admin/pages/about'
@@ -683,6 +723,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClientsRoute: ClientsRoute,
   ContactRoute: ContactRoute,
   InsightsRoute: InsightsRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   PodcastRoute: PodcastRoute,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,
@@ -694,7 +735,8 @@ const rootRouteChildren: RootRouteChildren = {
   VenturesRoute: VenturesRoute,
   WallOfLoveRoute: WallOfLoveRoute,
   WhyAmbeshRoute: WhyAmbeshRoute,
-  WorkRoute: WorkRoute,
+  WorkSlugRoute: WorkSlugRoute,
+  WorkIndexRoute: WorkIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -18,6 +18,8 @@ export type RouteMeta = {
   keywords?: string;
   ogImage?: string;
   ogType?: "website" | "article" | "book" | "profile";
+  /** Keep the page out of search indexes (e.g. unapproved drafts). */
+  noindex?: boolean;
 };
 
 /**
@@ -35,7 +37,12 @@ export function buildMeta(m: RouteMeta) {
       { title: m.title },
       { name: "description", content: m.description },
       ...(m.keywords ? [{ name: "keywords", content: m.keywords }] : []),
-      { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
+      {
+        name: "robots",
+        content: m.noindex
+          ? "noindex, follow"
+          : "index, follow, max-image-preview:large, max-snippet:-1",
+      },
       { name: "author", content: "Ambesh Kumar Tiwari" },
 
       // OpenGraph

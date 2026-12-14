@@ -253,7 +253,7 @@ export const EXACT_DEFAULT_ABOUT_CONTENT = {
     j8_year: "2025",
     j8_title: "Products + International",
     j8_desc:
-      "Shipped LinkAssist and HireAssist. Delivered training at Landmark Group (Dubai), ISB (Hyderabad), Ministry of Finance (Tanzania).",
+      "Shipped LinkAssist and HireAssist. Delivered training at Landmark Group (Dubai), Ministry of Finance (Tanzania).",
   },
   builds: {
     eyebrow: "Built along the way",
@@ -550,19 +550,19 @@ export const EXACT_DEFAULT_TRAINING_CONTENT = {
     e1_location: "Dubai, UAE",
     e1_format: "Corporate AI & Automation Training",
     e1_image: "/training/landmark-group-dubai.webp",
-    e1_link: "",
+    e1_link: "/work/landmark-group-ai-training",
 
     e2_name: "ICSI",
-    e2_location: "New Delhi, India",
+    e2_location: "India",
     e2_format: "AI for Professional Services",
     e2_image: "",
-    e2_link: "",
+    e2_link: "/work/icsi-ai-training",
 
-    e3_name: "Ministry of Finance",
-    e3_location: "Tanzania",
+    e3_name: "Ministry of Finance, Tanzania",
+    e3_location: "Gurugram, India",
     e3_format: "Government AI Adoption",
     e3_image: "/training/ministry-of-finance-tanzania.webp",
-    e3_link: "",
+    e3_link: "/work/ministry-of-finance-tanzania-ai-training",
   },
   outcomes: {
     eyebrow: "After the training",

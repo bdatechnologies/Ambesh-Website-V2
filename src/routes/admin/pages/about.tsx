@@ -162,7 +162,7 @@ const EXACT_DEFAULT_ABOUT_CONTENT = {
     j8_year: "2025",
     j8_title: "Products + International",
     j8_desc:
-      "Shipped LinkAssist and HireAssist. Delivered training at Landmark Group (Dubai), ISB (Hyderabad), Ministry of Finance (Tanzania).",
+      "Shipped LinkAssist and HireAssist. Delivered training at Landmark Group (Dubai), Ministry of Finance (Tanzania).",
   },
   builds: {
     eyebrow: "Built along the way",

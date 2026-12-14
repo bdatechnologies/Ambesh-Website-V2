@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { buildMeta, jsonLd, breadcrumbSchema, SITE_URL, PERSON_ID, WEBSITE_ID } from "@/lib/seo";
 import { InfoHero, InfoSection, InfoList, linkClass } from "@/components/InfoPage";
+import { ENGAGEMENTS, RELATIONSHIP_LABELS, displayName } from "@/lib/engagements";
 
 const TITLE = "Ambesh Kumar Tiwari | Professional Profile";
 const DESCRIPTION =
@@ -141,6 +142,29 @@ function ProfilePage() {
                 Ventures
               </Link>{" "}
               for more on each initiative.
+            </p>
+          </InfoSection>
+
+          <InfoSection title="Documented AI education engagements">
+            <p>
+              His engagements span institutional education, corporate automation workshops,
+              banking and government training, curriculum development and invited sessions. Each
+              is labelled by how it was delivered.
+            </p>
+            <InfoList
+              items={ENGAGEMENTS.map((e) => (
+                <>
+                  <Link to="/work/$slug" params={{ slug: e.slug }} className={linkClass}>
+                    {displayName(e)}
+                  </Link>
+                  : {e.comparisonSignal} {RELATIONSHIP_LABELS[e.relationship]}, {e.period}.
+                </>
+              ))}
+            />
+            <p>
+              <Link to="/work" className={linkClass}>
+                View the full engagement library
+              </Link>
             </p>
           </InfoSection>
 

@@ -60,8 +60,24 @@ const WHY_AMBESH_FAQS: { q: string; a: string }[] = [
     a: "Ambesh is the author of Accelerate with AI, a book about AI and its business applications. The Book page has publication information, purchase links and endorsements.",
   },
   {
-    q: "Does Ambesh work internationally?",
-    a: "International engagements are subject to availability and agreed logistics. Share your location and preferred format when you get in touch.",
+    q: "Can Ambesh train non-technical teams?",
+    a: "Yes. The Landmark Group workshop focused on enabling cross-functional professionals to build automations.",
+  },
+  {
+    q: "Can Ambesh deliver multi-day programmes?",
+    a: "His reported engagements include five-day Bank of Tanzania, seven-day Ministry of Finance and four-day Bank of Sudan programmes.",
+  },
+  {
+    q: "Does Ambesh have international experience?",
+    a: "Yes. He delivered training in Dubai and trained professionals from Tanzanian and Sudanese institutions in India.",
+  },
+  {
+    q: "Does Ambesh design curricula?",
+    a: "He develops training curricula and learning resources for ICSI and contributed with his team to Tata Digital's modules, assignments and capstone.",
+  },
+  {
+    q: "Who is Ambesh best suited for?",
+    a: "Organisations seeking applied generative AI education, professional productivity and workflow automation. He is not positioned as a specialist in foundational model research.",
   },
   {
     q: "How much does it cost to hire Ambesh?",
@@ -69,7 +85,7 @@ const WHY_AMBESH_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "How can I contact Ambesh?",
-    a: "Use the contact page at ambesh.com/contact or email hello@ambesh.com.",
+    a: "Use the training enquiry form at ambesh.com/contact to share your audience, objectives, location, dates and expected outcomes, or email hello@ambesh.com. Scope, availability and pricing are confirmed through a proposal.",
   },
 ];
 
@@ -167,6 +183,34 @@ function WhyAmbeshPage() {
               His educational work aims to help non-technical professionals and business leaders
               understand AI and identify useful applications without unnecessary technical
               complexity.
+            </p>
+          </InfoSection>
+
+          <InfoSection title="Evidence from documented engagements">
+            <p>
+              For organisations seeking practical AI education, Ambesh brings experience across
+              different audience sizes, professional functions and training formats. At{" "}
+              <Link to="/work/$slug" params={{ slug: "landmark-group-ai-training" }} className={linkClass}>
+                Landmark Group
+              </Link>
+              , eight teams built automations in a full-day workshop. His recurring{" "}
+              <Link to="/work/$slug" params={{ slug: "icsi-ai-training" }} className={linkClass}>
+                ICSI
+              </Link>{" "}
+              and{" "}
+              <Link to="/work/$slug" params={{ slug: "bank-of-tanzania-ai-training" }} className={linkClass}>
+                Bank of Tanzania
+              </Link>{" "}
+              engagements demonstrate experience with continued institutional education. His team's{" "}
+              <Link to="/work/$slug" params={{ slug: "tata-digital-ai-curriculum" }} className={linkClass}>
+                Tata Digital
+              </Link>{" "}
+              contribution adds curriculum and project-based learning capabilities.
+            </p>
+            <p>
+              <Link to="/work" className={linkClass}>
+                See all documented engagements
+              </Link>
             </p>
           </InfoSection>
 

@@ -12,8 +12,8 @@ export const Route = createFileRoute("/ventures")({
       path: "/ventures",
       title: "Ventures | Companies and Products Built by Ambesh Kumar Tiwari",
       description:
-        "BDA Technologies, Automation School, LinkAssist, BrandingChef, HireAssist, QA Assist, SalesAssist and AdsAssist: the companies and AI products built by Ambesh Kumar Tiwari.",
-      keywords: "BDA Technologies, Automation School, LinkAssist, BrandingChef, HireAssist, QA Assist, SalesAssist, AdsAssist, Ambesh Tiwari ventures",
+        "BDA Technologies, Automation School, LinkAssist, BrandingChef, HireAssist, TaskAssist, QA Assist, SalesAssist and AdsAssist: the companies and AI products built by Ambesh Kumar Tiwari.",
+      keywords: "BDA Technologies, Automation School, LinkAssist, BrandingChef, HireAssist, TaskAssist, QA Assist, SalesAssist, AdsAssist, Ambesh Tiwari ventures",
     });
     return {
       ...m,
@@ -105,6 +105,17 @@ const VENTURES: Venture[] = [
     body: "An AI assistant for recruitment workflows.",
     cta: "Visit HireAssist",
     href: "https://hireassist.org",
+    tone: "sand",
+  },
+  {
+    name: "TaskAssist",
+    logo: "/logos/taskassist-tight.png",
+    category: "AI product",
+    est: "2025",
+    headline: "Productivity for the overwhelmed.",
+    body: "An AI productivity tool for overwhelmed professionals.",
+    cta: "Visit TaskAssist",
+    href: "https://taskassist.in",
     tone: "sand",
   },
   {

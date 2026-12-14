@@ -510,6 +510,15 @@ function TrainingPage() {
               </Reveal>
             ))}
           </div>
+          <Reveal>
+            <Link
+              to="/work"
+              className="group mt-10 inline-flex items-center gap-2 text-base font-semibold text-ink underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent"
+            >
+              Explore all nine documented engagements
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
         </div>
       </section>
 

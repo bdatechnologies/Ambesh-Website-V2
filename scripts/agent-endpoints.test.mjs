@@ -172,12 +172,64 @@ describe("identity and hiring pages", () => {
     }
   });
 
-  it("permanently redirects the retired /work page to /ventures", async () => {
+});
+
+describe("engagement library", () => {
+  const SLUGS = [
+    "icsi-ai-training",
+    "landmark-group-ai-training",
+    "bank-of-tanzania-ai-training",
+    "ministry-of-finance-tanzania-ai-training",
+    "tata-digital-ai-curriculum",
+    "ieee-vizag-ai-session",
+    "iferp-ai-training",
+    "growth-school-gen-ai-b2b",
+    "bank-of-sudan-ai-training",
+  ];
+
+  it("serves /work as server-rendered HTML linking all nine engagements", async () => {
     const res = await get("/work", BROWSER_ACCEPT);
-    assert.equal(res.status, 301);
-    assert.match(res.headers.get("location") || "", /\/ventures$/);
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    for (const slug of SLUGS) assert.ok(html.includes(`href="/work/${slug}"`), slug);
+  });
+
+  it("gives every engagement its own H1, title, canonical, Article and breadcrumb", async () => {
     const sitemap = await (await get("/sitemap.xml")).text();
-    assert.doesNotMatch(sitemap, /ambesh\.com\/work</);
+    const llms = await (await get("/llms.txt")).text();
+    const titles = new Set();
+    for (const slug of SLUGS) {
+      const res = await get(`/work/${slug}`, BROWSER_ACCEPT);
+      assert.equal(res.status, 200, slug);
+      const html = await res.text();
+      assert.match(html, /<h1[^>]*>[^<]+<\/h1>/, `${slug} H1`);
+      const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+      assert.ok(title && !titles.has(title), `${slug} unique title`);
+      titles.add(title);
+      assert.ok(html.includes(`<link rel="canonical" href="${CANONICAL}/work/${slug}"/>`), `${slug} canonical`);
+      const blocks = jsonLdBlocks(html);
+      const article = blocks.find((b) => b["@type"] === "Article");
+      assert.equal(article?.author?.["@id"], `${CANONICAL}/#person`, `${slug} Article author`);
+      assert.ok(blocks.some((b) => b["@type"] === "BreadcrumbList"), `${slug} breadcrumb`);
+      assert.ok(!blocks.some((b) => ["Review", "Event", "EmployeeRole"].includes(b["@type"])), slug);
+      // Drafts stay out of indexes; approved pages are listed.
+      const draft = /<meta name="robots" content="noindex/.test(html);
+      const listed = sitemap.includes(`${CANONICAL}/work/${slug}<`);
+      assert.equal(listed, !draft, `${slug} sitemap matches approval`);
+      assert.equal(llms.includes(`/work/${slug})`), !draft, `${slug} llms.txt matches approval`);
+    }
+  });
+
+  it("returns 404 for an unknown engagement", async () => {
+    const res = await get("/work/not-a-real-engagement", BROWSER_ACCEPT);
+    assert.equal(res.status, 404);
+  });
+
+  it("links the library from training, profile and why-ambesh", async () => {
+    for (const path of ["/training", "/profile", "/why-ambesh"]) {
+      const html = await (await get(path, BROWSER_ACCEPT)).text();
+      assert.ok(html.includes('href="/work"'), `${path} links to /work`);
+    }
   });
 
   it("serves the new pages as markdown for agents", async () => {
