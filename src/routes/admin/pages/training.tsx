@@ -166,12 +166,13 @@ const EXACT_DEFAULT_TRAINING_CONTENT = {
     list: "Fintech, SaaS, Manufacturing, Retail, FMCG, Edtech, Logistics, Real estate, Legal, Consulting, Media",
   },
   cta: {
-    eyebrow: "Bring training to your team",
-    heading: "Bring practical AI training *to your team.*",
+    eyebrow: "Invest in Your People",
+    heading: "Your People's Potential.\n*Your Organisation's Future.*",
     subheading:
-      "Share your team size, department and goal. We will suggest the right format after a short discovery call.",
-    btn_text: "Request a Training",
-    wa_btn_text: "WhatsApp Ambesh",
+      "Let's equip your people with the knowledge, skills and confidence to embrace the opportunities of AI.",
+    btn_text: "Request a Training Proposal",
+    profile_btn_text: "Download Trainer Profile",
+    profile_pdf: "",
   },
 };
 

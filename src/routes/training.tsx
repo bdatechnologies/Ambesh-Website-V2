@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import {
+  ArrowDown,
   ArrowRight,
   BookOpen,
   Bot,
@@ -20,12 +21,9 @@ import {
 } from "lucide-react";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { Reveal } from "@/components/Reveal";
-import { TypeLine } from "@/components/TypeLine";
 import { buildMeta, jsonLd, breadcrumbSchema, faqSchema, SITE_URL, PERSON_ID } from "@/lib/seo";
 import { TrainingFaq, TRAINING_FAQS } from "@/components/TrainingFaq";
-import { whatsappUrl, WA_MESSAGES } from "@/lib/wa";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
-import { ParticleField } from "@/components/ParticleField";
 import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_TRAINING_CONTENT } from "@/lib/cms-defaults";
@@ -632,92 +630,55 @@ function TrainingPage() {
       <TrainingFaq />
 
       {/* CTA */}
-      <section className="cta-dark relative overflow-hidden border-b border-white/10">
-        <ParticleField className="opacity-70" color="rgba(255,255,255,0.8)" count={26} seed={11} />
-        <div
-          className="pointer-events-none absolute -top-40 left-1/2 h-[40rem] w-[40rem] -translate-x-1/2 rounded-full opacity-30 blur-3xl"
-          style={{ background: "var(--accent)" }}
-          aria-hidden
-        />
-        <div className="pointer-events-none absolute inset-0 md:hidden" aria-hidden>
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(125% 70% at 50% -12%, color-mix(in oklch, var(--accent) 28%, transparent) 0%, transparent 62%)",
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(75% 45% at 100% 105%, color-mix(in oklch, var(--accent) 18%, transparent) 0%, transparent 55%)",
-            }}
-          />
-          <div
-            className="absolute inset-x-0 top-0 h-px"
-            style={{
-              background:
-                "linear-gradient(90deg, transparent, color-mix(in oklch, var(--accent) 55%, transparent) 50%, transparent)",
-            }}
-            aria-hidden
-          />
-        </div>
-        <div className="container-edit relative py-14 md:py-24 lg:py-32">
+      <section className="relative bg-canvas pb-16 pt-4 md:pb-24">
+        <div className="container-edit">
           <Reveal>
-            <p className="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-white/50">
-              <Sparkles className="mr-2 inline h-3 w-3" />
-              {cms.cta.eyebrow}
-            </p>
-            <h2 className="mt-6 max-w-4xl font-display text-5xl font-extrabold leading-[1.02] tracking-[-0.03em] text-white md:text-7xl">
-              <RichHeading text={cms.cta.heading} />
-            </h2>
-            <p className="mt-8 max-w-2xl text-lg leading-[1.6] text-white/70 md:text-xl">
-              {cms.cta.subheading}
-            </p>
-            <div className="mt-10 flex flex-row items-center gap-1.5 sm:gap-3">
-              <Link
-                to="/contact"
-                search={{ service: "training" }}
-                className="btn-premium group inline-flex h-11 flex-1 items-center justify-center gap-1 min-[375px]:gap-1.5 whitespace-nowrap rounded-full px-2 min-[375px]:px-3 text-[11px] min-[360px]:text-xs min-[400px]:text-sm font-semibold text-white transition-all duration-300 sm:h-14 sm:flex-none sm:gap-2 sm:justify-start sm:px-8 sm:text-base"
-              >
-                <span className="relative z-10 flex items-center gap-1.5 sm:gap-2">
-                  {cms.cta.btn_text}
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 sm:h-4 sm:w-4" />
-                </span>
-              </Link>
-              <a
-                href={whatsappUrl(WA_MESSAGES.training)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp Ambesh"
-                className="wa-btn relative inline-flex h-11 flex-1 items-center justify-center gap-1 min-[375px]:gap-2 overflow-hidden whitespace-nowrap rounded-full border border-white/20 bg-[#25D366] pl-1.5 pr-2 min-[375px]:pl-2.5 min-[375px]:pr-3 text-[11px] min-[360px]:text-xs min-[400px]:text-sm text-white transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-[#1fb958] hover:shadow-[0_12px_40px_-8px_rgba(37,211,102,0.65)] active:scale-[0.98] sm:h-14 sm:flex-none sm:justify-start sm:gap-2.5 sm:pl-4 sm:pr-7 sm:text-base"
-              >
-                <span className="wa-shine" aria-hidden />
-                <span className="flex shrink-0 items-center">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden="true"
-                    className="h-4 w-4 sm:h-6 sm:w-6"
+            <div className="bg-ink relative overflow-hidden rounded-[28px] px-6 py-14 text-center md:px-12 md:py-20">
+              <div
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  backgroundImage:
+                    "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)",
+                  backgroundSize: "48px 48px",
+                }}
+                aria-hidden
+              />
+              <div
+                className="pointer-events-none absolute -top-40 left-1/2 h-[28rem] w-[28rem] -translate-x-1/2 rounded-full bg-accent/30 blur-3xl"
+                aria-hidden
+              />
+              <div className="relative mx-auto max-w-3xl">
+                <p className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.22em] text-[#a5b4fc]">
+                  {cms.cta.eyebrow}
+                </p>
+                <h2 className="mt-5 font-display text-4xl font-extrabold leading-[1.1] tracking-[-0.03em] !text-white md:text-5xl">
+                  <RichHeading text={cms.cta.heading} />
+                </h2>
+                <p className="mx-auto mt-6 max-w-2xl text-lg leading-[1.6] text-white/75">
+                  {cms.cta.subheading}
+                </p>
+                <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                  <Link
+                    to="/contact"
+                    search={{ service: "training" }}
+                    className="btn-premium group inline-flex h-14 items-center justify-center gap-2 rounded-full px-8 text-base font-semibold !text-white"
                   >
-                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-                  </svg>
-                </span>
-                <span className="sm:hidden">{cms.cta.wa_btn_text}</span>
-                <TypeLine
-                  text={cms.cta.wa_btn_text}
-                  loop
-                  className="hidden whitespace-nowrap sm:block sm:min-w-[16ch]"
-                />
-              </a>
+                    {cms.cta.btn_text}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                  {cms.cta.profile_pdf && (
+                    <a
+                      href={cms.cta.profile_pdf}
+                      download
+                      className="inline-flex h-14 items-center justify-center gap-2 rounded-full border border-white/25 px-8 text-base font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5"
+                    >
+                      {cms.cta.profile_btn_text}
+                      <ArrowDown className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
-            <p className="mt-6 text-sm opacity-80">
-              Choosing an AI trainer?{" "}
-              <Link to="/why-ambesh" className="font-semibold underline underline-offset-4">
-                See why organisations work with Ambesh
-              </Link>
-            </p>
           </Reveal>
         </div>
       </section>
