@@ -305,7 +305,7 @@ function HomePage() {
                     aria-hidden
                   >
                     <div
-                      className="absolute inset-0 rounded-full border border-dashed"
+                      className="absolute inset-0 rounded-full border border-dashed motion-safe:animate-[spin_80s_linear_infinite]"
                       style={{ borderColor: "color-mix(in oklab, var(--accent) 45%, transparent)" }}
                     />
                   </div>
