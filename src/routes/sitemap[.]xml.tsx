@@ -5,9 +5,10 @@ import { SITE_URL } from "@/lib/seo";
 const PAGES: { path: string; priority: string; changefreq: string }[] = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/about", priority: "0.9", changefreq: "monthly" },
-  { path: "/services", priority: "0.9", changefreq: "monthly" },
   { path: "/training", priority: "0.9", changefreq: "monthly" },
   { path: "/book", priority: "0.8", changefreq: "monthly" },
+  { path: "/wall-of-love", priority: "0.7", changefreq: "weekly" },
+  { path: "/ventures", priority: "0.7", changefreq: "monthly" },
   { path: "/podcast", priority: "0.7", changefreq: "weekly" },
   { path: "/contact", priority: "0.7", changefreq: "yearly" },
   { path: "/privacy", priority: "0.3", changefreq: "yearly" },

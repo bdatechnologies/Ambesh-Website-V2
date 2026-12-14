@@ -4,59 +4,59 @@
 
 export const EXACT_DEFAULT_HOME_CONTENT = {
   hero: {
-    eyebrow: "AI Strategist  |  Author  |  Entrepreneur",
-    heading: "I Help Founders Scale Their [Service Business] *Without Depending on Them.*",
+    eyebrow: "Entrepreneur  |  Author  |  AI Educator",
+    heading: "Helping businesses\n[scale] *in the age of AI.*",
     subheading:
-      "For over 13 years, I've worked across business development, sales, marketing, branding, operations, technology, and entrepreneurship. Today, I help founders simplify their business, build better systems, and use AI where it creates real business value.",
-    quote: "A business that only runs when the founder pushes it, is a job with extra steps.",
+      "I'm Ambesh. Over the past 13 years, I've worked across business development, marketing, technology and entrepreneurship. Today, I help businesses build better systems, empower people and make AI part of everyday work.",
+    quote: "The biggest opportunity with AI is how we rethink the way we work.",
     floatingBadge1: "13+ Years of Experience",
     floatingBadge2: "100+ Businesses Scaled",
     floatingBadge3: "5,000+ Professionals Trained",
   },
   problems: {
-    section_eyebrow: "The Problems I Solve",
-    section_heading: "Running a business\nshouldn't feel like\n*putting out fires\nevery day.*",
-    section_subheading: "I help founders solve problems like:",
-    problem_1: "Everything depends on me to keep the business running",
-    problem_2: "My team isn't productive without constant supervision",
-    problem_3: "We don't know where AI actually fits in our business",
-    problem_4: "Sales and marketing teams aren't aligned or connected",
-    problem_5: "We waste too much time on manual, repetitive tasks",
-    problem_6: "We have too many software tools but poor execution",
+    section_eyebrow: "The AI Opportunity",
+    section_heading: "Everyone is talking about AI.\n*Few know how to put it to work.*",
+    section_subheading: "These are some of the most common challenges I hear from business leaders and professionals:",
+    problem_1: "We know AI is important, but we don't know where to start.",
+    problem_2: "We're using ChatGPT, but we know AI can do much more.",
+    problem_3: "How can we prepare our team for the age of AI?",
+    problem_4: "Which AI tools are actually worth investing in?",
+    problem_5: "How can we automate repetitive work using AI?",
+    problem_6: "How do we integrate AI into our existing business?",
   },
   ease: {
     section_eyebrow: "My Approach",
-    section_heading: "Better businesses aren't built by *adding more tools.*",
+    section_heading: "AI should simplify work,\n*not complicate it.*",
     section_subheading:
-      "They're built by improving the way work gets done. The EASE Framework is a structured path to simplification, clarity, and automation.",
+      "I believe successful AI adoption starts with understanding how people work. The EASE Framework is my approach to simplifying processes, adopting AI and turning ideas into everyday practice.",
     framework_title: "The EASE Framework",
     stage1_label: "Eliminate",
-    stage1_desc: "Remove work that doesn't create value.",
+    stage1_desc: "Remove unnecessary tasks and complexity.",
     stage2_label: "Automate",
-    stage2_desc: "Use AI only after the process is clear.",
+    stage2_desc: "Use AI to reduce manual and repetitive work.",
     stage3_label: "Streamline",
-    stage3_desc: "Connect people, processes, and technology.",
+    stage3_desc: "Connect people, processes and technology.",
     stage4_label: "Execute",
-    stage4_desc: "Turn ideas into consistent business results.",
+    stage4_desc: "Make AI part of everyday work.",
   },
   howIHelp: {
     section_eyebrow: "How I Help",
-    section_heading: "I Build. I Advise. *I Train.*",
+    section_heading: "I build. I advise.\n*I educate.*",
     section_subheading:
-      "Practical, hands-on support for founder-led businesses. Building software-driven operations, advising on management processes, and training teams for AI adoption.",
-    card1_title: "Build",
-    card1_eyebrow: "Operating Systems",
-    card1_desc: "I build practical AI products to turn messy business operations into systems people actually use.",
-    card2_title: "Advice",
-    card2_eyebrow: "Better Ways of Working",
-    card2_desc: "I help founders improve systems, align execution rhythms, and drive practical AI adoption across the team.",
-    card3_title: "Train",
-    card3_eyebrow: "Practical AI Training",
-    card3_desc: "I help teams & professionals to use AI in their daily work, not only learn about new tools.",
+      "My work with AI goes beyond teaching and consulting. I build AI products, help organisations adopt AI and equip people with the skills to thrive in a changing world.",
+    card1_title: "Build.",
+    card1_eyebrow: "AI Solutions & Automation",
+    card1_desc: "I build AI products and intelligent systems that simplify work and unlock new possibilities for businesses.",
+    card2_title: "Advise.",
+    card2_eyebrow: "AI Strategy & Adoption",
+    card2_desc: "I help business leaders identify AI opportunities, make informed decisions and move from exploration to implementation.",
+    card3_title: "Educate.",
+    card3_eyebrow: "AI Training & Speaking",
+    card3_desc: "I help teams and professionals understand AI, develop practical skills and confidently apply them in everyday work.",
   },
   testimonials: {
-    section_eyebrow: "What clients say",
-    section_heading: "Results that speak *for themselves.*",
+    section_eyebrow: "Words that matter",
+    section_heading: "What people say *about my work.*",
     t1_quote:
       "Ambesh didn't just teach AI — he rewired how our team thinks about work. Three months later, we've cut manual reporting time by 60% and our managers actually own their numbers.",
     t1_name: "Chief Operating Officer",
@@ -71,22 +71,22 @@ export const EXACT_DEFAULT_HOME_CONTENT = {
     t3_role: "Large Retail Group, India",
   },
   ventures: {
-    section_eyebrow: "Brands and Products",
-    section_heading: "I do not only advise.\n*I build.*",
+    section_eyebrow: "What I'm building",
+    section_heading: "Ideas are easy.\n*Building is where I learn.*",
     section_subheading:
-      "Building products has taught me lessons that cannot be learned from presentations. You have to understand customers, make difficult choices, work with a team, manage costs and make the product useful enough for people to keep using it.",
+      "Building companies and products keeps me close to the challenges businesses face. It gives me a space to experiment with AI, test ideas and discover what works beyond the classroom.",
     v1_title: "BDA Technologies",
     v1_eyebrow: "Business systems & automation",
-    v1_desc: "BDA Technologies helps founder-led businesses improve reporting, workflows, dashboards, automation and use of AI.",
-    v2_title: "LinkAssist",
+    v1_desc: "Helping businesses transform the way they operate through better systems, technology and AI.",
+    v2_title: "LinkAssist.ai",
     v2_eyebrow: "AI support for LinkedIn authority",
-    v2_desc: "LinkAssist helps professionals find ideas, write stronger LinkedIn content and build authority with more consistency.",
+    v2_desc: "Helping professionals turn their expertise into content, build authority and generate business through LinkedIn.",
     v3_title: "Automation School",
     v3_eyebrow: "AI Training For Professionals",
-    v3_desc: "Practical AI training courses and customized corporate programs designed for hands-on operational adoption.",
+    v3_desc: "Helping individuals and organisations develop practical skills in AI, automation and emerging technologies.",
   },
   stats: {
-    section_eyebrow: "Selected Work",
+    section_eyebrow: "AI in action",
     section_heading: "Work across companies, *teams and institutions.*",
     section_subheading:
       "I have worked with founders, corporate teams, professional bodies, educational institutions and government organisations.",
@@ -102,15 +102,16 @@ export const EXACT_DEFAULT_HOME_CONTENT = {
   about: {
     section_eyebrow: "About",
     section_heading: "Meet *Ambesh.*",
-    intro: "I am Ambesh Tiwari, an AI Trainer, Business Systems Consultant, author and founder of BDA Technologies.",
+    intro: "I am Ambesh Kumar Tiwari, an AI Trainer, Business Systems Consultant, author and founder of BDA Technologies.",
     quote: "They were caused by unclear systems and inconsistent execution.",
     closing: "Today, I help businesses close that gap. I help founders build businesses that are simpler to run and easier to grow.",
   },
   book: {
-    section_eyebrow: "THE BOOK",
+    section_eyebrow: "MY BOOK",
     section_heading: "Accelerate *with AI.*",
-    section_subheading: "A simple guide to using AI in business.",
-    desc: "Accelerate with AI helps founders and professionals understand what AI can do and how they can start using it in practical work.",
+    section_subheading: "The AI revolution is here. Make it your advantage.",
+    desc: "I wrote this book for business leaders and professionals who want to understand AI without getting lost in its technical complexities.",
+    desc2: "Drawing from my experience in business and technology, I explore how AI can help you make better decisions, improve productivity and discover new opportunities for growth.",
   },
   cta: {
     heading: "Ready to Build a Business *That Runs Better?*",
@@ -123,21 +124,28 @@ export const EXACT_DEFAULT_HOME_CONTENT = {
 
 export const EXACT_DEFAULT_ABOUT_CONTENT = {
   hero: {
-    eyebrow: "About",
-    heading: "I help founders turn business chaos *into systems.*",
+    eyebrow: "Behind the professional bio",
+    heading: "Hello, I'm\n*Ambesh Kumar Tiwari.*",
+    tagline: "Entrepreneur. Author. AI Educator.",
     subheading:
-      "I am Ambesh Tiwari, a practical AI adoption partner, automation strategist, author, and founder of BDA Technologies. My work combines hands-on training, custom workflow design, and process implementation to help organizations run without founder dependency.",
-    button_text: "Work With Ambesh",
+      "I grew up in a small town with big ambitions and a curiosity about how things work.",
+    paragraph_2:
+      "That curiosity has taken me from engineering and marketing to building companies, writing a book and teaching artificial intelligence across industries and borders.",
+    paragraph_3:
+      "I'm still learning, still building and still discovering what's possible when people and technology come together.",
+    button_text: "Discover my journey",
     since: "Building since 2017",
   },
   pullQuote: {
-    eyebrow: "A line he keeps coming back to",
-    quote_p1: "You don't need to be perfect in everything to achieve your dreams.",
-    quote_p2: "You just have to find someone who knows what you don't.",
+    eyebrow: "A belief I live by",
+    quote_p1: "You don't have to know everything.",
+    quote_p2: "You just have to be willing to learn from those who know what you don't.",
+    note: "This belief has shaped my journey as an entrepreneur, educator and lifelong learner.",
+    author: "Ambesh Kumar Tiwari",
   },
   story: {
-    eyebrow: "The story",
-    heading: "From small town to building across *three continents.*",
+    eyebrow: "My story",
+    heading: "Small town. Big dreams.\n*A curiosity that never faded.*",
     paragraph_1:
       "I started by helping people understand AI and automation in a practical way. Over time, one pattern became clear: most businesses do not struggle because they lack tools. They struggle because their execution depends too much on the founder.",
     paragraph_2:
@@ -615,13 +623,13 @@ export const EXACT_DEFAULT_BOOK_CONTENT = {
     heading: "The people who *read it first.*",
     featured_label: "Featured endorsement",
     featured_quote:
-      "In his timely new book, Accelerate with AI, growth consultant and entrepreneur Ambesh Tiwari has provided something the business world sorely needs: a strategically focused, practical, and accessible guide to the myriad ways in which firms of all sizes can harness artificial intelligence to be more efficient and effective.",
+      "In his timely new book, Accelerate with AI, growth consultant and entrepreneur Ambesh Kumar Tiwari has provided something the business world sorely needs: a strategically focused, practical, and accessible guide to the myriad ways in which firms of all sizes can harness artificial intelligence to be more efficient and effective.",
     featured_name: "William Koehler, Ph.D.",
     featured_role:
       "Dean, Sloane School of Business & Communication, Regis College, Massachusetts, USA",
     featured_initials: "WK",
     end1_quote:
-      "If businesses want to leverage AI to get ahead, Ambesh Tiwari's insights and takeaways are certainly a fundamental stepping stone in this field.",
+      "If businesses want to leverage AI to get ahead, Ambesh Kumar Tiwari's insights and takeaways are certainly a fundamental stepping stone in this field.",
     end1_name: "Madhu C Dutta-Koehler, PhD, MIT",
     end1_role: "Founder and President, The Greener Health Corp.",
     end2_quote:
@@ -640,7 +648,7 @@ export const EXACT_DEFAULT_BOOK_CONTENT = {
   author: {
     eyebrow: "About the author",
     bio_text:
-      "Ambesh Tiwari is the founder of BDA Technologies, host of the _Inspire with Ambesh_ podcast, and an AI trainer who has worked with *5,000+ professionals* across 50+ organisations in India, UAE and Africa. He blends an engineering background with an MBA in International Marketing, a decade of business building, and a practical, no-hype approach to AI that comes from using it in his own work every day.",
+      "Ambesh Kumar Tiwari is the founder of BDA Technologies, host of the _Inspire with Ambesh_ podcast, and an AI trainer who has worked with *5,000+ professionals* across 50+ organisations in India, UAE and Africa. He blends an engineering background with an MBA in International Marketing, a decade of business building, and a practical, no-hype approach to AI that comes from using it in his own work every day.",
     link_text: "Read the full story",
     link_url: "/about",
   },
@@ -920,7 +928,7 @@ export const EXACT_DEFAULT_PRIVACY_CONTENT = {
     sec10_title: "10. Grievance officer",
     sec10_intro:
       "In accordance with the Information Technology Act, 2000 and the DPDP Act, 2023, the Grievance Officer for this website is:",
-    name: "Ambesh Tiwari",
+    name: "Ambesh Kumar Tiwari",
     company: "BDA Technologies Pvt. Ltd., Delhi, India",
     email: "hello@ambesh.com",
     sla: "Grievances are acknowledged within 48 hours and resolved within 30 days.",
@@ -935,7 +943,7 @@ export const EXACT_DEFAULT_TERMS_CONTENT = {
   },
   intro: {
     intro_text:
-      'These Terms of Use ("Terms") govern your access to and use of ambeshtiwari.com and the related properties ambesh.com, ambesh.in and acceleratewithai.in, along with any training, consulting, coaching, books, podcasts or related services offered by Ambesh Tiwari through BDA Technologies Pvt. Ltd., Delhi (collectively, the "Services"). By accessing the website or engaging the Services, you agree to be bound by these Terms. These Terms are an electronic contract under the Information Technology Act, 2000 and do not require any physical or digital signature.',
+      'These Terms of Use ("Terms") govern your access to and use of ambeshtiwari.com and the related properties ambesh.com, ambesh.in and acceleratewithai.in, along with any training, consulting, coaching, books, podcasts or related services offered by Ambesh Kumar Tiwari through BDA Technologies Pvt. Ltd., Delhi (collectively, the "Services"). By accessing the website or engaging the Services, you agree to be bound by these Terms. These Terms are an electronic contract under the Information Technology Act, 2000 and do not require any physical or digital signature.',
   },
   clauses: {
     sec1_title: "1. Eligibility",
@@ -948,11 +956,11 @@ export const EXACT_DEFAULT_TERMS_CONTENT = {
 
     sec3_title: "3. Intellectual property",
     sec3_body:
-      "All content on this website, including text, graphics, logos, images, videos, course material, frameworks, presentations, the book Accelerate with AI and the podcast The Ambesh Tiwari Show, is the intellectual property of Ambesh Tiwari and Ambesh Tiwari Consulting and is protected under the Copyright Act, 1957 and the Trade Marks Act, 1999. No part may be reproduced, distributed or used commercially without prior written consent.",
+      "All content on this website, including text, graphics, logos, images, videos, course material, frameworks, presentations, the book Accelerate with AI and the podcast The Ambesh Kumar Tiwari Show, is the intellectual property of Ambesh Kumar Tiwari and Ambesh Kumar Tiwari Consulting and is protected under the Copyright Act, 1957 and the Trade Marks Act, 1999. No part may be reproduced, distributed or used commercially without prior written consent.",
 
     sec4_title: "4. Services and engagements",
     sec4_body:
-      "Specific Services (corporate training, workshops, keynotes, consulting, coaching) are governed by a separate written proposal, statement of work or engagement letter signed between you and Ambesh Tiwari Consulting. In case of conflict, the signed engagement document prevails over these Terms.",
+      "Specific Services (corporate training, workshops, keynotes, consulting, coaching) are governed by a separate written proposal, statement of work or engagement letter signed between you and Ambesh Kumar Tiwari Consulting. In case of conflict, the signed engagement document prevails over these Terms.",
 
     sec5_title: "5. Fees and payments",
     sec5_body:
@@ -968,11 +976,11 @@ export const EXACT_DEFAULT_TERMS_CONTENT = {
 
     sec8_title: "8. Limitation of liability",
     sec8_body:
-      "To the maximum extent permitted by Indian law, Ambesh Tiwari, BDA Technologies Pvt. Ltd. and their associates shall not be liable for any indirect, incidental, consequential, special or punitive damages arising out of your use of the website or Services. Aggregate liability for any direct claim shall not exceed the fees paid by you for the specific engagement in the preceding three months.",
+      "To the maximum extent permitted by Indian law, Ambesh Kumar Tiwari, BDA Technologies Pvt. Ltd. and their associates shall not be liable for any indirect, incidental, consequential, special or punitive damages arising out of your use of the website or Services. Aggregate liability for any direct claim shall not exceed the fees paid by you for the specific engagement in the preceding three months.",
 
     sec9_title: "9. Indemnity",
     sec9_body:
-      "You agree to indemnify and hold harmless Ambesh Tiwari, Ambesh Tiwari Consulting, their employees and associates from any claim, loss, liability or expense (including reasonable legal fees) arising out of your breach of these Terms or violation of any law.",
+      "You agree to indemnify and hold harmless Ambesh Kumar Tiwari, Ambesh Kumar Tiwari Consulting, their employees and associates from any claim, loss, liability or expense (including reasonable legal fees) arising out of your breach of these Terms or violation of any law.",
 
     sec10_title: "10. Third-party links and tools",
     sec10_body:

@@ -38,24 +38,52 @@ export async function getSession() {
 
 // ─── Content helpers ──────────────────────────────────────────────────────────
 
-export async function getPageContent(page: string): Promise<Record<string, Record<string, string>>> {
-  const { data, error } = await supabase
-    .from("site_content")
-    .select("*")
-    .eq("page", page);
+type PageContent = Record<string, Record<string, string>>;
 
-  if (error) {
-    console.error("Error fetching content:", error);
-    return {};
+async function fetchPageContent(page: string): Promise<PageContent | null> {
+  try {
+    const { data, error } = await supabase.from("site_content").select("*").eq("page", page);
+    if (error || !data) {
+      if (error) console.error("Error fetching content:", error);
+      return null;
+    }
+    // Shape: { section: { key: value } }
+    const shaped: PageContent = {};
+    for (const item of data as ContentItem[]) {
+      if (!shaped[item.section]) shaped[item.section] = {};
+      shaped[item.section][item.key] = item.value;
+    }
+    return shaped;
+  } catch (err) {
+    console.error("Error fetching content:", err);
+    return null;
   }
+}
 
-  // Shape: { section: { key: value } }
-  const shaped: Record<string, Record<string, string>> = {};
-  for (const item of data as ContentItem[]) {
-    if (!shaped[item.section]) shaped[item.section] = {};
-    shaped[item.section][item.key] = item.value;
-  }
-  return shaped;
+// Page content already fetched in this browser session, so moving between pages is instant.
+const pageContentCache = new Map<string, PageContent>();
+
+// Never hold up a page change for longer than this waiting on the database. If it is
+// slower, the page renders with its built-in defaults and fills in once content arrives.
+const CLIENT_WAIT_MS = 600;
+const SERVER_WAIT_MS = 2000;
+
+export async function getPageContent(page: string): Promise<PageContent> {
+  const isClient = typeof window !== "undefined";
+  const cached = pageContentCache.get(page);
+
+  const refresh = fetchPageContent(page).then((fresh) => {
+    if (fresh) pageContentCache.set(page, fresh);
+    return fresh;
+  });
+
+  // Seen this page already: show it straight away and refresh quietly for next time.
+  if (isClient && cached) return cached;
+
+  const timeout = new Promise<null>((resolve) =>
+    setTimeout(() => resolve(null), isClient ? CLIENT_WAIT_MS : SERVER_WAIT_MS),
+  );
+  return (await Promise.race([refresh, timeout])) ?? {};
 }
 
 export async function updateContent(id: string, value: string) {

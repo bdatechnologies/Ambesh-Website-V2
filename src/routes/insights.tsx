@@ -17,7 +17,7 @@ export const Route = createFileRoute("/insights")({
   head: () => {
     const m = buildMeta({
       path: "/insights",
-      title: "Insights & Articles | Ambesh Tiwari",
+      title: "Insights & Articles | Ambesh Kumar Tiwari",
       description:
         "Essays and case guides on delegation, operational design, workflow automation, and practical AI adoption for founder-led businesses.",
       keywords:

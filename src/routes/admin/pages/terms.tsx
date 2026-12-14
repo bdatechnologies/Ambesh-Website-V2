@@ -30,7 +30,7 @@ const EXACT_DEFAULT_TERMS_CONTENT = {
   },
   intro: {
     intro_text:
-      'These Terms of Use ("Terms") govern your access to and use of ambeshtiwari.com and the related properties ambesh.com, ambesh.in and acceleratewithai.in, along with any training, consulting, coaching, books, podcasts or related services offered by Ambesh Tiwari through BDA Technologies Pvt. Ltd., Delhi (collectively, the "Services"). By accessing the website or engaging the Services, you agree to be bound by these Terms. These Terms are an electronic contract under the Information Technology Act, 2000 and do not require any physical or digital signature.',
+      'These Terms of Use ("Terms") govern your access to and use of ambeshtiwari.com and the related properties ambesh.com, ambesh.in and acceleratewithai.in, along with any training, consulting, coaching, books, podcasts or related services offered by Ambesh Kumar Tiwari through BDA Technologies Pvt. Ltd., Delhi (collectively, the "Services"). By accessing the website or engaging the Services, you agree to be bound by these Terms. These Terms are an electronic contract under the Information Technology Act, 2000 and do not require any physical or digital signature.',
   },
   clauses: {
     sec1_title: "1. Eligibility",
@@ -43,11 +43,11 @@ const EXACT_DEFAULT_TERMS_CONTENT = {
 
     sec3_title: "3. Intellectual property",
     sec3_body:
-      "All content on this website, including text, graphics, logos, images, videos, course material, frameworks, presentations, the book Accelerate with AI and the podcast The Ambesh Tiwari Show, is the intellectual property of Ambesh Tiwari and Ambesh Tiwari Consulting and is protected under the Copyright Act, 1957 and the Trade Marks Act, 1999. No part may be reproduced, distributed or used commercially without prior written consent.",
+      "All content on this website, including text, graphics, logos, images, videos, course material, frameworks, presentations, the book Accelerate with AI and the podcast The Ambesh Kumar Tiwari Show, is the intellectual property of Ambesh Kumar Tiwari and Ambesh Kumar Tiwari Consulting and is protected under the Copyright Act, 1957 and the Trade Marks Act, 1999. No part may be reproduced, distributed or used commercially without prior written consent.",
 
     sec4_title: "4. Services and engagements",
     sec4_body:
-      "Specific Services (corporate training, workshops, keynotes, consulting, coaching) are governed by a separate written proposal, statement of work or engagement letter signed between you and Ambesh Tiwari Consulting. In case of conflict, the signed engagement document prevails over these Terms.",
+      "Specific Services (corporate training, workshops, keynotes, consulting, coaching) are governed by a separate written proposal, statement of work or engagement letter signed between you and Ambesh Kumar Tiwari Consulting. In case of conflict, the signed engagement document prevails over these Terms.",
 
     sec5_title: "5. Fees and payments",
     sec5_body:
@@ -63,11 +63,11 @@ const EXACT_DEFAULT_TERMS_CONTENT = {
 
     sec8_title: "8. Limitation of liability",
     sec8_body:
-      "To the maximum extent permitted by Indian law, Ambesh Tiwari, BDA Technologies Pvt. Ltd. and their associates shall not be liable for any indirect, incidental, consequential, special or punitive damages arising out of your use of the website or Services. Aggregate liability for any direct claim shall not exceed the fees paid by you for the specific engagement in the preceding three months.",
+      "To the maximum extent permitted by Indian law, Ambesh Kumar Tiwari, BDA Technologies Pvt. Ltd. and their associates shall not be liable for any indirect, incidental, consequential, special or punitive damages arising out of your use of the website or Services. Aggregate liability for any direct claim shall not exceed the fees paid by you for the specific engagement in the preceding three months.",
 
     sec9_title: "9. Indemnity",
     sec9_body:
-      "You agree to indemnify and hold harmless Ambesh Tiwari, Ambesh Tiwari Consulting, their employees and associates from any claim, loss, liability or expense (including reasonable legal fees) arising out of your breach of these Terms or violation of any law.",
+      "You agree to indemnify and hold harmless Ambesh Kumar Tiwari, Ambesh Kumar Tiwari Consulting, their employees and associates from any claim, loss, liability or expense (including reasonable legal fees) arising out of your breach of these Terms or violation of any law.",
 
     sec10_title: "10. Third-party links and tools",
     sec10_body:

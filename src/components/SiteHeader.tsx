@@ -1,17 +1,23 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ThemeToggle } from "./ThemeToggle";
 import { motion, AnimatePresence } from "framer-motion";
 import { StrategyCallButton } from "./StrategyCallButton";
 
-const nav = [
-  { to: "/about", label: "About", sub: "Who I am" },
-  { to: "/work", label: "Work", sub: "Case studies" },
-  { to: "/training", label: "Training", sub: "Programs" },
-  { to: "/book", label: "Book", sub: "Get the book" },
-  { to: "/podcast", label: "Podcast", sub: "Listen now" },
-  { to: "/insights", label: "Insights", sub: "Articles" },
-] as const;
+type NavLink = { label: string; to: string };
+
+const nav: NavLink[] = [
+  { label: "About", to: "/about" },
+  { label: "Ventures", to: "/ventures" },
+  { label: "Training", to: "/training" },
+  { label: "Book", to: "/book" },
+  { label: "Podcast", to: "/podcast" },
+  { label: "Blog", to: "/insights" },
+];
+
+const pillBase =
+  "whitespace-nowrap rounded-full border border-transparent px-3 py-1.5 lg:px-3.5 lg:py-2 text-[13px] font-medium transition-all duration-300";
+const pillActive = "bg-accent text-accent-foreground shadow-lift font-semibold";
+const pillIdle = "text-ink-soft hover:text-ink hover:bg-accent/10";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -65,27 +71,23 @@ export function SiteHeader() {
           <Link to="/" onClick={() => setOpen(false)} className="group flex items-center gap-2.5">
             <img
               src="/atlogo.jpeg"
-              alt="Ambesh Tiwari logo"
+              alt="Ambesh Kumar Tiwari logo"
               className={`h-9 w-9 shrink-0 rounded-lg object-contain transition-transform duration-500 group-hover:scale-105 ${scrolled ? "scale-85" : "scale-100"
                 }`}
             />
-            <span className="font-display text-sm font-bold tracking-tight text-ink md:text-base">
-              Ambesh Tiwari
+            <span className="whitespace-nowrap font-display text-sm font-bold tracking-tight text-ink md:text-base">
+              Ambesh Kumar Tiwari
             </span>
           </Link>
 
           <nav className="hidden items-center gap-0.5 lg:flex">
             {nav.map((item) => (
               <Link
-                key={item.to}
+                key={item.label}
                 to={item.to}
-                activeProps={{
-                  className: "bg-accent text-accent-foreground shadow-lift font-semibold",
-                }}
-                inactiveProps={{
-                  className: "text-ink-soft hover:text-ink hover:bg-accent/10",
-                }}
-                className="whitespace-nowrap rounded-full border border-transparent px-3 py-1.5 lg:px-3.5 lg:py-2 text-[13px] font-medium transition-all duration-300"
+                activeProps={{ className: pillActive }}
+                inactiveProps={{ className: pillIdle }}
+                className={pillBase}
               >
                 {item.label}
               </Link>
@@ -93,9 +95,8 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-2">
-            <ThemeToggle />
             <div className="hidden lg:block">
-              <StrategyCallButton size="sm" />
+              <StrategyCallButton size="sm" label="Work with me" />
             </div>
             <motion.button
               type="button"
@@ -179,7 +180,7 @@ export function SiteHeader() {
                 >
                   {nav.map((item, index) => (
                     <motion.div
-                      key={item.to}
+                      key={item.label}
                       variants={{
                         open: {
                           y: 0,
@@ -224,9 +225,6 @@ export function SiteHeader() {
                         <span className="text-[14px] font-bold tracking-tight">
                           {item.label}
                         </span>
-                        <span className="text-[11px] opacity-60 font-normal">
-                          {item.sub}
-                        </span>
                       </Link>
                     </motion.div>
                   ))}
@@ -257,6 +255,7 @@ export function SiteHeader() {
                   >
                     <StrategyCallButton
                       size="md"
+                      label="Work with me"
                       onClick={() => {
                         setOpen(false);
                         if (typeof navigator !== "undefined" && navigator.vibrate) {

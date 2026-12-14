@@ -13,7 +13,7 @@ export const Route = createFileRoute("/privacy")({
   head: () => {
     const m = buildMeta({
       path: "/privacy",
-      title: "Privacy Policy - Ambesh Tiwari",
+      title: "Privacy Policy - Ambesh Kumar Tiwari",
       description:
         "Privacy Policy for ambeshtiwari.com explaining what data is collected, how it is used, stored and protected under Indian law (DPDP Act, 2023).",
       keywords: "privacy policy, data protection, DPDP Act India, Ambesh Tiwari privacy",

@@ -10,8 +10,8 @@ interface RichHeadingProps {
 // Known highlight patterns for automatic beauty retention when plain text is provided
 const AUTO_FORMAT_PATTERNS = [
   {
-    plain: "I Help Founders Scale Their Service Business Without Depending on Them.",
-    formatted: "I Help Founders Scale Their [Service Business] *Without Depending on Them.*",
+    plain: "Helping businesses scale in the age of AI.",
+    formatted: "Helping businesses\n[scale] *in the age of AI.*",
   },
   {
     plain: "Running a business shouldn't feel like putting out fires every day.",
@@ -174,7 +174,7 @@ const AUTO_FORMAT_PATTERNS = [
     formatted: "The *territory.*",
   },
   {
-    plain: "Ambesh Tiwari.",
+    plain: "Ambesh Kumar Tiwari.",
     formatted: "Ambesh *Tiwari.*",
   },
   {

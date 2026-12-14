@@ -81,7 +81,7 @@ const EXACT_DEFAULT_PRIVACY_CONTENT = {
     sec10_title: "10. Grievance officer",
     sec10_intro:
       "In accordance with the Information Technology Act, 2000 and the DPDP Act, 2023, the Grievance Officer for this website is:",
-    name: "Ambesh Tiwari",
+    name: "Ambesh Kumar Tiwari",
     company: "BDA Technologies Pvt. Ltd., Delhi, India",
     email: "hello@ambesh.com",
     sla: "Grievances are acknowledged within 48 hours and resolved within 30 days.",
@@ -586,7 +586,7 @@ function PrivacyPageEditor() {
                               label="Officer Name"
                               value={secContent.name || ""}
                               onChange={(v) => updateField("officer", "name", v)}
-                              placeholder="Ambesh Tiwari"
+                              placeholder="Ambesh Kumar Tiwari"
                             />
                             <InputField
                               label="Officer Company & Address"

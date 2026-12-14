@@ -80,13 +80,13 @@ const EXACT_DEFAULT_BOOK_CONTENT = {
     heading: "The people who *read it first.*",
     featured_label: "Featured endorsement",
     featured_quote:
-      "In his timely new book, Accelerate with AI, growth consultant and entrepreneur Ambesh Tiwari has provided something the business world sorely needs: a strategically focused, practical, and accessible guide to the myriad ways in which firms of all sizes can harness artificial intelligence to be more efficient and effective.",
+      "In his timely new book, Accelerate with AI, growth consultant and entrepreneur Ambesh Kumar Tiwari has provided something the business world sorely needs: a strategically focused, practical, and accessible guide to the myriad ways in which firms of all sizes can harness artificial intelligence to be more efficient and effective.",
     featured_name: "William Koehler, Ph.D.",
     featured_role:
       "Dean, Sloane School of Business & Communication, Regis College, Massachusetts, USA",
     featured_initials: "WK",
     end1_quote:
-      "If businesses want to leverage AI to get ahead, Ambesh Tiwari's insights and takeaways are certainly a fundamental stepping stone in this field.",
+      "If businesses want to leverage AI to get ahead, Ambesh Kumar Tiwari's insights and takeaways are certainly a fundamental stepping stone in this field.",
     end1_name: "Madhu C Dutta-Koehler, PhD, MIT",
     end1_role: "Founder and President, The Greener Health Corp.",
     end2_quote:
@@ -105,7 +105,7 @@ const EXACT_DEFAULT_BOOK_CONTENT = {
   author: {
     eyebrow: "About the author",
     bio_text:
-      "Ambesh Tiwari is the founder of BDA Technologies, host of the _Inspire with Ambesh_ podcast, and an AI trainer who has worked with *5,000+ professionals* across 50+ organisations in India, UAE and Africa. He blends an engineering background with an MBA in International Marketing, a decade of business building, and a practical, no-hype approach to AI that comes from using it in his own work every day.",
+      "Ambesh Kumar Tiwari is the founder of BDA Technologies, host of the _Inspire with Ambesh_ podcast, and an AI trainer who has worked with *5,000+ professionals* across 50+ organisations in India, UAE and Africa. He blends an engineering background with an MBA in International Marketing, a decade of business building, and a practical, no-hype approach to AI that comes from using it in his own work every day.",
     link_text: "Read the full story",
     link_url: "/about",
   },
@@ -257,7 +257,7 @@ const sectionMeta: Record<
   },
   author: {
     title: "About The Author",
-    description: "Ambesh Tiwari's author biography and link to the full story.",
+    description: "Ambesh Kumar Tiwari's author biography and link to the full story.",
     icon: User,
   },
   chapter_cta: {
@@ -887,7 +887,7 @@ function BookPageEditor() {
                             value={secContent.bio_text || ""}
                             onChange={(v) => updateField("author", "bio_text", v)}
                             rows={4}
-                            placeholder="Ambesh Tiwari is the founder of BDA Technologies..."
+                            placeholder="Ambesh Kumar Tiwari is the founder of BDA Technologies..."
                             helperText="Use *text* for glowing gradient highlights and _text_ for elegant serif italics."
                           />
                         </div>

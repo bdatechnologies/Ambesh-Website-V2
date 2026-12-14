@@ -31,59 +31,59 @@ export const Route = createFileRoute("/admin/pages/home")({
 // ─── EXACT 1:1 Default content matching the live index.tsx ───────────────────
 const EXACT_DEFAULT_HOME_CONTENT = {
   hero: {
-    eyebrow: "AI Strategist  |  Author  |  Entrepreneur",
-    heading: "I Help Founders Scale Their [Service Business] *Without Depending on Them.*",
+    eyebrow: "Entrepreneur  |  Author  |  AI Educator",
+    heading: "Helping businesses\n[scale] *in the age of AI.*",
     subheading:
-      "For over 13 years, I've worked across business development, sales, marketing, branding, operations, technology, and entrepreneurship. Today, I help founders simplify their business, build better systems, and use AI where it creates real business value.",
-    quote: "A business that only runs when the founder pushes it, is a job with extra steps.",
+      "I'm Ambesh. Over the past 13 years, I've worked across business development, marketing, technology and entrepreneurship. Today, I help businesses build better systems, empower people and make AI part of everyday work.",
+    quote: "The biggest opportunity with AI is how we rethink the way we work.",
     floatingBadge1: "13+ Years of Experience",
     floatingBadge2: "100+ Businesses Scaled",
     floatingBadge3: "5,000+ Professionals Trained",
   },
   problems: {
-    section_eyebrow: "The Problems I Solve",
-    section_heading: "Running a business\nshouldn't feel like\n*putting out fires\nevery day.*",
-    section_subheading: "I help founders solve problems like:",
-    problem_1: "Everything depends on me to keep the business running",
-    problem_2: "My team isn't productive without constant supervision",
-    problem_3: "We don't know where AI actually fits in our business",
-    problem_4: "Sales and marketing teams aren't aligned or connected",
-    problem_5: "We waste too much time on manual, repetitive tasks",
-    problem_6: "We have too many software tools but poor execution",
+    section_eyebrow: "The AI Opportunity",
+    section_heading: "Everyone is talking about AI.\n*Few know how to put it to work.*",
+    section_subheading: "These are some of the most common challenges I hear from business leaders and professionals:",
+    problem_1: "We know AI is important, but we don't know where to start.",
+    problem_2: "We're using ChatGPT, but we know AI can do much more.",
+    problem_3: "How can we prepare our team for the age of AI?",
+    problem_4: "Which AI tools are actually worth investing in?",
+    problem_5: "How can we automate repetitive work using AI?",
+    problem_6: "How do we integrate AI into our existing business?",
   },
   ease: {
     section_eyebrow: "My Approach",
-    section_heading: "Better businesses aren't built by *adding more tools.*",
+    section_heading: "AI should simplify work,\n*not complicate it.*",
     section_subheading:
-      "They're built by improving the way work gets done. The EASE Framework is a structured path to simplification, clarity, and automation.",
+      "I believe successful AI adoption starts with understanding how people work. The EASE Framework is my approach to simplifying processes, adopting AI and turning ideas into everyday practice.",
     framework_title: "The EASE Framework",
     stage1_label: "Eliminate",
-    stage1_desc: "Remove work that doesn't create value.",
+    stage1_desc: "Remove unnecessary tasks and complexity.",
     stage2_label: "Automate",
-    stage2_desc: "Use AI only after the process is clear.",
+    stage2_desc: "Use AI to reduce manual and repetitive work.",
     stage3_label: "Streamline",
-    stage3_desc: "Connect people, processes, and technology.",
+    stage3_desc: "Connect people, processes and technology.",
     stage4_label: "Execute",
-    stage4_desc: "Turn ideas into consistent business results.",
+    stage4_desc: "Make AI part of everyday work.",
   },
   howIHelp: {
     section_eyebrow: "How I Help",
-    section_heading: "I Build. I Advise. *I Train.*",
+    section_heading: "I build. I advise.\n*I educate.*",
     section_subheading:
-      "Practical, hands-on support for founder-led businesses. Building software-driven operations, advising on management processes, and training teams for AI adoption.",
-    card1_title: "Build",
-    card1_eyebrow: "Operating Systems",
-    card1_desc: "I build practical AI products to turn messy business operations into systems people actually use.",
-    card2_title: "Advice",
-    card2_eyebrow: "Better Ways of Working",
-    card2_desc: "I help founders improve systems, align execution rhythms, and drive practical AI adoption across the team.",
-    card3_title: "Train",
-    card3_eyebrow: "Practical AI Training",
-    card3_desc: "I help teams & professionals to use AI in their daily work, not only learn about new tools.",
+      "My work with AI goes beyond teaching and consulting. I build AI products, help organisations adopt AI and equip people with the skills to thrive in a changing world.",
+    card1_title: "Build.",
+    card1_eyebrow: "AI Solutions & Automation",
+    card1_desc: "I build AI products and intelligent systems that simplify work and unlock new possibilities for businesses.",
+    card2_title: "Advise.",
+    card2_eyebrow: "AI Strategy & Adoption",
+    card2_desc: "I help business leaders identify AI opportunities, make informed decisions and move from exploration to implementation.",
+    card3_title: "Educate.",
+    card3_eyebrow: "AI Training & Speaking",
+    card3_desc: "I help teams and professionals understand AI, develop practical skills and confidently apply them in everyday work.",
   },
   testimonials: {
-    section_eyebrow: "What clients say",
-    section_heading: "Results that speak *for themselves.*",
+    section_eyebrow: "Words that matter",
+    section_heading: "What people say *about my work.*",
     t1_quote:
       "Ambesh didn't just teach AI — he rewired how our team thinks about work. Three months later, we've cut manual reporting time by 60% and our managers actually own their numbers.",
     t1_name: "Chief Operating Officer",
@@ -98,22 +98,22 @@ const EXACT_DEFAULT_HOME_CONTENT = {
     t3_role: "Large Retail Group, India",
   },
   ventures: {
-    section_eyebrow: "Brands and Products",
-    section_heading: "I do not only advise.\n*I build.*",
+    section_eyebrow: "What I'm building",
+    section_heading: "Ideas are easy.\n*Building is where I learn.*",
     section_subheading:
-      "Building products has taught me lessons that cannot be learned from presentations. You have to understand customers, make difficult choices, work with a team, manage costs and make the product useful enough for people to keep using it.",
+      "Building companies and products keeps me close to the challenges businesses face. It gives me a space to experiment with AI, test ideas and discover what works beyond the classroom.",
     v1_title: "BDA Technologies",
     v1_eyebrow: "Business systems & automation",
-    v1_desc: "BDA Technologies helps founder-led businesses improve reporting, workflows, dashboards, automation and use of AI.",
-    v2_title: "LinkAssist",
+    v1_desc: "Helping businesses transform the way they operate through better systems, technology and AI.",
+    v2_title: "LinkAssist.ai",
     v2_eyebrow: "AI support for LinkedIn authority",
-    v2_desc: "LinkAssist helps professionals find ideas, write stronger LinkedIn content and build authority with more consistency.",
+    v2_desc: "Helping professionals turn their expertise into content, build authority and generate business through LinkedIn.",
     v3_title: "Automation School",
     v3_eyebrow: "AI Training For Professionals",
-    v3_desc: "Practical AI training courses and customized corporate programs designed for hands-on operational adoption.",
+    v3_desc: "Helping individuals and organisations develop practical skills in AI, automation and emerging technologies.",
   },
   stats: {
-    section_eyebrow: "Selected Work",
+    section_eyebrow: "AI in action",
     section_heading: "Work across companies, *teams and institutions.*",
     section_subheading:
       "I have worked with founders, corporate teams, professional bodies, educational institutions and government organisations.",
@@ -129,15 +129,16 @@ const EXACT_DEFAULT_HOME_CONTENT = {
   about: {
     section_eyebrow: "About",
     section_heading: "Meet *Ambesh.*",
-    intro: "I am Ambesh Tiwari, an AI Trainer, Business Systems Consultant, author and founder of BDA Technologies.",
+    intro: "I am Ambesh Kumar Tiwari, an AI Trainer, Business Systems Consultant, author and founder of BDA Technologies.",
     quote: "They were caused by unclear systems and inconsistent execution.",
     closing: "Today, I help businesses close that gap. I help founders build businesses that are simpler to run and easier to grow.",
   },
   book: {
-    section_eyebrow: "THE BOOK",
+    section_eyebrow: "MY BOOK",
     section_heading: "Accelerate *with AI.*",
-    section_subheading: "A simple guide to using AI in business.",
-    desc: "Accelerate with AI helps founders and professionals understand what AI can do and how they can start using it in practical work.",
+    section_subheading: "The AI revolution is here. Make it your advantage.",
+    desc: "I wrote this book for business leaders and professionals who want to understand AI without getting lost in its technical complexities.",
+    desc2: "Drawing from my experience in business and technology, I explore how AI can help you make better decisions, improve productivity and discover new opportunities for growth.",
   },
   cta: {
     heading: "Ready to Build a Business *That Runs Better?*",
@@ -262,7 +263,7 @@ const sectionMeta: Record<
     icon: Home,
   },
   problems: {
-    title: "The Problems I Solve (6 Cards)",
+    title: "The AI Opportunity (6 Cards)",
     description: "Section headline and 6 core founder pain point cards.",
     icon: Flame,
   },
@@ -273,7 +274,7 @@ const sectionMeta: Record<
   },
   howIHelp: {
     title: "How I Help (Build, Advise, Train)",
-    description: "Service pillars: Operating Systems, Better Ways of Working, Practical AI Training.",
+    description: "Service pillars: AI Solutions & Automation, AI Strategy & Adoption, AI Training & Speaking.",
     icon: HelpCircle,
   },
   testimonials: {
@@ -282,7 +283,7 @@ const sectionMeta: Record<
     icon: Quote,
   },
   ventures: {
-    title: "Brands and Products (Ventures)",
+    title: "What I'm building (Ventures)",
     description: "BDA Technologies, LinkAssist, Automation School portfolio cards.",
     icon: Briefcase,
   },
@@ -604,7 +605,7 @@ function HomePageEditor() {
                               label="Main Headline (Supports [brackets] & *gradients*)"
                               value={secContent.heading || ""}
                               onChange={(v) => updateField("hero", "heading", v)}
-                              placeholder="I Help Founders Scale Their [Service Business] *Without Depending on Them.*"
+                              placeholder="Helping businesses\n[scale] *in the age of AI.*"
                             />
                           </div>
 
@@ -657,7 +658,7 @@ function HomePageEditor() {
                               label="Section Eyebrow"
                               value={secContent.section_eyebrow || ""}
                               onChange={(v) => updateField("problems", "section_eyebrow", v)}
-                              placeholder="The Problems I Solve"
+                              placeholder="The AI Opportunity"
                             />
                             <InputField
                               label="Section Heading"
@@ -669,7 +670,7 @@ function HomePageEditor() {
                               label="Subheading Intro"
                               value={secContent.section_subheading || ""}
                               onChange={(v) => updateField("problems", "section_subheading", v)}
-                              placeholder="I help founders solve problems like:"
+                              placeholder="These are some of the most common challenges I hear from business leaders and professionals:"
                             />
                           </div>
 
@@ -706,7 +707,7 @@ function HomePageEditor() {
                               label="Section Heading"
                               value={secContent.section_heading || ""}
                               onChange={(v) => updateField("ease", "section_heading", v)}
-                              placeholder="Better businesses aren't built by *adding more tools.*"
+                              placeholder="AI should simplify work,\n*not complicate it.*"
                             />
                           </div>
 
@@ -772,7 +773,7 @@ function HomePageEditor() {
                               label="Section Heading"
                               value={secContent.section_heading || ""}
                               onChange={(v) => updateField("howIHelp", "section_heading", v)}
-                              placeholder="I Build. I Advise. *I Train.*"
+                              placeholder="I build. I advise.\n*I educate.*"
                             />
                           </div>
 
@@ -829,13 +830,13 @@ function HomePageEditor() {
                               label="Section Eyebrow"
                               value={secContent.section_eyebrow || ""}
                               onChange={(v) => updateField("testimonials", "section_eyebrow", v)}
-                              placeholder="What clients say"
+                              placeholder="Words that matter"
                             />
                             <InputField
                               label="Section Heading"
                               value={secContent.section_heading || ""}
                               onChange={(v) => updateField("testimonials", "section_heading", v)}
-                              placeholder="Results that speak *for themselves.*"
+                              placeholder="What people say *about my work.*"
                             />
                           </div>
 
@@ -878,7 +879,7 @@ function HomePageEditor() {
                               label="Section Eyebrow"
                               value={secContent.section_eyebrow || ""}
                               onChange={(v) => updateField("ventures", "section_eyebrow", v)}
-                              placeholder="Brands and Products"
+                              placeholder="What I'm building"
                             />
                             <InputField
                               label="Section Heading"
@@ -1040,7 +1041,7 @@ function HomePageEditor() {
                               label="Subheading / Tagline"
                               value={secContent.section_subheading || ""}
                               onChange={(v) => updateField("book", "section_subheading", v)}
-                              placeholder="A simple guide to using AI in business."
+                              placeholder="The AI revolution is here. Make it your advantage."
                             />
                             <TextareaField
                               label="Book Summary"

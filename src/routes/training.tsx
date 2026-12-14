@@ -25,6 +25,7 @@ import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_TRAINING_CONTENT } from "@/lib/cms-defaults";
 import { RichHeading } from "@/components/RichHeading";
+import { Beliefs } from "@/components/Beliefs";
 
 export const Route = createFileRoute("/training")({
   loader: async () => {
@@ -37,7 +38,7 @@ export const Route = createFileRoute("/training")({
       description:
         "Hands-on corporate AI training for leadership, departments and professionals. Three formats. 5,000+ trained across 50+ organisations.",
       keywords:
-        "corporate AI training India, leadership AI workshop, department AI training, AI workflow bootcamp, Ambesh Tiwari training",
+        "corporate AI training India, leadership AI workshop, department AI training, AI workflow bootcamp, Ambesh Kumar Tiwari training",
     });
     return {
       ...m,
@@ -46,7 +47,7 @@ export const Route = createFileRoute("/training")({
           "@context": "https://schema.org",
           "@type": "Course",
           name: "Corporate AI Training",
-          provider: { "@type": "Person", name: "Ambesh Tiwari", url: SITE_URL },
+          provider: { "@type": "Person", name: "Ambesh Kumar Tiwari", url: SITE_URL },
           description:
             "Hands-on AI workshops for leadership, departments and professionals. Built around real work, not generic demos.",
           url: `${SITE_URL}/training`,
@@ -482,6 +483,9 @@ function TrainingPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* BELIEFS */}
+      <Beliefs />
 
       {/* CTA */}
       <section className="cta-dark relative overflow-hidden border-b border-white/10">

@@ -1,6 +1,6 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Headphones, Play, Mail, Mic, Star, MessageCircle, User } from "lucide-react";
+import { ArrowRight, Play, Star, User } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { buildMeta, jsonLd, breadcrumbSchema, SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
@@ -8,6 +8,7 @@ import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_PODCAST_CONTENT } from "@/lib/cms-defaults";
 import { RichHeading } from "@/components/RichHeading";
+import { GridPulse } from "@/components/GridPulse";
 
 export const Route = createFileRoute("/podcast")({
   loader: async () => {
@@ -16,11 +17,11 @@ export const Route = createFileRoute("/podcast")({
   head: () => {
     const m = buildMeta({
       path: "/podcast",
-      title: "Inspire with Ambesh - The Ambesh Tiwari Show Podcast",
+      title: "Inspire with Ambesh - The Ambesh Kumar Tiwari Show Podcast",
       description:
-        "Conversations with founders, operators and builders about ambition, decisions, setbacks, and what it takes to build something real. Hosted by Ambesh Tiwari.",
+        "Conversations with founders, operators and builders about ambition, decisions, setbacks, and what it takes to build something real. Hosted by Ambesh Kumar Tiwari.",
       keywords:
-        "Ambesh Tiwari Show podcast, Inspire with Ambesh, AI podcast India, founder podcast India, business podcast India",
+        "Ambesh Kumar Tiwari Show podcast, Inspire with Ambesh, AI podcast India, founder podcast India, business podcast India",
     });
     return {
       ...m,
@@ -29,13 +30,13 @@ export const Route = createFileRoute("/podcast")({
           "@context": "https://schema.org",
           "@type": "PodcastSeries",
           name: "Inspire with Ambesh",
-          alternateName: "The Ambesh Tiwari Show",
+          alternateName: "The Ambesh Kumar Tiwari Show",
           url: `${SITE_URL}/podcast`,
           image: DEFAULT_OG_IMAGE,
           inLanguage: "en",
           description:
             "Conversations with founders, operators and builders. No predictions. No hot takes. Just field notes from people doing the work.",
-          author: { "@type": "Person", name: "Ambesh Tiwari", url: SITE_URL },
+          author: { "@type": "Person", name: "Ambesh Kumar Tiwari", url: SITE_URL },
         }),
         jsonLd(
           breadcrumbSchema([
@@ -91,50 +92,47 @@ function PodcastPage() {
   const loaderData = Route.useLoaderData();
   const cms = usePageContent("podcast", EXACT_DEFAULT_PODCAST_CONTENT, loaderData);
 
-  // Dynamic Platforms
-  const platformLinks = useMemo(() => {
-    return [
-      { name: "Spotify", color: "bg-[#1DB954]", href: cms.platforms.spotify_url || "#" },
-      { name: "Apple Podcasts", color: "bg-[#A855F7]", href: cms.platforms.apple_url || "#" },
-      { name: "YouTube", color: "bg-[#FF0000]", href: cms.platforms.youtube_url || "#" },
-      { name: "JioSaavn", color: "bg-[#1DB954]", href: cms.platforms.jiosaavn_url || "#" },
-    ];
-  }, [cms.platforms]);
+  // Where to listen. Until direct links are added in the admin, every platform opens the
+  // Podlink hub for the show, which lists all of them.
+  const HUB = "https://pod.link/1494207196";
+  const platformLinks = [
+    { name: "Spotify", logo: "/logos/platforms/spotify.svg", href: cms.platforms.spotify_url !== "#" ? cms.platforms.spotify_url : HUB },
+    { name: "Apple Podcasts", logo: "/logos/platforms/apple-podcasts.svg", href: cms.platforms.apple_url !== "#" ? cms.platforms.apple_url : HUB },
+    { name: "YouTube", logo: "/logos/platforms/youtube.svg", href: cms.platforms.youtube_url !== "#" ? cms.platforms.youtube_url : "https://www.youtube.com/@ambeshtiwari" },
+    { name: "Amazon Music", logo: "/logos/platforms/amazon-music.svg", href: HUB },
+    { name: "JioSaavn", logo: "/logos/platforms/jiosaavn.png", href: cms.platforms.jiosaavn_url !== "#" ? cms.platforms.jiosaavn_url : HUB },
+  ];
 
-  // Dynamic Featured Episodes
-  const episodesList = useMemo(() => {
-    return [
-      {
-        title: cms.featured.ep1_title,
-        guest: cms.featured.ep1_guest,
-        blurb: cms.featured.ep1_blurb,
-        link: cms.featured.ep1_link || "#",
-        color: "from-violet to-pink",
-      },
-      {
-        title: cms.featured.ep2_title,
-        guest: cms.featured.ep2_guest,
-        blurb: cms.featured.ep2_blurb,
-        link: cms.featured.ep2_link || "#",
-        color: "from-pink to-amber",
-      },
-      {
-        title: cms.featured.ep3_title,
-        guest: cms.featured.ep3_guest,
-        blurb: cms.featured.ep3_blurb,
-        link: cms.featured.ep3_link || "#",
-        color: "from-amber to-cyan",
-      },
-    ];
-  }, [cms.featured]);
+  // Featured episodes: real YouTube videos. Each uses a saved copy of its thumbnail and falls
+  // back to YouTube's hqdefault.jpg if that file is ever missing. Keep blurbs to 15 to 20 words.
+  const episodesList = [
+    {
+      id: "hPnmkcJMDpE",
+      title: "Master your money mindset",
+      guest: "Shankar K, SEBI Registered RIA",
+      blurb:
+        "Explore how your relationship with money shapes your wealth, decisions and financial freedom.",
+      image: "/podcast/episodes/money-mindset.jpg",
+    },
+    {
+      id: "6UYBVH2toT4",
+      title: "Don't follow your passion blindly",
+      guest: "Amitabh Tiwari, aka Political Baaba",
+      blurb:
+        "Rethink conventional career advice and discover why following your passion isn't always the best path.",
+      image: "/podcast/episodes/dont-follow-passion.jpg",
+    },
+    {
+      id: "eKMpZpd7o0Y",
+      title: "When life gives you lemons, make a lemonade",
+      guest: "Rishi Tanna, Known Industry expert",
+      blurb:
+        "Discover how setbacks can become opportunities and why resilience matters.",
+      image: "/podcast/episodes/lemons-lemonade.jpg",
+    },
+  ].map((e) => ({ ...e, link: `https://www.youtube.com/watch?v=${e.id}` }));
 
   // Dynamic Topics List
-  const topicsList = useMemo(() => {
-    return cms.topics.list
-      ? cms.topics.list.split(",").map((s) => s.trim()).filter(Boolean)
-      : [];
-  }, [cms.topics.list]);
-
   return (
     <>
       {/* HERO */}
@@ -149,88 +147,80 @@ function PodcastPage() {
           horizontalVignetteSize={80}
           verticalVignetteSize={60}
         />
-        <div className="container-edit relative grid gap-8 pt-10 pb-8 md:grid-cols-12 md:gap-16 md:pt-16 md:pb-16">
-          <div className="md:col-span-8">
-            <Reveal eager>
-              <p className="eyebrow flex items-center gap-2">
-                <Headphones className="h-3.5 w-3.5" /> {cms.hero.eyebrow}
-              </p>
-            </Reveal>
-            <Reveal delay={100} eager>
-              <h1 className="mt-4 text-[2.2rem] font-extrabold leading-[0.95] tracking-tighter sm:mt-6 sm:text-5xl md:text-7xl lg:text-[7rem] text-ink">
-                <RichHeading text={cms.hero.heading} />
-              </h1>
-            </Reveal>
-            <Reveal delay={250} eager>
-              <p className="mt-3 text-base text-ink-muted sm:mt-6 sm:max-w-xl sm:text-lg">
-                {cms.hero.subheading}
-              </p>
-            </Reveal>
-            <Reveal delay={350} eager>
-              <p className="mt-3 max-w-xl font-serif italic text-ink-muted sm:mt-4">
-                {cms.hero.pull_quote}
-              </p>
-            </Reveal>
-            <Reveal delay={450} eager className="mt-5 md:mt-10">
-              <Waveform />
+        <div className="container-edit relative pb-10 pt-10 md:pb-14 md:pt-14">
+          <div className="grid items-center gap-10 md:grid-cols-12 md:gap-14">
+            <div className="md:col-span-7">
+              <Reveal eager>
+                <p className="eyebrow eyebrow-blue inline-flex">The podcast</p>
+              </Reveal>
+              <Reveal delay={100} eager>
+                <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.05] tracking-[-0.03em] text-ink sm:text-6xl lg:text-7xl">
+                  Inspire with
+                  <br />
+                  <span className="font-serif font-semibold italic text-gradient-brand">Ambesh.</span>
+                </h1>
+              </Reveal>
+              <Reveal delay={250} eager>
+                <p className="mt-6 max-w-xl text-xl font-bold leading-snug text-ink md:text-2xl">
+                  Every life has a story. Every story has something to teach us.
+                </p>
+                <p className="mt-5 max-w-xl text-base leading-[1.7] text-ink-soft md:text-lg">
+                  Conversations with people who dared to dream, took chances, faced failures and
+                  created their own paths. Through their journeys, I hope you discover something that
+                  changes yours.
+                </p>
+              </Reveal>
+              <Reveal delay={400} eager className="mt-8">
+                <a
+                  href="#episodes"
+                  className="btn-premium inline-flex h-14 items-center gap-2 rounded-full px-8 text-base font-semibold"
+                >
+                  <span className="relative z-10 flex items-center gap-2">
+                    Explore conversations <ArrowRight className="h-4 w-4" />
+                  </span>
+                </a>
+              </Reveal>
+            </div>
+            <Reveal delay={200} eager className="md:col-span-5">
+              <div className="overflow-hidden rounded-3xl bg-[#0f4388] text-center text-white shadow-lift">
+                <img
+                  src="/podcast/inspire-cover.jpg"
+                  alt="Inspire with Ambesh podcast cover art"
+                  className="aspect-square w-full object-cover"
+                />
+              </div>
+              <div className="mt-6">
+                <Waveform />
+              </div>
             </Reveal>
           </div>
-          <Reveal delay={200} eager className="md:col-span-4">
-            <div className="relative flex w-full flex-col items-center justify-center rounded-3xl bg-gradient-brand px-6 py-5 md:py-6 lg:py-8 text-white shadow-glow animate-gradient lg:aspect-square">
-              <div
-                className="absolute inset-0 rounded-3xl opacity-20"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
-                  backgroundSize: "32px 32px",
-                }}
-              />
-              <Headphones className="relative h-10 w-10 sm:h-12 sm:w-12" />
-              <p className="relative mt-4 text-5xl font-extrabold tracking-tighter sm:text-6xl">
-                {cms.hero.card_number}
-              </p>
-              <p className="relative mt-1 px-6 text-center text-xs text-white/80">
-                {cms.hero.card_label}
-              </p>
+
+          <Reveal delay={450} eager>
+            <div className="mt-12 border-t border-rule pt-8">
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+                <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-ink-muted">
+                  Listen on
+                </p>
+                {platformLinks.map((p) => (
+                  <a
+                    key={p.name}
+                    href={p.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 text-sm font-semibold text-ink-soft transition-colors hover:text-ink"
+                  >
+                    <img src={p.logo} alt="" className="h-5 w-5 shrink-0 rounded-[4px] object-contain" />
+                    {p.name}
+                  </a>
+                ))}
+              </div>
             </div>
           </Reveal>
         </div>
       </section>
 
-      {/* PLATFORMS */}
-      <section className="relative isolate overflow-hidden border-y border-rule py-12">
-        <div className="container-edit relative flex flex-wrap items-center gap-x-6 gap-y-4">
-          <p className="eyebrow flex items-center gap-2 w-full md:w-auto">
-            <Play className="h-3.5 w-3.5" /> {cms.platforms.eyebrow}
-          </p>
-          {platformLinks.map((p) => (
-            <a
-              key={p.name}
-              href={p.href}
-              target={p.href !== "#" ? "_blank" : undefined}
-              rel={p.href !== "#" ? "noopener noreferrer" : undefined}
-              className="group inline-flex items-center gap-2 rounded-full border border-rule px-5 py-2.5 text-sm font-semibold transition-all hover:-translate-y-0.5 hover:border-transparent hover:bg-ink hover:text-canvas"
-            >
-              <span className={`h-2 w-2 rounded-full ${p.color}`} />
-              {p.name}
-              <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-            </a>
-          ))}
-        </div>
-      </section>
-
       {/* FEATURED EPISODES */}
-      <section className="relative isolate overflow-hidden">
-        <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
-        <GridVignetteBackground
-          className="hidden dark:block opacity-40"
-          x={50}
-          y={50}
-          intensity={100}
-          size={48}
-          horizontalVignetteSize={80}
-          verticalVignetteSize={60}
-        />
+      <section id="episodes" className="relative isolate overflow-hidden bg-canvas">
         <div className="container-edit relative py-16">
           <Reveal>
             <p className="eyebrow flex items-center gap-2">
@@ -248,22 +238,35 @@ function PodcastPage() {
               <Reveal key={e.title} delay={80}>
                 <a
                   href={e.link}
-                  target={e.link !== "#" ? "_blank" : undefined}
-                  rel={e.link !== "#" ? "noopener noreferrer" : undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="custom-theme-card group flex h-full flex-col rounded-3xl p-6"
                 >
-                  <div
-                    className={`relative flex h-32 w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br ${e.color} text-white shadow-glow`}
-                  >
-                    <Play className="relative h-9 w-9 fill-white" />
+                  <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-ink/10">
+                    <img
+                      src={e.image}
+                      alt={`${e.title}, with ${e.guest}`}
+                      loading="lazy"
+                      onError={(ev) => {
+                        const img = ev.currentTarget;
+                        const fallback = `https://i.ytimg.com/vi/${e.id}/hqdefault.jpg`;
+                        if (img.src !== fallback) img.src = fallback;
+                      }}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center bg-black/15 transition-colors group-hover:bg-black/25">
+                      <span className="grid h-14 w-14 place-items-center rounded-full bg-white/95 shadow-lift">
+                        <Play className="ml-0.5 h-6 w-6 fill-[#e62117] text-[#e62117]" />
+                      </span>
+                    </span>
                   </div>
                   <h3 className="mt-6 text-xl font-bold leading-snug tracking-tight transition-colors group-hover:text-violet text-ink">
                     {e.title}
                   </h3>
-                  <p className="mt-2 text-sm font-semibold text-ink">with {e.guest}</p>
+                  <p className="mt-2 text-sm font-semibold text-ink">With {e.guest}</p>
                   <p className="mt-3 text-sm leading-relaxed text-ink-muted">{e.blurb}</p>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-violet">
-                    Listen
+                  <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-violet">
+                    Watch on YouTube
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </a>
@@ -272,49 +275,19 @@ function PodcastPage() {
           </div>
           <Reveal delay={250} className="mt-12">
             <a
-              href={cms.featured.all_episodes_url || "#"}
-              target={cms.featured.all_episodes_url !== "#" ? "_blank" : undefined}
-              rel={cms.featured.all_episodes_url !== "#" ? "noopener noreferrer" : undefined}
+              href="https://www.youtube.com/@ambeshtiwari"
+              target="_blank"
+              rel="noopener noreferrer"
               className="group inline-flex items-center gap-2 text-base font-semibold text-ink hover:text-violet transition-colors"
             >
-              {cms.featured.all_episodes_text}
+              Explore all episodes
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
           </Reveal>
         </div>
       </section>
 
-      {/* WHAT WE TALK ABOUT */}
-      <section className="relative isolate overflow-hidden">
-        <div className="container-edit relative py-16">
-          <div className="grid gap-12 md:grid-cols-12">
-            <Reveal className="md:col-span-5">
-              <p className="eyebrow flex items-center gap-2">
-                <MessageCircle className="h-3.5 w-3.5" /> {cms.topics.eyebrow}
-              </p>
-              <h2 className="mt-4 text-3xl font-extrabold leading-[1.05] tracking-tighter sm:text-4xl md:text-5xl text-ink">
-                <RichHeading text={cms.topics.heading} />
-              </h2>
-            </Reveal>
-            <Reveal delay={120} className="md:col-span-7">
-              <p className="text-lg text-ink-muted leading-relaxed">
-                {cms.topics.body}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-2.5">
-                {topicsList.map((t) => (
-                  <Reveal key={t} delay={40}>
-                    <span className="inline-flex items-center rounded-full border border-rule bg-canvas px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-violet/40 hover:text-violet">
-                      {t}
-                    </span>
-                  </Reveal>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* ABOUT THE HOST */}
+      {/* THE PURPOSE BEHIND THE PODCAST (same design as the original host section) */}
       <section className="relative isolate overflow-hidden">
         <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
         <GridVignetteBackground
@@ -329,36 +302,35 @@ function PodcastPage() {
         <div className="container-edit relative py-16">
           <div className="grid gap-12 md:grid-cols-12 md:items-center">
             <Reveal className="md:col-span-5">
-              <div className="relative aspect-square w-full overflow-hidden rounded-3xl bg-gradient-brand animate-gradient shadow-glow">
-                <div
-                  className="absolute inset-0 opacity-20"
-                  style={{
-                    backgroundImage:
-                      "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)",
-                    backgroundSize: "32px 32px",
-                  }}
+              <div className="relative aspect-square w-full overflow-hidden rounded-3xl shadow-glow">
+                <img
+                  src="/podcast/ambesh-podcast.jpg"
+                  alt="Ambesh Kumar Tiwari recording an episode of Inspire with Ambesh"
+                  loading="lazy"
+                  className="h-full w-full object-cover object-[50%_20%] transition-transform duration-700 hover:scale-105"
                 />
-                <div className="relative flex h-full w-full flex-col items-center justify-center text-white">
-                  <Mic className="h-12 w-12" />
-                  <p className="mt-6 text-[6rem] font-black leading-none tracking-tighter sm:text-[8rem]">
-                    AT
-                  </p>
-                  <p className="mt-4 font-mono text-[0.65rem] uppercase tracking-[0.25em] text-white/80">
-                    Your Host
-                  </p>
-                </div>
               </div>
             </Reveal>
             <Reveal delay={120} className="md:col-span-7">
               <p className="eyebrow flex items-center gap-2">
-                <User className="h-3.5 w-3.5" /> {cms.host.eyebrow}
+                <User className="h-3.5 w-3.5" /> The purpose behind the podcast
               </p>
               <h2 className="mt-4 text-3xl font-extrabold leading-[1.05] tracking-tighter sm:text-4xl md:text-5xl text-ink">
-                <RichHeading text={cms.host.heading} />
+                Some lessons can&rsquo;t be found in <span className="text-gradient-brand">books.</span>
               </h2>
-              <p className="mt-6 text-lg text-ink-muted leading-relaxed">
-                {cms.host.body}
-              </p>
+              <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink-muted">
+                <p>
+                  Some of the most valuable things I&rsquo;ve learned in life have come from listening
+                  to other people&rsquo;s experiences.
+                </p>
+                <p>
+                  I started Inspire with Ambesh to share those moments of discovery with others.
+                </p>
+                <p>
+                  If a conversation can give someone the courage to start, the strength to continue or
+                  the confidence to dream a little bigger, then this podcast has served its purpose.
+                </p>
+              </div>
               <Link
                 to="/about"
                 className="group mt-8 inline-flex items-center gap-2 text-base font-semibold text-ink hover:text-violet transition-colors"
@@ -378,14 +350,16 @@ function PodcastPage() {
             <div className="absolute inset-0 tex-dots-soft opacity-60" aria-hidden />
             <div className="relative grid gap-10 md:grid-cols-2 md:items-center">
               <div>
-                <p className="eyebrow flex items-center gap-2">
-                  <Mail className="h-3.5 w-3.5" /> {cms.newsletter.eyebrow}
-                </p>
+                <p className="eyebrow eyebrow-indigo inline-flex">Stay inspired</p>
                 <h3 className="mt-4 text-3xl font-extrabold leading-tight tracking-tighter sm:text-4xl md:text-5xl text-ink">
-                  <RichHeading text={cms.newsletter.heading} />
+                  A little inspiration{" "}
+                  <span className="font-serif font-semibold italic text-gradient-brand">
+                    goes a long way.
+                  </span>
                 </h3>
                 <p className="mt-4 text-ink-muted leading-relaxed">
-                  {cms.newsletter.body}
+                  New conversations, thoughtful perspectives and lessons worth carrying into your own
+                  journey.
                 </p>
               </div>
               <form
@@ -394,20 +368,20 @@ function PodcastPage() {
                   const email = (new FormData(e.currentTarget).get("email") as string) || "";
                   window.location.href = `mailto:hello@ambesh.com?subject=Subscribe%20to%20podcast%20updates&body=Subscribe%20${encodeURIComponent(email)}`;
                 }}
-                className="flex flex-col gap-3 sm:flex-row"
+                className="flex flex-col gap-3"
               >
                 <input
                   type="email"
                   name="email"
                   required
                   placeholder={cms.newsletter.email_placeholder}
-                  className="h-14 flex-1 rounded-full border border-rule bg-canvas px-6 text-ink placeholder:text-ink-muted/60 focus:border-violet focus:outline-none"
+                  className="h-14 w-full rounded-full border border-rule bg-canvas px-6 text-ink placeholder:text-ink-muted/60 focus:border-violet focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="btn-premium inline-flex h-14 items-center justify-center gap-2 rounded-full px-7 text-base font-semibold text-white"
+                  className="btn-premium inline-flex h-14 w-full items-center justify-center gap-2 rounded-full px-7 text-base font-semibold text-white"
                 >
-                  <Mail className="h-4 w-4" /> {cms.newsletter.btn_text}
+                  Keep me inspired <ArrowRight className="h-4 w-4" />
                 </button>
               </form>
             </div>
@@ -415,37 +389,53 @@ function PodcastPage() {
         </div>
       </section>
 
-      {/* CLOSING - GUEST PITCH */}
-      <section className="relative isolate overflow-hidden">
-        <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
-        <GridVignetteBackground
-          className="hidden dark:block opacity-40"
-          x={50}
-          y={50}
-          intensity={100}
-          size={48}
-          horizontalVignetteSize={80}
-          verticalVignetteSize={60}
+      {/* BE MY GUEST (dark band with a white card, like the Ventures call-to-action) */}
+      <section className="relative isolate overflow-hidden bg-[oklch(0.18_0.04_260)] py-16 md:py-24">
+        <div className="dark pointer-events-none absolute inset-0" aria-hidden>
+          <GridVignetteBackground
+            className="opacity-50"
+            x={50}
+            y={50}
+            intensity={100}
+            size={48}
+            horizontalVignetteSize={80}
+            verticalVignetteSize={60}
+          />
+          <GridPulse />
+        </div>
+        <div
+          className="pointer-events-none absolute -top-40 left-1/2 h-[40rem] w-[40rem] -translate-x-1/2 rounded-full opacity-30 blur-3xl"
+          style={{ background: "var(--accent)" }}
+          aria-hidden
         />
-        <div className="container-edit relative py-16 text-center">
+        <div className="container-edit relative">
           <Reveal>
-            <h2 className="mx-auto max-w-3xl text-3xl font-extrabold leading-[1.05] tracking-tighter sm:text-4xl md:text-6xl text-ink">
-              <RichHeading text={cms.pitch.heading} />
-            </h2>
-          </Reveal>
-          <Reveal delay={120}>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-muted leading-relaxed">
-              {cms.pitch.subheading}
-            </p>
-          </Reveal>
-          <Reveal delay={240}>
-            <Link
-              to="/contact"
-              search={{ type: "podcast" }}
-              className="btn-premium mt-10 inline-flex h-14 items-center justify-center gap-2 rounded-full px-8 text-base font-semibold text-white"
-            >
-              <Mic className="h-4 w-4" /> {cms.pitch.btn_text}
-            </Link>
+            <div className="rounded-[28px] border border-accent/25 bg-white px-6 py-12 text-center shadow-soft md:px-14 md:py-16">
+              <p className="eyebrow eyebrow-indigo inline-flex">Be my guest</p>
+              <h2 className="mx-auto mt-5 max-w-3xl font-display text-3xl font-extrabold leading-[1.1] tracking-tight !text-[#0e1626] md:text-5xl">
+                Your story could inspire{" "}
+                <span className="font-serif font-semibold italic text-[#2e4399]">
+                  someone&rsquo;s next chapter.
+                </span>
+              </h2>
+              <div className="mx-auto mt-6 max-w-2xl space-y-4 text-base leading-[1.7] text-[#475066] md:text-lg">
+                <p>
+                  You don&rsquo;t need an extraordinary life to have an extraordinary story.
+                  Sometimes, the experiences we take for granted are exactly what someone else needs
+                  to hear.
+                </p>
+                <p className="font-semibold text-[#0e1626]">I&rsquo;d love to listen to yours.</p>
+              </div>
+              <Link
+                to="/contact"
+                search={{ type: "podcast" }}
+                className="btn-premium mt-9 inline-flex h-14 items-center justify-center gap-2 rounded-full px-8 text-base font-semibold text-white"
+              >
+                <span className="relative z-10 flex items-center gap-2">
+                  Share your story <ArrowRight className="h-4 w-4" />
+                </span>
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>

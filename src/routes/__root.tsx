@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Outlet, Link, createRootRoute, HeadContent, Scripts, useLocation } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { StickyCTABar } from "@/components/StickyCTABar";
+// import { StickyCTABar } from "@/components/StickyCTABar";
 import { PageTransition, FrozenRoute } from "@/components/PageTransition";
 import { AnimatePresence } from "framer-motion";
 import { useReveal } from "@/hooks/use-reveal";
@@ -65,19 +65,19 @@ export const Route = createRootRoute({
       { name: "language", content: "English" },
 
       // Sensible site-wide defaults - every leaf route overrides title/description
-      { title: "Ambesh Tiwari - AI Trainer for Corporate Teams & Founders" },
+      { title: "Ambesh Kumar Tiwari - AI Trainer for Corporate Teams & Founders" },
       {
         name: "description",
         content:
-          "Ambesh Tiwari is one of India's leading AI trainers. He has trained 5,000+ professionals across 50+ organisations in 11 industries.",
+          "Ambesh Kumar Tiwari is one of India's leading AI trainers. He has trained 5,000+ professionals across 50+ organisations in 11 industries.",
       },
       {
         property: "og:title",
-        content: "Ambesh Tiwari - AI Trainer for Corporate Teams & Founders",
+        content: "Ambesh Kumar Tiwari - AI Trainer for Corporate Teams & Founders",
       },
       {
         name: "twitter:title",
-        content: "Ambesh Tiwari - AI Trainer for Corporate Teams & Founders",
+        content: "Ambesh Kumar Tiwari - AI Trainer for Corporate Teams & Founders",
       },
       {
         name: "description",
@@ -137,11 +137,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("ambesh-theme");if(t==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();`,
-          }}
-        />
+        {/* Light mode only: the day/night toggle was removed, so ignore any saved dark preference. */}
         <script
           src="https://unpkg.com/@elevenlabs/convai-widget-embed"
           async
@@ -325,7 +321,9 @@ function RootComponent() {
         </FrozenRoute>
       </main>
       <SiteFooter />
+      {/* COMMENTED OUT: sticky "Free 30-minute strategy call" bar. Ask to add it back.
       <StickyCTABar />
+      */}
       <elevenlabs-convai agent-id="agent_4201m0b292dtf5gvpf96ceb6ztkf"></elevenlabs-convai>
     </div>
   );

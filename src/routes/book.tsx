@@ -1,9 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, type FormEvent } from "react";
-import { ArrowRight, BookOpen, Mail, Award, ShoppingBag, Users, List, User } from "lucide-react";
+import { ArrowRight, BookOpen, Mail, Award, Users, List, User } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
 import { Book3D } from "@/components/Book3D";
+import { BookMockup } from "@/components/BookMockup";
 import { buildMeta, jsonLd, breadcrumbSchema, SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { submitLeadToGHL } from "@/lib/ghl";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
@@ -19,11 +20,11 @@ export const Route = createFileRoute("/book")({
   head: () => {
     const m = buildMeta({
       path: "/book",
-      title: "Accelerate with AI - Book by Ambesh Tiwari",
+      title: "Accelerate with AI - Book by Ambesh Kumar Tiwari",
       description:
-        "Accelerate with AI: a simple book for a complicated world. By Ambesh Tiwari. Amazon bestseller. Available on Kindle and in print.",
+        "Accelerate with AI: a simple book for a complicated world. By Ambesh Kumar Tiwari. Amazon bestseller. Available on Kindle and in print.",
       keywords:
-        "Accelerate with AI book, Ambesh Tiwari book, AI book for professionals, AI book India, AI for business owners book",
+        "Accelerate with AI book, Ambesh Kumar Tiwari book, AI book for professionals, AI book India, AI for business owners book",
       ogType: "book",
     });
     return {
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/book")({
           "@type": "Book",
           name: "Accelerate with AI",
           alternateName: "Accelerate with AI: A Simple Book for a Complicated World",
-          author: { "@type": "Person", name: "Ambesh Tiwari", url: SITE_URL },
+          author: { "@type": "Person", name: "Ambesh Kumar Tiwari", url: SITE_URL },
           inLanguage: "en",
           datePublished: "2023-11-12",
           bookFormat: ["https://schema.org/EBook", "https://schema.org/Paperback"],
@@ -195,44 +196,31 @@ function BookPage() {
         <div className="container-edit relative grid items-center gap-16 pt-10 pb-16 md:grid-cols-12 md:gap-16 md:pt-14 md:pb-20">
           <div className="md:col-span-7">
             <Reveal>
-              <p className="eyebrow flex items-center gap-2">
-                <BookOpen className="h-3.5 w-3.5" /> {hero.eyebrow}
-              </p>
+              <p className="eyebrow eyebrow-indigo inline-flex">A book by Ambesh Kumar Tiwari</p>
             </Reveal>
             <Reveal delay={100}>
               <h1 className="mt-6 font-display text-[2.4rem] font-extrabold leading-[0.95] tracking-[-0.03em] text-ink sm:text-5xl md:text-6xl lg:text-[4rem]">
-                <RichHeading
-                  text={hero.heading}
-                  defaultContent={
-                    <>
-                      Accelerate <span className="text-gradient-brand">With AI.</span>
-                    </>
-                  }
-                />
+                Accelerate <span className="font-serif italic text-gradient-brand">with AI.</span>
               </h1>
             </Reveal>
             <Reveal delay={200}>
               <p className="mt-6 font-serif text-2xl italic leading-snug text-ink-soft md:text-3xl">
-                {hero.subheading_italic}
+                The world is changing.
+                <br />
+                Make that change your opportunity.
               </p>
             </Reveal>
             <Reveal delay={300}>
               <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-soft md:text-xl">
-                {hero.description}
+                Discover how artificial intelligence can help you work smarter, unlock new
+                possibilities and build a business prepared for the future.
+              </p>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-muted md:text-lg">
+                Written for the curious, the ambitious and everyone who believes they are capable of
+                more.
               </p>
             </Reveal>
-            <Reveal delay={400} className="mt-8 flex flex-wrap items-center gap-2.5 sm:gap-3">
-              <span
-                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-rule px-3.5 py-1.5 text-[0.65rem] font-semibold uppercase tracking-wider sm:px-4 sm:text-xs"
-                style={{ color: "var(--accent)" }}
-              >
-                <Award className="h-3.5 w-3.5" /> {hero.badge_text}
-              </span>
-              <span className="text-xs text-ink-muted sm:text-sm">
-                {hero.badge_meta}
-              </span>
-            </Reveal>
-            <Reveal delay={500} className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+            <Reveal delay={500} className="mt-10 flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center sm:gap-3">
               <a
                 href={hero.kindle_btn_url}
                 target="_blank"
@@ -240,23 +228,26 @@ function BookPage() {
                 className="btn-premium inline-flex h-12 shrink-0 items-center gap-2 rounded-full px-4 text-sm font-semibold sm:h-14 sm:px-8 sm:text-base"
               >
                 <span className="relative z-10 flex items-center gap-2">
-                  {hero.kindle_btn_text} <ArrowRight className="h-4 w-4" />
+                  Get your copy <ArrowRight className="h-4 w-4" />
                 </span>
               </a>
               <a
-                href={hero.physical_btn_url}
+                href="https://www.google.co.in/books/edition/Accelerate_with_AI/uLLiEAAAQBAJ?hl=en&gbpv=1&printsec=frontcover"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full border border-ink/15 bg-canvas px-4 text-sm font-semibold text-ink transition-all hover:-translate-y-0.5 hover:border-ink/40 sm:h-14 sm:px-8 sm:text-base"
               >
-                <ShoppingBag className="h-4 w-4" /> {hero.physical_btn_text}
+                Read a free chapter
               </a>
             </Reveal>
+            <Reveal delay={600} className="mt-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted sm:text-sm">
+                Available in Kindle &amp; Paperback
+              </p>
+            </Reveal>
           </div>
-          <Reveal delay={300} className="md:col-span-5 md:mt-20">
-            <div className="origin-center md:mb-12 md:scale-[1.15] lg:scale-125">
-              <Book3D progress={0} />
-            </div>
+          <Reveal delay={300} className="md:col-span-5">
+            <BookMockup />
           </Reveal>
         </div>
       </section>
@@ -452,7 +443,7 @@ function BookPage() {
                   text={authorSec.bio_text}
                   defaultContent={
                     <>
-                      Ambesh Tiwari is the founder of BDA Technologies, host of the{" "}
+                      Ambesh Kumar Tiwari is the founder of BDA Technologies, host of the{" "}
                       <em className="font-serif italic">Inspire with Ambesh</em> podcast, and an AI
                       trainer who has worked with{" "}
                       <span className="text-gradient-brand animate-gradient">5,000+ professionals</span>{" "}
