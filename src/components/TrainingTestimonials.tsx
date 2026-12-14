@@ -1,15 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Quote } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
+import { GOOGLE_PROFILE } from "@/lib/testimonials";
 
 type Testimonial = {
-  /** Who this slot is meant for; shown under the attribution. */
-  group: string;
-  /** Fill all three only with an authentic, approved testimonial. */
+  /** Stable key for the slot. */
+  id: string;
+  /** Fill only with an authentic, approved testimonial, quoted word for word. */
   quote?: string;
   name?: string;
   designation?: string;
   organisation?: string;
+  /** Where the review was published, e.g. "Google review". */
+  source?: string;
+  sourceUrl?: string;
 };
 
 /**
@@ -19,9 +23,32 @@ type Testimonial = {
  * testimonials the whole section stays hidden in production.
  */
 export const TRAINING_TESTIMONIALS: Testimonial[] = [
-  { group: "Corporate leadership" },
-  { group: "Institutional organisers" },
-  { group: "Training participants" },
+  // Taken word for word from published reviews on the Wall of Love
+  // (src/lib/testimonials.ts). Add designation/organisation once confirmed.
+  {
+    id: "google-vikas-setia",
+    quote:
+      "It was a very insightful session on chatGPT and AI tools. Truly recommended for anyone looking for insights on scope of AI and real time practical applications.",
+    name: "Vikas Setia",
+    source: "Google review",
+    sourceUrl: GOOGLE_PROFILE.url,
+  },
+  {
+    id: "google-jagrat-mehta",
+    quote:
+      "Thanks, You explained each and every feature of ChatGPT in a very practical manner, so that we can use it efficiently in our work.",
+    name: "Jagrat Mehta",
+    source: "Google review",
+    sourceUrl: GOOGLE_PROFILE.url,
+  },
+  {
+    id: "site-review-1840",
+    quote:
+      "The insights and practical examples provided during the training were invaluable.",
+    name: "Srestha Nandy",
+    source: "Review on ambesh.in",
+    sourceUrl: "https://www.ambesh.in/reviews",
+  },
 ];
 
 const isApproved = (t: Testimonial) => Boolean(t.quote && t.name);
@@ -54,7 +81,7 @@ export function TrainingTestimonials() {
             const approved = isApproved(t);
             const role = [t.designation, t.organisation].filter(Boolean).join(" · ");
             return (
-              <li key={t.group}>
+              <li key={t.id}>
                 <Reveal delay={60 + i * 80} className="h-full">
                   <figure
                     className={`flex h-full flex-col rounded-[24px] p-7 ${
@@ -77,12 +104,22 @@ export function TrainingTestimonials() {
                       <p className="font-display text-lg font-bold text-ink">
                         {approved ? t.name : "Participant name"}
                       </p>
-                      <p className="mt-1 text-sm text-ink-soft">
-                        {approved ? role : "Designation · Organisation"}
-                      </p>
-                      <p className="mt-2 font-mono text-[0.65rem] font-bold uppercase tracking-[0.18em] text-ink-muted">
-                        {t.group}
-                      </p>
+                      {(role || !approved) && (
+                        <p className="mt-1 text-sm text-ink-soft">
+                          {approved ? role : "Designation · Organisation"}
+                        </p>
+                      )}
+                      {approved && t.source && (
+                        <p className="mt-2 font-mono text-[0.65rem] font-bold uppercase tracking-[0.18em] text-ink-muted">
+                          {t.sourceUrl ? (
+                            <a href={t.sourceUrl} target="_blank" rel="noopener noreferrer" className="hover:text-accent">
+                              {t.source}
+                            </a>
+                          ) : (
+                            t.source
+                          )}
+                        </p>
+                      )}
                     </figcaption>
                   </figure>
                 </Reveal>

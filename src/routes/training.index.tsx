@@ -92,15 +92,15 @@ export const Route = createFileRoute("/training/")({
 
 /** Logo strip: only organisations from documented engagements, each linking to its record. */
 const TRUSTED_ORGS: { name: string; slug: string; logo?: string; w?: number; h?: number }[] = [
-  { name: "ICSI", slug: "training-in-icsi", logo: "/logos/clients/icsi.png", w: 90, h: 62 },
-  { name: "Landmark Group", slug: "training-in-landmark-group", logo: "/logos/landmark-group.png", w: 253, h: 78 },
-  { name: "Tata Digital", slug: "training-in-tata-digital", logo: "/logos/clients/tata-digital.png", w: 112, h: 71 },
-  { name: "Ministry of Finance, Tanzania", slug: "training-in-ministry-of-finance-tanzania", logo: "/logos/tanzania-mof.png", w: 300, h: 297 },
-  { name: "Bank of Tanzania", slug: "training-in-bank-of-tanzania" },
-  { name: "Bank of Sudan", slug: "training-in-bank-of-sudan" },
-  { name: "IEEE", slug: "training-in-ieee" },
-  { name: "IFERP", slug: "training-in-iferp" },
-  { name: "Growth School", slug: "training-in-growth-school" },
+  { name: "ICSI", slug: "ai-training-in-icsi", logo: "/logos/clients/icsi.png", w: 90, h: 62 },
+  { name: "Landmark Group", slug: "ai-training-in-landmark-group", logo: "/logos/landmark-group.png", w: 253, h: 78 },
+  { name: "Tata Digital", slug: "ai-training-in-tata-digital", logo: "/logos/clients/tata-digital.png", w: 112, h: 71 },
+  { name: "Ministry of Finance, Tanzania", slug: "ai-training-in-ministry-of-finance-tanzania", logo: "/logos/tanzania-mof.png", w: 300, h: 297 },
+  { name: "Bank of Tanzania", slug: "ai-training-in-bank-of-tanzania" },
+  { name: "Bank of Sudan", slug: "ai-training-in-bank-of-sudan" },
+  { name: "IEEE", slug: "ai-training-in-ieee" },
+  { name: "IFERP", slug: "ai-training-in-iferp" },
+  { name: "Growth School", slug: "ai-training-in-growth-school" },
 ];
 
 function parseStat(
@@ -232,12 +232,23 @@ function TrainingPage() {
                   <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                 </span>
               </Link>
-              <a
+{cms.cta.profile_pdf ? (
+                <a
+                  href={cms.cta.profile_pdf}
+                  download
+                  className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-ink/15 bg-canvas/80 px-2 min-[360px]:px-4 md:px-6 text-[9.5px] min-[340px]:text-[10px] min-[360px]:text-[11px] min-[390px]:text-xs sm:text-sm md:text-[15px] font-semibold text-ink backdrop-blur transition-all hover:border-ink/40 hover:bg-canvas whitespace-nowrap w-full sm:w-auto"
+                >
+                  {cms.cta.profile_btn_text}
+                  <ArrowDown className="h-3.5 w-3.5 shrink-0" />
+                </a>
+              ) : (
+                            <a
                 href="#formats"
                 className="inline-flex h-12 items-center justify-center rounded-full border border-ink/15 bg-canvas/80 px-2 min-[360px]:px-4 md:px-6 text-[9.5px] min-[340px]:text-[10px] min-[360px]:text-[11px] min-[390px]:text-xs sm:text-sm md:text-[15px] font-semibold text-ink backdrop-blur transition-all hover:border-ink/40 hover:bg-canvas whitespace-nowrap w-full sm:w-auto"
               >
                 {cms.hero.secondary_btn_text}
               </a>
+              )}
             </div>
           </Reveal>
           <div className="mt-14 grid gap-6 grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4">

@@ -3,15 +3,15 @@ import assert from "node:assert/strict";
 import { ENGAGEMENTS, RELATIONSHIP_LABELS, publishedEngagements } from "./engagements.ts";
 
 const EXPECTED_SLUGS = [
-  "training-in-icsi",
-  "training-in-landmark-group",
-  "training-in-bank-of-tanzania",
-  "training-in-ministry-of-finance-tanzania",
-  "training-in-tata-digital",
-  "training-in-ieee",
-  "training-in-iferp",
-  "training-in-growth-school",
-  "training-in-bank-of-sudan",
+  "ai-training-in-icsi",
+  "ai-training-in-landmark-group",
+  "ai-training-in-bank-of-tanzania",
+  "ai-training-in-ministry-of-finance-tanzania",
+  "ai-training-in-tata-digital",
+  "ai-training-in-ieee",
+  "ai-training-in-iferp",
+  "ai-training-in-growth-school",
+  "ai-training-in-bank-of-sudan",
 ];
 
 test("has the nine documented engagements at the agreed URLs", () => {
@@ -53,8 +53,8 @@ test("keeps internal notes and excluded claims out of public data", () => {
 
 test("labels delivery accurately for partner-led and team engagements", () => {
   const by = Object.fromEntries(ENGAGEMENTS.map((e) => [e.slug, e]));
-  assert.equal(by["training-in-tata-digital"].relationship, "team");
-  for (const s of ["training-in-landmark-group", "training-in-bank-of-tanzania", "training-in-bank-of-sudan"]) {
+  assert.equal(by["ai-training-in-tata-digital"].relationship, "team");
+  for (const s of ["ai-training-in-landmark-group", "ai-training-in-bank-of-tanzania", "ai-training-in-bank-of-sudan"]) {
     assert.equal(by[s].relationship, "partner");
     assert.ok(by[s].deliveryPartner, `${s} names its delivery partner`);
   }

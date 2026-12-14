@@ -178,15 +178,15 @@ describe("identity and hiring pages", () => {
 
 describe("engagement library", () => {
   const SLUGS = [
-    "training-in-icsi",
-    "training-in-landmark-group",
-    "training-in-bank-of-tanzania",
-    "training-in-ministry-of-finance-tanzania",
-    "training-in-tata-digital",
-    "training-in-ieee",
-    "training-in-iferp",
-    "training-in-growth-school",
-    "training-in-bank-of-sudan",
+    "ai-training-in-icsi",
+    "ai-training-in-landmark-group",
+    "ai-training-in-bank-of-tanzania",
+    "ai-training-in-ministry-of-finance-tanzania",
+    "ai-training-in-tata-digital",
+    "ai-training-in-ieee",
+    "ai-training-in-iferp",
+    "ai-training-in-growth-school",
+    "ai-training-in-bank-of-sudan",
   ];
 
   it("lists all nine engagements on /training in the server-rendered HTML", async () => {
@@ -203,8 +203,11 @@ describe("engagement library", () => {
     assert.match(lib.headers.get("location") || "", /\/training#engagements$/);
     const old = await get("/work/landmark-group-ai-training", BROWSER_ACCEPT);
     assert.equal(old.status, 301);
-    assert.match(old.headers.get("location") || "", /\/training\/training-in-landmark-group$/);
+    assert.match(old.headers.get("location") || "", /\/training\/ai-training-in-landmark-group$/);
     assert.equal((await get("/work/not-a-real-engagement", BROWSER_ACCEPT)).status, 404);
+    const prev = await get("/training/training-in-icsi", BROWSER_ACCEPT);
+    assert.equal(prev.status, 301);
+    assert.match(prev.headers.get("location") || "", /\/training\/ai-training-in-icsi$/);
   });
 
   it("gives every engagement its own H1, title, canonical, Article and breadcrumb", async () => {
@@ -215,7 +218,7 @@ describe("engagement library", () => {
       const res = await get(`/training/${slug}`, BROWSER_ACCEPT);
       assert.equal(res.status, 200, slug);
       const html = await res.text();
-      assert.match(html, /<h1[^>]*>[^<]+<\/h1>/, `${slug} H1`);
+      assert.match(html, /<h1[^>]*>[\s\S]+?<\/h1>/, `${slug} H1`);
       const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
       assert.ok(title && !titles.has(title), `${slug} unique title`);
       titles.add(title);
@@ -245,9 +248,19 @@ describe("engagement library", () => {
     assert.equal(list?.itemListElement?.filter((i) => i.item["@type"] === "Course").length, 6);
     assert.ok(blocks.some((b) => b["@type"] === "BreadcrumbList"));
     assert.ok(blocks.some((b) => Array.isArray(b["@graph"]) && b["@graph"].some((n) => n["@type"] === "Person")));
-    for (const href of ['href="/profile"', 'href="/why-ambesh"', 'href="/training/training-in-icsi"', 'href="/contact?service=training"']) {
+    for (const href of ['href="/profile"', 'href="/why-ambesh"', 'href="/training/ai-training-in-icsi"', 'href="/contact?service=training"']) {
       assert.ok(html.includes(href), `training links ${href}`);
     }
+  });
+
+  it("offers the trainer profile download and shows approved testimonials", async () => {
+    const html = await (await get("/training", BROWSER_ACCEPT)).text();
+    assert.ok(html.includes('href="/ambesh-ai-trainer-profile.pdf"'), "download link");
+    const pdf = await get("/ambesh-ai-trainer-profile.pdf");
+    assert.equal(pdf.status, 200);
+    assert.match(pdf.headers.get("content-type") || "", /application\/pdf/);
+    assert.ok(html.includes("Voices from the Training Room"), "testimonials section");
+    assert.ok(!html.includes("Insert an authentic"), "no placeholder copy");
   });
 
   it("returns 404 for an unknown engagement", async () => {
@@ -259,7 +272,7 @@ describe("engagement library", () => {
     for (const path of ["/profile", "/why-ambesh"]) {
       const html = await (await get(path, BROWSER_ACCEPT)).text();
       assert.ok(html.includes('href="/training#engagements"'), `${path} links to the engagements`);
-      assert.ok(html.includes('href="/training/training-in-landmark-group"'), `${path} links an engagement page`);
+      assert.ok(html.includes('href="/training/ai-training-in-landmark-group"'), `${path} links an engagement page`);
     }
   });
 
