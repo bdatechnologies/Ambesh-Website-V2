@@ -3,10 +3,9 @@
  * Centralised so every route stays consistent and JSON-LD stays valid.
  */
 
-export const SITE_URL = "https://ambeshtiwari.com";
+export const SITE_URL = "https://ambesh.com";
 export const SITE_NAME = "Ambesh Kumar Tiwari";
-export const DEFAULT_OG_IMAGE =
-  "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/88f53b97-d45a-45fa-a7ca-901676d1bd9d/id-preview-8a37ae12--8aebadb7-530d-40cf-a5a1-3e8c40bb2385.lovable.app-1776533653876.png";
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 export type RouteMeta = {
   path: string;
@@ -123,7 +122,7 @@ export const organizationSchema = {
   name: "Ambesh Kumar Tiwari",
   legalName: "BDA Technologies Pvt. Ltd.",
   url: SITE_URL,
-  logo: DEFAULT_OG_IMAGE,
+  logo: `${SITE_URL}/favicon-512.png`,
   founder: { "@type": "Person", name: "Ambesh Kumar Tiwari" },
   foundingLocation: { "@type": "Place", name: "Delhi, India" },
   areaServed: ["IN", "AE", "TZ"],
@@ -136,7 +135,6 @@ export const organizationSchema = {
   description:
     "Ambesh Kumar Tiwari helps founder-led businesses build clear SOPs, workflows, reporting systems and AI-enabled execution. Consulting and training led by Ambesh, with implementation support from BDA Technologies.",
   sameAs: [
-    "https://ambesh.com",
     "https://ambesh.in",
     "https://ambeshtiwari.com",
     "https://acceleratewithai.in",

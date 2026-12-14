@@ -28,3 +28,13 @@ test("buildMeta applies ogTitle/ogDescription overrides to OG and Twitter only",
   assert.equal(content(meta, "twitter:title"), "OT");
   assert.equal(content(meta, "twitter:description"), "OD");
 });
+
+test("canonical URL and default share image are on ambesh.com", async () => {
+  const { SITE_URL, DEFAULT_OG_IMAGE } = await import("./seo.ts");
+  assert.equal(SITE_URL, "https://ambesh.com");
+  assert.equal(DEFAULT_OG_IMAGE, "https://ambesh.com/og-image.jpg");
+  const { meta, links } = buildMeta({ path: "/about", title: "T", description: "D" });
+  assert.equal(links[0].href, "https://ambesh.com/about");
+  assert.equal(content(meta, "og:url"), "https://ambesh.com/about");
+  assert.equal(content(meta, "og:image"), "https://ambesh.com/og-image.jpg");
+});
