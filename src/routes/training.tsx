@@ -21,6 +21,8 @@ import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { Reveal } from "@/components/Reveal";
 import { buildMeta, jsonLd, breadcrumbSchema, faqSchema, SITE_URL, PERSON_ID } from "@/lib/seo";
 import { TrainingFaq, TRAINING_FAQS } from "@/components/TrainingFaq";
+import { TrainingTestimonials } from "@/components/TrainingTestimonials";
+import { TrainingIndustries } from "@/components/TrainingIndustries";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { usePageContent, mergeContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
@@ -571,6 +573,12 @@ function TrainingPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* VERIFIED TESTIMONIALS (hidden live until approved quotes are added) */}
+      <TrainingTestimonials />
+
+      {/* INDUSTRIES */}
+      <TrainingIndustries />
 
       {/* FAQ */}
       <TrainingFaq />
