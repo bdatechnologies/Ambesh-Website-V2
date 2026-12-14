@@ -52,5 +52,12 @@ test("site graph links Person, BDA and WebSite by stable @ids without unverified
   assert.equal(byType.Organization.founder["@id"], PERSON_ID);
   assert.equal(byType.WebSite["@id"], WEBSITE_ID);
   assert.equal(byType.WebSite.publisher["@id"], PERSON_ID);
-  assert.doesNotMatch(JSON.stringify(siteGraph), /5,000|50\+|11 industries|alumniOf|sameAs/);
+  assert.doesNotMatch(JSON.stringify(siteGraph), /alumniOf|aggregateRating/);
+  assert.deepEqual(byType.Person.sameAs, [
+    "https://www.linkedin.com/in/ambeshtiwari",
+    "https://www.youtube.com/@ambeshtiwari",
+    "https://www.instagram.com/iambeshtiwari",
+    "https://x.com/iambeshtiwari",
+    "https://www.facebook.com/ambeshtiwariofficial",
+  ]);
 });

@@ -2,21 +2,25 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo } from "react";
 import {
   ArrowRight,
+  BookOpen,
+  Bot,
+  Briefcase,
   Building2,
   Check,
   CheckCircle2,
   GraduationCap,
   Layers,
   MapPin,
+  Mic,
   Rocket,
   Sparkles,
   Star,
   Users,
+  Workflow,
 } from "lucide-react";
 import { AnimatedCounter } from "@/components/AnimatedCounter";
 import { Reveal } from "@/components/Reveal";
 import { TypeLine } from "@/components/TypeLine";
-import { TrainingLogo } from "@/components/TrainingLogos";
 import { buildMeta, jsonLd, breadcrumbSchema, SITE_URL } from "@/lib/seo";
 import { whatsappUrl, WA_MESSAGES } from "@/lib/wa";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
@@ -102,78 +106,59 @@ function TrainingPage() {
     const s2 = parseStat(cms.hero.stat2_val, 50, "", "+", 0);
     const s3 = parseStat(cms.hero.stat3_val, 150, "", "+", 0);
     const s4 = parseStat(cms.hero.stat4_val, 11, "", "+", 0);
-    const s5 = parseStat(cms.hero.stat5_val, 9.5, "", "", 1);
 
     return [
       { ...s1, l: cms.hero.stat1_label, icon: Users },
       { ...s2, l: cms.hero.stat2_label, icon: Building2 },
       { ...s3, l: cms.hero.stat3_label, icon: Rocket },
       { ...s4, l: cms.hero.stat4_label, icon: Layers },
-      { ...s5, l: cms.hero.stat5_label, icon: Star },
     ];
   }, [cms.hero]);
 
-  // Dynamic Formats
+  // Programmes (six tailored learning experiences)
   const formatsList = useMemo(() => {
-    return [
-      {
-        title: cms.formats.f1_title,
-        tagline: cms.formats.f1_tagline,
-        body: cms.formats.f1_body,
-        bullets: [
-          cms.formats.f1_point1,
-          cms.formats.f1_point2,
-          cms.formats.f1_point3,
-          cms.formats.f1_point4,
-        ].filter(Boolean),
-      },
-      {
-        title: cms.formats.f2_title,
-        tagline: cms.formats.f2_tagline,
-        body: cms.formats.f2_body,
-        bullets: [
-          cms.formats.f2_point1,
-          cms.formats.f2_point2,
-          cms.formats.f2_point3,
-          cms.formats.f2_point4,
-        ].filter(Boolean),
-      },
-      {
-        title: cms.formats.f3_title,
-        tagline: cms.formats.f3_tagline,
-        body: cms.formats.f3_body,
-        bullets: [
-          cms.formats.f3_point1,
-          cms.formats.f3_point2,
-          cms.formats.f3_point3,
-          cms.formats.f3_point4,
-        ].filter(Boolean),
-      },
-    ];
+    const icons = [Briefcase, Users, Building2, Bot, Mic, Rocket];
+    const f = cms.formats as Record<string, string>;
+    return [1, 2, 3, 4, 5, 6]
+      .map((n, i) => ({
+        title: f[`p${n}_title`],
+        audience: f[`p${n}_audience`],
+        body: f[`p${n}_body`],
+        duration: f[`p${n}_duration`],
+        icon: icons[i],
+      }))
+      .filter((p) => p.title);
   }, [cms.formats]);
+
+  // Training approach steps
+  const approachList = useMemo(() => {
+    const a = cms.approach as Record<string, string>;
+    return [1, 2, 3, 4]
+      .map((n) => ({ title: a[`s${n}_title`], body: a[`s${n}_body`] }))
+      .filter((x) => x.title);
+  }, [cms.approach]);
+
+  // Beyond the classroom
+  const beyondList = useMemo(() => {
+    const icons = [Building2, Bot, BookOpen, GraduationCap, Workflow];
+    const b = cms.beyond as Record<string, string>;
+    return [1, 2, 3, 4, 5]
+      .map((n, i) => ({ title: b[`b${n}_title`], body: b[`b${n}_body`], icon: icons[i] }))
+      .filter((x) => x.title);
+  }, [cms.beyond]);
 
   // Dynamic Engagements
   const engagementsList = useMemo(() => {
-    return [
-      {
-        name: cms.engagements.e1_name,
-        location: cms.engagements.e1_location,
-        format: cms.engagements.e1_format,
-        tag: cms.engagements.e1_tag,
-      },
-      {
-        name: cms.engagements.e2_name,
-        location: cms.engagements.e2_location,
-        format: cms.engagements.e2_format,
-        tag: cms.engagements.e2_tag,
-      },
-      {
-        name: cms.engagements.e3_name,
-        location: cms.engagements.e3_location,
-        format: cms.engagements.e3_format,
-        tag: cms.engagements.e3_tag,
-      },
-    ];
+    const e = cms.engagements as Record<string, string>;
+    return [1, 2, 3]
+      .map((n) => ({
+        name: e[`e${n}_name`],
+        location: e[`e${n}_location`],
+        format: e[`e${n}_format`],
+        image: e[`e${n}_image`],
+        link: e[`e${n}_link`],
+      }))
+      .filter((x) => x.name);
   }, [cms.engagements]);
 
   // Dynamic Outcomes
@@ -233,6 +218,11 @@ function TrainingPage() {
             <p className="mt-6 max-w-2xl text-lg leading-[1.6] text-ink-soft md:text-xl">
               {cms.hero.subheading}
             </p>
+            {cms.hero.subheading_2 && (
+              <p className="mt-4 max-w-2xl font-serif text-lg italic leading-[1.6] text-ink md:text-xl">
+                {cms.hero.subheading_2}
+              </p>
+            )}
           </Reveal>
           <Reveal delay={220} eager>
             <div className="mt-10 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
@@ -254,7 +244,7 @@ function TrainingPage() {
               </a>
             </div>
           </Reveal>
-          <div className="mt-14 grid gap-6 grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-14 grid gap-6 grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4">
             {heroStatsList.map((s, i) => (
               <Reveal key={`${s.l}-${i}`} delay={60 + i * 60} eager>
                 <div className="custom-theme-card-static relative h-full overflow-hidden rounded-[20px] p-4 text-center">
@@ -284,11 +274,36 @@ function TrainingPage() {
         </div>
       </section>
 
+      {/* WHY I TEACH AI */}
+      <section id="why-i-teach" className="relative bg-canvas pt-16 md:pt-24 lg:pt-28">
+        <div className="container-edit">
+          <div className="grid gap-10 md:grid-cols-12 md:gap-12">
+            <Reveal className="md:col-span-5">
+              <p className="eyebrow flex items-center gap-2">
+                <Sparkles className="h-3.5 w-3.5" /> {cms.why.eyebrow}
+              </p>
+              <h2 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.03em] text-ink md:text-5xl">
+                <RichHeading text={cms.why.heading} />
+              </h2>
+            </Reveal>
+            <Reveal delay={100} className="md:col-span-7">
+              <div className="space-y-5 text-lg leading-[1.7] text-ink-soft md:pt-10">
+                <p>{cms.why.p1}</p>
+                <p>{cms.why.p2}</p>
+                <p className="border-l-2 border-accent pl-5 font-serif text-xl italic text-ink md:text-2xl">
+                  {cms.why.p3}
+                </p>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* FORMATS */}
       <section id="formats" className="relative overflow-hidden bg-canvas py-14 md:py-24 lg:py-32">
         <div className="container-edit relative">
           <div className="grid gap-12 md:grid-cols-12 md:items-end">
-            <Reveal className="md:col-span-7">
+            <Reveal className={cms.formats.subheading ? "md:col-span-7" : "md:col-span-12"}>
               <p className="eyebrow flex items-center gap-2">
                 <Users className="h-3.5 w-3.5" /> {cms.formats.eyebrow}
               </p>
@@ -296,44 +311,133 @@ function TrainingPage() {
                 <RichHeading text={cms.formats.heading} />
               </h2>
             </Reveal>
-            <Reveal delay={100} className="md:col-span-5">
-              <p className="text-lg text-ink-soft">
-                {cms.formats.subheading}
-              </p>
-            </Reveal>
+            {cms.formats.subheading && (
+              <Reveal delay={100} className="md:col-span-5">
+                <p className="text-lg text-ink-soft">{cms.formats.subheading}</p>
+              </Reveal>
+            )}
           </div>
-          <div className="mt-16 grid gap-6 lg:grid-cols-3">
-            {formatsList.map((p, i) => {
-              return (
-                <Reveal key={p.title} delay={100}>
-                  <div className="custom-theme-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-8">
-                    <div
-                      className="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-60"
-                      style={{ background: "var(--accent-soft)" }}
-                      aria-hidden
-                    />
-                    <div className="icon-box flex h-12 w-12 items-center justify-center rounded-xl border border-rule">
-                      <TrainingLogo variant={i} className="h-8 w-8 md:h-9 md:w-9" />
-                    </div>
-                    <h3 className="mt-7 font-display text-[1.65rem] font-extrabold tracking-[-0.025em] leading-[1.15] text-ink md:text-[1.85rem]">
-                      {p.title}
-                    </h3>
-                    <p className="mt-3 font-serif text-base italic text-ink-soft">{p.tagline}</p>
-                    <p className="mt-4 text-[15px] leading-[1.65] text-ink-soft">{p.body}</p>
-                    <ul className="mt-6 space-y-2.5">
-                      {p.bullets.map((b) => (
-                        <li key={b} className="flex items-start gap-2.5 text-sm text-ink-soft">
-                          <span className="problem-tick mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-brand text-white">
-                            <Check className="h-3.5 w-3.5" />
-                          </span>
-                          <span>{b}</span>
-                        </li>
-                      ))}
-                    </ul>
+          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {formatsList.map((p, i) => (
+              <Reveal key={p.title} delay={60 + (i % 3) * 60}>
+                <div className="custom-theme-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-8">
+                  <div
+                    className="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-60"
+                    style={{ background: "var(--accent-soft)" }}
+                    aria-hidden
+                  />
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-brand text-white shadow-glow">
+                    <p.icon className="h-5 w-5" />
                   </div>
-                </Reveal>
-              );
-            })}
+                  <h3 className="mt-7 font-display text-[1.5rem] font-extrabold leading-[1.15] tracking-[-0.025em] text-ink md:text-[1.65rem]">
+                    {p.title}
+                  </h3>
+                  <p className="mt-2 font-serif text-base italic text-ink-soft">{p.audience}</p>
+                  <p className="mt-4 flex-1 text-[15px] leading-[1.65] text-ink-soft">{p.body}</p>
+                  <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-5">
+                    <span className="rounded-full border border-rule px-3 py-1 font-mono text-[0.68rem] font-bold uppercase tracking-[0.12em] text-ink-muted">
+                      {p.duration}
+                    </span>
+                    <Link
+                      to="/contact"
+                      search={{ service: "training" }}
+                      aria-label={`${cms.formats.cta_text}: ${p.title}`}
+                      className="group/cta inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-accent"
+                    >
+                      {cms.formats.cta_text}
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover/cta:translate-x-1" />
+                    </Link>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* BEYOND THE CLASSROOM */}
+      <section id="beyond-the-classroom" className="relative bg-canvas pb-14 md:pb-24 lg:pb-32">
+        <div className="container-edit">
+          <div className="relative overflow-hidden rounded-[32px] bg-[oklch(0.18_0.04_260)] px-6 py-12 text-white md:px-12 md:py-16">
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                backgroundImage:
+                  "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
+                backgroundSize: "48px 48px",
+              }}
+              aria-hidden
+            />
+            <div
+              className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-accent/30 blur-3xl"
+              aria-hidden
+            />
+            <div className="relative grid gap-12 lg:grid-cols-12">
+              <Reveal className="lg:col-span-5">
+                <p className="font-mono text-[0.7rem] font-bold uppercase tracking-[0.22em] text-[#a5b4fc]">
+                  {cms.beyond.eyebrow}
+                </p>
+                <h2 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.03em] !text-white md:text-5xl">
+                  <RichHeading text={cms.beyond.heading} />
+                </h2>
+                <Link
+                  to="/why-ambesh"
+                  className="group mt-8 inline-flex items-center gap-2 text-base font-semibold text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+                >
+                  {cms.beyond.cta_text}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Reveal>
+              <ul className="grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:col-span-7">
+                {beyondList.map((b, i) => (
+                  <li
+                    key={b.title}
+                    className={`bg-[oklch(0.2_0.045_260)] p-6 ${i === beyondList.length - 1 && beyondList.length % 2 === 1 ? "sm:col-span-2" : ""}`}
+                  >
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-[#a5b4fc]">
+                      <b.icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-4 font-display text-lg font-bold !text-white">{b.title}</h3>
+                    <p className="mt-2 text-[15px] leading-[1.6] text-white/70">{b.body}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MY TRAINING APPROACH */}
+      <section id="approach" className="relative bg-canvas pb-14 md:pb-24 lg:pb-32">
+        <div className="container-edit">
+          <Reveal>
+            <p className="eyebrow flex items-center gap-2">
+              <CheckCircle2 className="h-3.5 w-3.5" /> {cms.approach.eyebrow}
+            </p>
+            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.03em] text-ink md:text-5xl">
+              <RichHeading text={cms.approach.heading} />
+            </h2>
+          </Reveal>
+          <div className="relative mt-14">
+            <div
+              className="pointer-events-none absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-accent/50 via-accent/25 to-transparent lg:block"
+              aria-hidden
+            />
+            <ol className="relative grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+              {approachList.map((step, i) => (
+                <li key={step.title}>
+                  <Reveal delay={60 + i * 80}>
+                    <span className="relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-brand font-mono text-sm font-bold text-white shadow-glow">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="mt-6 font-display text-2xl font-extrabold tracking-[-0.02em] text-ink">
+                      {step.title}
+                    </h3>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-ink-soft">{step.body}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
@@ -353,7 +457,7 @@ function TrainingPage() {
         <div className="container-edit relative">
           <Reveal>
             <p className="eyebrow flex items-center gap-2">
-              <Star className="h-3.5 w-3.5" /> {cms.engagements.eyebrow}
+              <MapPin className="h-3.5 w-3.5" /> {cms.engagements.eyebrow}
             </p>
             <h2 className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] md:text-5xl text-ink">
               <RichHeading text={cms.engagements.heading} />
@@ -361,21 +465,46 @@ function TrainingPage() {
           </Reveal>
 
           <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {engagementsList.map((e) => (
-              <Reveal key={e.name}>
-                <article className="custom-theme-card group flex h-full flex-col rounded-2xl p-7">
-                  <span className="inline-flex w-fit items-center rounded-full border border-rule bg-sand px-3 py-1 font-mono text-[0.6rem] uppercase tracking-[0.22em] text-ink-soft">
-                    {e.tag}
-                  </span>
-                  <h3 className="mt-5 font-display text-2xl font-extrabold tracking-[-0.02em] text-ink">
-                    {e.name}
-                  </h3>
-                  <p className="mt-3 flex items-center gap-1.5 text-sm text-ink-muted">
-                    <MapPin className="h-3.5 w-3.5" />
-                    {e.location}
-                  </p>
-                  <div className="mt-auto border-t border-rule pt-5">
-                    <p className="text-sm text-ink-soft">{e.format}</p>
+            {engagementsList.map((e, i) => (
+              <Reveal key={e.name} delay={60 + i * 80}>
+                <article className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-rule bg-white shadow-soft transition-transform duration-300 hover:-translate-y-1 dark:bg-white/5">
+                  <div className="relative aspect-[4/3] overflow-hidden">
+                    {e.image ? (
+                      <img
+                        src={e.image}
+                        alt={`AI workshop participants with Ambesh Kumar Tiwari at ${e.name}, ${e.location}`}
+                        loading="lazy"
+                        decoding="async"
+                        width={900}
+                        height={675}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#1b2470] via-[#2a3aa8] to-[#3b4fd8]">
+                        <span className="font-display text-5xl font-extrabold tracking-tight text-white/90">
+                          {e.name}
+                        </span>
+                      </div>
+                    )}
+                    <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-ink shadow-soft backdrop-blur">
+                      <MapPin className="h-3.5 w-3.5 text-accent" />
+                      {e.location}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="font-display text-2xl font-extrabold tracking-[-0.02em] text-ink">
+                      {e.name}
+                    </h3>
+                    <p className="mt-2 text-[15px] text-ink-soft">{e.format}</p>
+                    {e.link && (
+                      <a
+                        href={e.link}
+                        className="group/cta mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-semibold text-ink transition-colors hover:text-accent"
+                      >
+                        {cms.engagements.cta_text}
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover/cta:translate-x-1" />
+                      </a>
+                    )}
                   </div>
                 </article>
               </Reveal>

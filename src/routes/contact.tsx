@@ -94,7 +94,7 @@ type ServiceKey = "diagnostic" | "training" | "strategy" | "automation";
 const SERVICE_LABELS: Record<ServiceKey, string> = {
   diagnostic: "Business Systems Diagnostic",
   training: "AI Training",
-  strategy: "Business OS Strategy",
+  strategy: "AI Strategy & Advisory",
   automation: "AI Implementation",
 };
 

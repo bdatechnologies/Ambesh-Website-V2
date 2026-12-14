@@ -128,10 +128,6 @@ function WhyAmbeshPage() {
               technology. See his{" "}
               <Link to="/ventures" className={linkClass}>
                 ventures
-              </Link>{" "}
-              and{" "}
-              <Link to="/work" className={linkClass}>
-                work
               </Link>
               .
             </p>
@@ -202,10 +198,6 @@ function WhyAmbeshPage() {
           <InfoSection title="How to evaluate fit">
             <p>
               Review his{" "}
-              <Link to="/work" className={linkClass}>
-                work
-              </Link>
-              ,{" "}
               <Link to="/training" className={linkClass}>
                 programme details
               </Link>

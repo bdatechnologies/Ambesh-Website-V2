@@ -162,7 +162,7 @@ export default function HomePageSections() {
           <Reveal delay={300}>
             <div className="mt-10 text-center">
               <Link
-                to="/work"
+                to="/ventures"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:opacity-70"
               >
                 Learn More About EASE <ArrowRight className="h-4 w-4" />
@@ -208,7 +208,7 @@ export default function HomePageSections() {
                   "Custom internal AI assistants",
                 ],
                 image: "/service-os.webp",
-                href: "/work",
+                href: "/ventures",
               },
               {
                 num: "02",
@@ -221,7 +221,7 @@ export default function HomePageSections() {
                   "Sales, ops & marketing alignment",
                 ],
                 image: "/service-transformation.webp",
-                href: "/work",
+                href: "/ventures",
               },
               {
                 num: "03",
@@ -234,7 +234,7 @@ export default function HomePageSections() {
                   "Weekly AI adoption rhythms",
                 ],
                 image: "/service-ai-training.webp",
-                href: "/work",
+                href: "/ventures",
               },
             ].map(({ num, title, eyebrow, desc, bullets, image, href }, i) => {
               const isHovered = hoveredService === i;

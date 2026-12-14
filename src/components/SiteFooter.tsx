@@ -45,11 +45,11 @@ const PILLARS = [
 ];
 
 const SOCIALS: { icon: ReactNode; href: string; label: string }[] = [
-  { icon: <Linkedin className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://linkedin.com/in/ambeshtiwari", label: "LinkedIn" },
-  { icon: <Youtube className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://youtube.com", label: "YouTube" },
-  { icon: <Instagram className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://instagram.com", label: "Instagram" },
-  { icon: <Twitter className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://twitter.com", label: "X (Twitter)" },
-  { icon: <Facebook className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://facebook.com", label: "Facebook" },
+  { icon: <Linkedin className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://www.linkedin.com/in/ambeshtiwari", label: "LinkedIn" },
+  { icon: <Youtube className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://www.youtube.com/@ambeshtiwari", label: "YouTube" },
+  { icon: <Instagram className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://www.instagram.com/iambeshtiwari", label: "Instagram" },
+  { icon: <Twitter className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://x.com/iambeshtiwari", label: "X (Twitter)" },
+  { icon: <Facebook className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://www.facebook.com/ambeshtiwariofficial", label: "Facebook" },
 ];
 
 export function SiteFooter() {

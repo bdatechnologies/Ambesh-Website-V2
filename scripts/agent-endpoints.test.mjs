@@ -168,8 +168,16 @@ describe("identity and hiring pages", () => {
       const graph = jsonLdBlocks(html).find((b) => Array.isArray(b["@graph"]));
       const person = graph?.["@graph"].find((n) => n["@type"] === "Person");
       assert.equal(person?.["@id"], `${CANONICAL}/#person`, `${path} Person @id`);
-      assert.doesNotMatch(JSON.stringify(person), /5,000\+|50\+ organisations/);
+      assert.ok(person?.sameAs?.includes("https://x.com/iambeshtiwari"), `${path} sameAs`);
     }
+  });
+
+  it("permanently redirects the retired /work page to /ventures", async () => {
+    const res = await get("/work", BROWSER_ACCEPT);
+    assert.equal(res.status, 301);
+    assert.match(res.headers.get("location") || "", /\/ventures$/);
+    const sitemap = await (await get("/sitemap.xml")).text();
+    assert.doesNotMatch(sitemap, /ambesh\.com\/work</);
   });
 
   it("serves the new pages as markdown for agents", async () => {

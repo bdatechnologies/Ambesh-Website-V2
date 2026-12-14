@@ -8,7 +8,6 @@
 - [Why work with Ambesh](https://ambesh.com/why-ambesh): Approach, suitability, best-fit requirements and answers to common hiring questions.
 - [About](https://ambesh.com/about): Personal journey, philosophy and mission.
 - [AI training](https://ambesh.com/training): Programmes, audiences and engagement options.
-- [Work](https://ambesh.com/work): How Ambesh builds, advises and educates.
 - [Wall of Love](https://ambesh.com/wall-of-love): Feedback from clients, students and readers.
 
 ## Publications and initiatives

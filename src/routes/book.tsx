@@ -49,13 +49,6 @@ export const Route = createFileRoute("/book")({
             availability: "https://schema.org/InStock",
             priceCurrency: "INR",
           },
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: "4.6",
-            reviewCount: "120",
-            bestRating: "5",
-            worstRating: "1",
-          },
         }),
         jsonLd(
           breadcrumbSchema([

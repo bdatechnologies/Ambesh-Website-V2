@@ -81,6 +81,15 @@ export function jsonLd(data: Record<string, unknown> | Array<Record<string, unkn
  * out until the owner confirms them.
  */
 export const PERSON_ID = `${SITE_URL}/#person`;
+
+/** Official social profiles, confirmed by Ambesh. Used for the footer and sameAs. */
+export const SOCIAL_PROFILES = [
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/ambeshtiwari" },
+  { label: "YouTube", url: "https://www.youtube.com/@ambeshtiwari" },
+  { label: "Instagram", url: "https://www.instagram.com/iambeshtiwari" },
+  { label: "X", url: "https://x.com/iambeshtiwari" },
+  { label: "Facebook", url: "https://www.facebook.com/ambeshtiwariofficial" },
+] as const;
 export const BDA_ID = `${SITE_URL}/#bda`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
@@ -95,6 +104,7 @@ export const personEntity = {
     "AI educator, entrepreneur, author of Accelerate with AI and founder of BDA Technologies.",
   worksFor: { "@id": BDA_ID },
   nationality: { "@type": "Country", name: "India" },
+  sameAs: SOCIAL_PROFILES.map((s) => s.url),
   knowsAbout: [
     "Artificial intelligence education",
     "Generative AI",
