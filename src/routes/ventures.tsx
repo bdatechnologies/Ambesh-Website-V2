@@ -302,7 +302,7 @@ function VenturesPage() {
   return (
     <>
       {/* HERO */}
-      <section className="premium-canvas bg-premium-side-gradient relative isolate overflow-hidden">
+      <section className="hero-tint premium-canvas bg-premium-side-gradient relative isolate overflow-hidden">
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
           x={50}
@@ -404,7 +404,7 @@ function VenturesPage() {
       </section>
 
       {/* VENTURES */}
-      <section id="ventures" className="relative bg-canvas py-14 md:py-20">
+      <section id="ventures" className="relative bg-canvas py-14 md:py-24 lg:py-32">
         <div className="container-edit relative">
           <Reveal>
             <div className="grid items-end gap-6 md:grid-cols-2 md:gap-14">
@@ -448,7 +448,7 @@ function VenturesPage() {
       </section>
 
       {/* PURPOSE (light) */}
-      <section className="relative isolate overflow-hidden bg-canvas bg-premium-side-gradient py-16 md:py-24">
+      <section className="relative isolate overflow-hidden bg-canvas bg-premium-side-gradient py-16 md:py-28 lg:py-36">
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
           x={50}
@@ -495,7 +495,7 @@ function VenturesPage() {
       </section>
 
       {/* CTA (dark band with a white card, like the homepage newsletter) */}
-      <section className="relative isolate overflow-hidden bg-[oklch(0.18_0.04_260)] py-16 md:py-24">
+      <section className="relative isolate overflow-hidden bg-[oklch(0.18_0.04_260)] py-16 md:py-28 lg:py-36">
         <div className="dark pointer-events-none absolute inset-0" aria-hidden>
           <GridVignetteBackground
             className="opacity-50"

@@ -86,7 +86,7 @@ export default function HomePageSections() {
       </section>
 
       {/* MY APPROACH & EASE FRAMEWORK */}
-      <section className="relative overflow-hidden bg-canvas py-16 md:py-24">
+      <section className="relative overflow-hidden bg-canvas py-16 md:py-28 lg:py-36">
         <div className="container-edit relative">
           <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-12 mb-12">
             <Reveal className="md:col-span-7">
@@ -175,7 +175,7 @@ export default function HomePageSections() {
       {/* HOW I HELP */}
       <section
         id="services"
-        className="relative overflow-hidden bg-canvas bg-premium-side-gradient py-16 md:py-24"
+        className="relative overflow-hidden bg-canvas bg-premium-side-gradient py-16 md:py-28 lg:py-36"
       >
         <div className="container-edit relative">
           <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-12">
@@ -444,7 +444,7 @@ export default function HomePageSections() {
       {/* SELECTED WORK */}
       <section
         id="work"
-        className="relative overflow-hidden bg-canvas bg-premium-side-gradient py-16 md:py-24"
+        className="relative overflow-hidden bg-canvas bg-premium-side-gradient py-16 md:py-28 lg:py-36"
       >
         <div className="container-edit relative">
           <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-12">
@@ -565,7 +565,7 @@ export default function HomePageSections() {
       </section>
 
       {/* WHAT I HAVE BUILT */}
-      <section id="built" className="relative overflow-hidden bg-canvas py-16 md:py-24">
+      <section id="built" className="relative overflow-hidden bg-canvas py-16 md:py-28 lg:py-36">
         <div className="container-edit relative">
           <div className="grid gap-6 md:grid-cols-12 md:items-start md:gap-12 mb-12">
             <Reveal className="md:col-span-6">
@@ -787,7 +787,7 @@ export default function HomePageSections() {
           style={{ background: "var(--accent)" }}
           aria-hidden
         />
-        <div className="container-edit relative py-16 md:py-24">
+        <div className="container-edit relative py-16 md:py-28 lg:py-36">
           <Reveal>
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-canvas/50">
               <Sparkles className="mr-2 inline h-3.5 w-3.5" />

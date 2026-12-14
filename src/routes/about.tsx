@@ -1,11 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { Monogram } from "@/components/Monogram";
 import { AboutLogo } from "@/components/AboutLogos";
 import { GridPulse } from "@/components/GridPulse";
 import { BeliefLogo } from "@/components/BeliefLogos";
-import { buildMeta, jsonLd, personSchema, breadcrumbSchema } from "@/lib/seo";
+import { buildMeta, jsonLd, breadcrumbSchema } from "@/lib/seo";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
@@ -33,7 +33,6 @@ export const Route = createFileRoute("/about")({
     return {
       ...m,
       scripts: [
-        jsonLd(personSchema),
         jsonLd(
           breadcrumbSchema([
             { name: "Home", path: "/" },
@@ -53,7 +52,7 @@ function AboutPage() {
   return (
     <div className="min-h-screen w-full relative bg-canvas">
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-premium-side-gradient">
+      <section className="hero-tint relative isolate overflow-hidden bg-premium-side-gradient">
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
           x={50}
@@ -97,6 +96,12 @@ function AboutPage() {
                   {cms.hero.button_text} <ArrowDown className="h-4 w-4" />
                 </span>
               </a>
+              <Link
+                to="/profile"
+                className="ml-0 mt-4 block text-sm font-semibold text-ink underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent sm:ml-6 sm:mt-0 sm:inline"
+              >
+                Read the professional profile
+              </Link>
             </Reveal>
           </div>
           <Reveal delay={200} eager className="md:col-span-5">
@@ -169,7 +174,7 @@ function AboutPage() {
             aria-hidden
           />
         </div>
-        <div className="container-edit relative py-12 text-center md:py-20">
+        <div className="container-edit relative py-12 text-center md:py-24 lg:py-32">
           <Reveal>
             <p className="eyebrow eyebrow-indigo flex items-center justify-center gap-2">
               A belief I live by

@@ -22,7 +22,7 @@ import { StrategyCallButton } from "@/components/StrategyCallButton";
 import { Marquee } from "@/components/Marquee";
 import { ServiceCarousel } from "@/components/ServiceCarousel";
 import { BookStickySection } from "@/components/BookStickySection";
-import { buildMeta, jsonLd, breadcrumbSchema, SITE_URL } from "@/lib/seo";
+import { buildMeta, jsonLd, breadcrumbSchema, SITE_URL, PERSON_ID } from "@/lib/seo";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
@@ -44,34 +44,26 @@ export const Route = createFileRoute("/")({
       path: "/",
       title: "Ambesh Kumar Tiwari | Entrepreneur, Author & AI Educator",
       description:
-        "Helping businesses scale in the age of AI. Explore my work, AI training, ventures, book and practical insights on artificial intelligence.",
+        "Ambesh Kumar Tiwari is an AI educator, entrepreneur, author of Accelerate with AI and founder of BDA Technologies. Explore his AI training, work and insights.",
       ogTitle: "Ambesh Kumar Tiwari | Entrepreneur · Author · AI Educator",
       ogDescription: "Helping Businesses Scale in the Age of AI.",
       keywords:
-        "Business Systems Consultant, Business Operating System, SOPs and workflows, founder dependency, corporate AI training, Ambesh Kumar Tiwari, BDA Technologies",
+        "Ambesh Kumar Tiwari, AI educator, corporate AI training, AI workshops, AI automation, Accelerate with AI, BDA Technologies",
     });
     return {
       ...m,
       scripts: [
         jsonLd({
           "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "Ambesh Kumar Tiwari",
+          "@type": "Service",
+          name: "AI training, advisory and implementation",
           url: SITE_URL,
-          inLanguage: "en-IN",
-        }),
-        jsonLd({
-          "@context": "https://schema.org",
-          "@type": "ProfessionalService",
-          name: "Ambesh Kumar Tiwari - Business Systems Consulting and AI Training",
-          url: SITE_URL,
-          areaServed: ["India", "United Arab Emirates", "Tanzania", "Africa"],
           serviceType: [
-            "Business Operating Systems consulting",
-            "SOPs and workflow design",
             "Corporate AI training",
+            "AI workshops for business leaders",
+            "AI workflow automation",
           ],
-          provider: { "@type": "Person", name: "Ambesh Kumar Tiwari" },
+          provider: { "@id": PERSON_ID },
         }),
         jsonLd(breadcrumbSchema([{ name: "Home", path: "/" }])),
       ],
@@ -231,7 +223,7 @@ function HomePage() {
     <div className="homepage-wrapper">
       <ScrollProgress />
       {/* HERO */}
-      <section className="premium-canvas bg-premium-side-gradient relative isolate overflow-x-clip">
+      <section className="hero-tint premium-canvas bg-premium-side-gradient relative isolate overflow-x-clip">
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
           x={50}
@@ -402,7 +394,7 @@ function HomePage() {
       </section>
 
       {/* ABOUT INTRO + SPOTLIGHT TESTIMONIAL */}
-      <section id="intro" className="relative z-10 bg-canvas py-16 md:py-24">
+      <section id="intro" className="relative z-10 bg-canvas pb-16 pt-6 md:pb-28 md:pt-8 lg:pb-36">
         <div className="container-edit relative">
           <div className="grid items-start gap-10 md:grid-cols-12 md:gap-12">
             <Reveal className="md:col-span-6">
@@ -430,7 +422,7 @@ function HomePage() {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </Reveal>
-            <Reveal delay={120} className="md:col-span-6 md:translate-y-28 lg:translate-y-40">
+            <Reveal delay={120} className="md:col-span-6 md:translate-y-44 lg:translate-y-56">
               <TestimonialCard t={SPOTLIGHT_TESTIMONIAL} variant="feature" />
             </Reveal>
           </div>
@@ -588,7 +580,7 @@ function HomePage() {
       </section>
 
       {/* TESTIMONIALS */}
-      <section id="testimonials" className="relative overflow-hidden bg-canvas home-section-alt py-16 md:py-24">
+      <section id="testimonials" className="relative overflow-hidden bg-canvas home-section-alt py-16 md:py-28 lg:py-36">
         <div className="container-edit relative">
           <Reveal>
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
@@ -623,7 +615,7 @@ function HomePage() {
       {/* WHAT I HAVE BUILT */}
       <section
         id="built"
-        className="relative overflow-hidden bg-canvas bg-premium-side-gradient pt-8 pb-16 md:py-24 optimize-render"
+        className="relative overflow-hidden bg-canvas bg-premium-side-gradient pt-8 pb-16 md:py-28 lg:py-36 optimize-render"
       >
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
@@ -733,7 +725,7 @@ function HomePage() {
       {/* SELECTED WORK */}
       <section
         id="work"
-        className="relative overflow-hidden bg-canvas py-16 md:py-24 home-section-alt"
+        className="relative overflow-hidden bg-canvas py-16 md:py-28 lg:py-36 home-section-alt"
       >
         <div className="container-edit relative">
           <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-12">
@@ -955,7 +947,7 @@ function HomePage() {
             aria-hidden
           />
         </div>
-        <div className="container-edit relative py-16 md:py-24">
+        <div className="container-edit relative py-16 md:py-28 lg:py-36">
           <Reveal>
             <h2 className="max-w-4xl font-display text-4xl font-extrabold leading-[1.1] tracking-[-0.03em] text-white sm:text-5xl md:text-7xl">
               <RichHeading

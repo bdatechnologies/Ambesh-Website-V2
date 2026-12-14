@@ -67,7 +67,7 @@ function WallOfLovePage() {
 
   return (
     <>
-      <section className="premium-canvas bg-premium-side-gradient relative isolate overflow-hidden">
+      <section className="hero-tint premium-canvas bg-premium-side-gradient relative isolate overflow-hidden">
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
           x={50}

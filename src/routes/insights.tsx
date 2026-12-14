@@ -237,7 +237,7 @@ function InsightsPage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-premium-side-gradient py-14 md:py-20">
+      <section className="hero-tint relative isolate overflow-hidden bg-premium-side-gradient py-14 md:py-24 lg:py-32">
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
           x={50}

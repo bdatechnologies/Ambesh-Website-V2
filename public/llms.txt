@@ -1,29 +1,38 @@
 # Ambesh Kumar Tiwari
 
-> Ambesh Kumar Tiwari is a Business Operating Systems consultant, AI trainer, author and founder of BDA Technologies. He helps founder-led businesses reduce founder dependency through clear SOPs, workflows, reporting systems and practical AI processes. Consulting and training are led by Ambesh personally; technical implementation is delivered by the team at BDA Technologies.
+> Official website of Ambesh Kumar Tiwari, an Indian entrepreneur, author of Accelerate with AI, AI educator and founder of BDA Technologies. His work focuses on practical AI education, technology products, automation and business AI adoption.
 
-Ambesh Kumar Tiwari is based in Delhi, India. He works with founder-led businesses across India, the UAE and Africa. He personally leads the business diagnostic, leadership discussions, process and workflow design, SOP architecture, reporting and accountability structure, AI adoption strategy, team training and major reviews. The BDA Technologies team implements the dashboards, workflows, automations, integrations and AI tools when required. He has trained 5,000+ professionals across 50+ organisations in 11 industries, and is the author of Accelerate with AI and host of the Inspire with Ambesh podcast.
+## Professional information
 
-## Pages
+- [Professional profile](https://ambesh.com/profile): Biography, areas of focus, companies, published work and contact details.
+- [Why work with Ambesh](https://ambesh.com/why-ambesh): Approach, suitability, best-fit requirements and answers to common hiring questions.
+- [About](https://ambesh.com/about): Personal journey, philosophy and mission.
+- [AI training](https://ambesh.com/training): Programmes, audiences and engagement options.
+- [Work](https://ambesh.com/work): How Ambesh builds, advises and educates.
+- [Wall of Love](https://ambesh.com/wall-of-love): Feedback from clients, students and readers.
 
-- [Home](/): Entrepreneur, author and AI educator. Helps businesses build better systems, empower people and make AI part of everyday work.
-- [About](/about): Background, story, beliefs and the three roles Ambesh plays as entrepreneur, builder and teacher.
-- [Ventures](/ventures): Companies and products Ambesh has built, including BDA Technologies, LinkAssist.ai, Automation School, HireAssist, TaskAssist, SalesAssist and AdsAssist.
-- [Insights](/insights): Essays and ideas on artificial intelligence, automation, entrepreneurship and perspectives.
-- [Book](/book): Accelerate with AI, a practical book on AI adoption for professionals and teams.
-- [Podcast](/podcast): Inspire with Ambesh, conversations with founders and operators building with systems and AI.
-- [Wall of Love](/wall-of-love): Reviews from Google and from clients, students and readers.
-- [AI Training](/training): Practical AI training for leadership teams, departments and full teams.
-- [Contact](/contact): Get in touch about consulting, training, speaking or collaboration.
+## Publications and initiatives
+
+- [Ventures](https://ambesh.com/ventures): Companies, technology products and educational initiatives.
+- [Accelerate with AI](https://ambesh.com/book): Book information and endorsements.
+- [Inspire with Ambesh](https://ambesh.com/podcast): Podcast conversations.
+- [Insights](https://ambesh.com/insights): Articles on AI, automation and entrepreneurship.
+- [AI with Ambesh](https://newsletter.ambesh.com): Newsletter.
+- [BDA Technologies](https://bdatechnologies.com/): Business transformation and AI implementation.
+- [LinkAssist](https://linkassist.ai/): AI-powered LinkedIn content platform.
+
+## Contact
+
+- [Contact Ambesh](https://ambesh.com/contact): Training, speaking, advisory, implementation and collaboration enquiries.
 
 ## For AI agents
 
-- Every page above can be fetched as Markdown by sending the header `Accept: text/markdown`. Responses use `Content-Type: text/markdown` and `Vary: Accept`.
+- Every page on ambesh.com can be fetched as Markdown by sending the header `Accept: text/markdown`. Responses use `Content-Type: text/markdown` and `Vary: Accept`.
 - Pages that do not exist return HTTP 404 with a short Markdown body listing where to look next.
-- [XML sitemap](/sitemap.xml): Every public page with its last update.
+- [XML sitemap](https://ambesh.com/sitemap.xml): Every public page.
 
 ## Optional
 
-- [Privacy Policy](/privacy): How visitor and client data is collected, used and protected.
-- [Terms of Use](/terms): Terms for using the website and engaging with services.
-- [Refund Policy](/refund): Refund and cancellation terms for training and consulting engagements.
+- [Privacy Policy](https://ambesh.com/privacy): How visitor and client data is collected, used and protected.
+- [Terms of Use](https://ambesh.com/terms): Terms for using the website and engaging with services.
+- [Refund Policy](https://ambesh.com/refund): Refund and cancellation terms.

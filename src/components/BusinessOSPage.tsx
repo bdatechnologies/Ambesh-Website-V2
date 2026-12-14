@@ -330,7 +330,7 @@ export function BusinessOSPage({ loaderData }: { loaderData?: Record<string, Rec
   return (
     <>
       {/* HERO */}
-      <section className="premium-canvas bg-premium-side-gradient relative isolate overflow-hidden">
+      <section className="hero-tint premium-canvas bg-premium-side-gradient relative isolate overflow-hidden">
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
           x={50}
@@ -416,7 +416,7 @@ export function BusinessOSPage({ loaderData }: { loaderData?: Record<string, Rec
       </section>
 
       {/* PILLARS */}
-      <section id="pillars" className="relative overflow-hidden py-14 md:py-20 bg-canvas">
+      <section id="pillars" className="relative overflow-hidden py-14 md:py-24 lg:py-32 bg-canvas">
         <div className="container-edit relative">
           <Reveal>
             <p className="eyebrow flex items-center gap-2">
@@ -475,7 +475,7 @@ export function BusinessOSPage({ loaderData }: { loaderData?: Record<string, Rec
       </section>
 
       {/* AUDIENCES */}
-      <section className="relative isolate overflow-hidden bg-canvas bg-premium-side-gradient py-14 md:py-20">
+      <section className="relative isolate overflow-hidden bg-canvas bg-premium-side-gradient py-14 md:py-24 lg:py-32">
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
           x={50}
@@ -546,7 +546,7 @@ export function BusinessOSPage({ loaderData }: { loaderData?: Record<string, Rec
       </section>
 
       {/* PROCESS */}
-      <section id="process" className="relative overflow-hidden bg-canvas py-16 md:py-24">
+      <section id="process" className="relative overflow-hidden bg-canvas py-16 md:py-28 lg:py-36">
         <div className="container-edit relative">
           <Reveal>
             <p className="eyebrow flex items-center gap-2">
@@ -671,7 +671,7 @@ export function BusinessOSPage({ loaderData }: { loaderData?: Record<string, Rec
               aria-hidden
           />
         </div>
-        <div className="container-edit relative py-12 md:py-20">
+        <div className="container-edit relative py-12 md:py-24 lg:py-32">
           <Reveal>
             <p className="eyebrow flex items-center gap-2">
               <Sparkles className="h-3.5 w-3.5" /> {cms.cta.eyebrow}

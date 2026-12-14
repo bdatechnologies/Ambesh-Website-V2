@@ -4,7 +4,7 @@ import { PHILOSOPHY_BELIEFS, PHILOSOPHY_HEADING } from "@/lib/about-philosophy";
 
 export function Philosophy() {
   return (
-    <section id="beliefs" className="relative bg-canvas py-14 md:py-20">
+    <section id="beliefs" className="relative bg-canvas py-14 md:py-24 lg:py-32">
       <div className="container-edit relative">
         <Reveal>
           <p className="eyebrow eyebrow-indigo inline-flex">My philosophy</p>
