@@ -4,7 +4,7 @@
  */
 
 export const SITE_URL = "https://ambeshtiwari.com";
-export const SITE_NAME = "Ambesh Tiwari";
+export const SITE_NAME = "Ambesh Kumar Tiwari";
 export const DEFAULT_OG_IMAGE =
   "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/88f53b97-d45a-45fa-a7ca-901676d1bd9d/id-preview-8a37ae12--8aebadb7-530d-40cf-a5a1-3e8c40bb2385.lovable.app-1776533653876.png";
 
@@ -31,7 +31,7 @@ export function buildMeta(m: RouteMeta) {
       { name: "description", content: m.description },
       ...(m.keywords ? [{ name: "keywords", content: m.keywords }] : []),
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
-      { name: "author", content: "Ambesh Tiwari" },
+      { name: "author", content: "Ambesh Kumar Tiwari" },
 
       // OpenGraph
       { property: "og:type", content: ogType },
@@ -69,13 +69,13 @@ export function jsonLd(data: Record<string, unknown> | Array<Record<string, unkn
 export const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Ambesh Tiwari",
+  name: "Ambesh Kumar Tiwari",
   alternateName: "Ambesh",
   url: SITE_URL,
   image: DEFAULT_OG_IMAGE,
   jobTitle: "Business Operating Systems Consultant, AI Trainer, Author",
   description:
-    "Ambesh Tiwari is a Business Operating Systems consultant, AI trainer, author and founder of BDA Technologies. He has trained 5,000+ professionals across 50+ organisations in 11 industries.",
+    "Ambesh Kumar Tiwari is a Business Operating Systems consultant, AI trainer, author and founder of BDA Technologies. He has trained 5,000+ professionals across 50+ organisations in 11 industries.",
   worksFor: {
     "@type": "Organization",
     name: "BDA Technologies",
@@ -114,11 +114,11 @@ export const personSchema = {
 export const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Ambesh Tiwari",
+  name: "Ambesh Kumar Tiwari",
   legalName: "BDA Technologies Pvt. Ltd.",
   url: SITE_URL,
   logo: DEFAULT_OG_IMAGE,
-  founder: { "@type": "Person", name: "Ambesh Tiwari" },
+  founder: { "@type": "Person", name: "Ambesh Kumar Tiwari" },
   foundingLocation: { "@type": "Place", name: "Delhi, India" },
   areaServed: ["IN", "AE", "TZ"],
   email: "hello@ambesh.com",
@@ -128,7 +128,7 @@ export const organizationSchema = {
     addressCountry: "IN",
   },
   description:
-    "Ambesh Tiwari helps founder-led businesses build clear SOPs, workflows, reporting systems and AI-enabled execution. Consulting and training led by Ambesh, with implementation support from BDA Technologies.",
+    "Ambesh Kumar Tiwari helps founder-led businesses build clear SOPs, workflows, reporting systems and AI-enabled execution. Consulting and training led by Ambesh, with implementation support from BDA Technologies.",
   sameAs: [
     "https://ambesh.com",
     "https://ambesh.in",

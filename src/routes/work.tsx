@@ -23,7 +23,7 @@ export const Route = createFileRoute("/work")({
           "@context": "https://schema.org",
           "@type": "Service",
           serviceType: "AI-powered Business Operating System",
-          provider: { "@type": "Person", name: "Ambesh Tiwari" },
+          provider: { "@type": "Person", name: "Ambesh Kumar Tiwari" },
           areaServed: ["India", "United Arab Emirates", "Africa"],
           url: `${SITE_URL}/work`,
           description:

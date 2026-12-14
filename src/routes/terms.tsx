@@ -13,7 +13,7 @@ export const Route = createFileRoute("/terms")({
   head: () => {
     const m = buildMeta({
       path: "/terms",
-      title: "Terms of Use - Ambesh Tiwari",
+      title: "Terms of Use - Ambesh Kumar Tiwari",
       description:
         "Terms of Use for ambeshtiwari.com covering website use, intellectual property, services, payments and limitation of liability under Indian law.",
       keywords: "terms of use, terms and conditions, website terms India, Ambesh Tiwari terms",

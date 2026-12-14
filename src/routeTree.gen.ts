@@ -20,10 +20,11 @@ import { Route as PodcastRouteImport } from './routes/podcast'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundRouteImport } from './routes/refund'
 import { Route as ResultsRouteImport } from './routes/results'
-import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TrainingRouteImport } from './routes/training'
+import { Route as VenturesRouteImport } from './routes/ventures'
+import { Route as WallOfLoveRouteImport } from './routes/wall-of-love'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
@@ -93,11 +94,6 @@ const ResultsRoute = ResultsRouteImport.update({
   path: '/results',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -111,6 +107,16 @@ const TermsRoute = TermsRouteImport.update({
 const TrainingRoute = TrainingRouteImport.update({
   id: '/training',
   path: '/training',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VenturesRoute = VenturesRouteImport.update({
+  id: '/ventures',
+  path: '/ventures',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WallOfLoveRoute = WallOfLoveRouteImport.update({
+  id: '/wall-of-love',
+  path: '/wall-of-love',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkRoute = WorkRouteImport.update({
@@ -191,10 +197,11 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
   '/results': typeof ResultsRoute
-  '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/training': typeof TrainingRoute
+  '/ventures': typeof VenturesRoute
+  '/wall-of-love': typeof WallOfLoveRoute
   '/work': typeof WorkRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/': typeof AdminIndexRoute
@@ -220,10 +227,11 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
   '/results': typeof ResultsRoute
-  '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/training': typeof TrainingRoute
+  '/ventures': typeof VenturesRoute
+  '/wall-of-love': typeof WallOfLoveRoute
   '/work': typeof WorkRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin': typeof AdminIndexRoute
@@ -251,10 +259,11 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
   '/results': typeof ResultsRoute
-  '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
   '/training': typeof TrainingRoute
+  '/ventures': typeof VenturesRoute
+  '/wall-of-love': typeof WallOfLoveRoute
   '/work': typeof WorkRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/': typeof AdminIndexRoute
@@ -283,10 +292,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/refund'
     | '/results'
-    | '/services'
     | '/sitemap.xml'
     | '/terms'
     | '/training'
+    | '/ventures'
+    | '/wall-of-love'
     | '/work'
     | '/admin/login'
     | '/admin/'
@@ -312,10 +322,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/refund'
     | '/results'
-    | '/services'
     | '/sitemap.xml'
     | '/terms'
     | '/training'
+    | '/ventures'
+    | '/wall-of-love'
     | '/work'
     | '/admin/login'
     | '/admin'
@@ -342,10 +353,11 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/refund'
     | '/results'
-    | '/services'
     | '/sitemap.xml'
     | '/terms'
     | '/training'
+    | '/ventures'
+    | '/wall-of-love'
     | '/work'
     | '/admin/login'
     | '/admin/'
@@ -373,10 +385,11 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   RefundRoute: typeof RefundRoute
   ResultsRoute: typeof ResultsRoute
-  ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
   TrainingRoute: typeof TrainingRoute
+  VenturesRoute: typeof VenturesRoute
+  WallOfLoveRoute: typeof WallOfLoveRoute
   WorkRoute: typeof WorkRoute
 }
 
@@ -459,13 +472,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResultsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services': {
-      id: '/services'
-      path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -485,6 +491,20 @@ declare module '@tanstack/react-router' {
       path: '/training'
       fullPath: '/training'
       preLoaderRoute: typeof TrainingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ventures': {
+      id: '/ventures'
+      path: '/ventures'
+      fullPath: '/ventures'
+      preLoaderRoute: typeof VenturesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wall-of-love': {
+      id: '/wall-of-love'
+      path: '/wall-of-love'
+      fullPath: '/wall-of-love'
+      preLoaderRoute: typeof WallOfLoveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work': {
@@ -627,10 +647,11 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   RefundRoute: RefundRoute,
   ResultsRoute: ResultsRoute,
-  ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
   TrainingRoute: TrainingRoute,
+  VenturesRoute: VenturesRoute,
+  WallOfLoveRoute: WallOfLoveRoute,
   WorkRoute: WorkRoute,
 }
 export const routeTree = rootRouteImport

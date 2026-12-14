@@ -162,7 +162,7 @@ export default function HomePageSections() {
           <Reveal delay={300}>
             <div className="mt-10 text-center">
               <Link
-                to="/services"
+                to="/work"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:opacity-70"
               >
                 Learn More About EASE <ArrowRight className="h-4 w-4" />
@@ -208,7 +208,7 @@ export default function HomePageSections() {
                   "Custom internal AI assistants",
                 ],
                 image: "/service-os.jpg",
-                href: "/services",
+                href: "/work",
               },
               {
                 num: "02",
@@ -221,7 +221,7 @@ export default function HomePageSections() {
                   "Sales, ops & marketing alignment",
                 ],
                 image: "/service-transformation.jpg",
-                href: "/services",
+                href: "/work",
               },
               {
                 num: "03",
@@ -234,7 +234,7 @@ export default function HomePageSections() {
                   "Weekly AI adoption rhythms",
                 ],
                 image: "/service-ai-training.jpg",
-                href: "/services",
+                href: "/work",
               },
             ].map(({ num, title, eyebrow, desc, bullets, image, href }, i) => {
               const isHovered = hoveredService === i;
@@ -675,7 +675,7 @@ export default function HomePageSections() {
             </Reveal>
             <Reveal delay={120} className="md:col-span-7">
               <p className="text-base text-ink leading-relaxed font-semibold">
-                I am Ambesh Tiwari, an AI Trainer, Business Systems Consultant, author and founder
+                I am Ambesh Kumar Tiwari, an AI Trainer, Business Systems Consultant, author and founder
                 of BDA Technologies.
               </p>
               <hr className="border-rule my-3" />

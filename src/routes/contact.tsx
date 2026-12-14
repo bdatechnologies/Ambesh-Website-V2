@@ -21,6 +21,7 @@ import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_CONTACT_CONTENT } from "@/lib/cms-defaults";
 import { RichHeading } from "@/components/RichHeading";
+import { Capabilities } from "@/components/Capabilities";
 
 export const faqs = [
   {
@@ -48,11 +49,11 @@ export const Route = createFileRoute("/contact")({
   head: () => {
     const m = buildMeta({
       path: "/contact",
-      title: "Book a Practical AI Workshop - Contact Ambesh Tiwari",
+      title: "Book a Practical AI Workshop - Contact Ambesh Kumar Tiwari",
       description:
         "Free 30-minute discovery. No pitch deck. Just a practical diagnosis of where AI fits in your team's workflow and what should happen next. 24-hour response.",
       keywords:
-        "book AI training workshop, hire AI trainer India, contact Ambesh Tiwari, corporate AI training booking, AI workflow strategy",
+        "book AI training workshop, hire AI trainer India, contact Ambesh Kumar Tiwari, corporate AI training booking, AI workflow strategy",
     });
     return {
       ...m,
@@ -60,11 +61,11 @@ export const Route = createFileRoute("/contact")({
         jsonLd({
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          name: "Contact Ambesh Tiwari",
+          name: "Contact Ambesh Kumar Tiwari",
           url: `${SITE_URL}/contact`,
           mainEntity: {
             "@type": "Person",
-            name: "Ambesh Tiwari",
+            name: "Ambesh Kumar Tiwari",
             email: "hello@ambesh.com",
             contactPoint: {
               "@type": "ContactPoint",
@@ -251,6 +252,9 @@ function ContactPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* WHAT I AM HIRED FOR */}
+      <Capabilities />
 
       {/* FORM + SIDEBAR */}
       <section className="relative bg-canvas">

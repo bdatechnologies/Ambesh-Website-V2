@@ -82,7 +82,7 @@ function AdminLoginPage() {
             {/* Heading */}
             <div className="text-center mb-8">
               <h1 className="text-2xl font-bold text-white tracking-tight">Admin Panel</h1>
-              <p className="text-sm text-white/50 mt-1.5">Ambesh Tiwari Website CMS</p>
+              <p className="text-sm text-white/50 mt-1.5">Ambesh Kumar Tiwari Website CMS</p>
             </div>
 
             {/* Form */}
@@ -163,7 +163,7 @@ function AdminLoginPage() {
             </form>
 
             <p className="text-center text-xs text-white/25 mt-6">
-              Restricted access · Ambesh Tiwari CMS
+              Restricted access · Ambesh Kumar Tiwari CMS
             </p>
           </div>
         </div>

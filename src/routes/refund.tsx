@@ -7,9 +7,9 @@ export const Route = createFileRoute("/refund")({
   head: () => {
     const m = buildMeta({
       path: "/refund",
-      title: "Refund Policy - Ambesh Tiwari",
+      title: "Refund Policy - Ambesh Kumar Tiwari",
       description:
-        "Refund and cancellation policy for corporate training, workshops, consulting and book purchases offered by Ambesh Tiwari through BDA Technologies Pvt. Ltd., Delhi.",
+        "Refund and cancellation policy for corporate training, workshops, consulting and book purchases offered by Ambesh Kumar Tiwari through BDA Technologies Pvt. Ltd., Delhi.",
       keywords: "refund policy, cancellation policy, training refund India, Ambesh Tiwari refund",
     });
     return {

@@ -6,12 +6,14 @@ interface StrategyCallButtonProps {
   className?: string;
   size?: "sm" | "md" | "lg";
   onClick?: () => void;
+  label?: string;
 }
 
 export function StrategyCallButton({
   className = "",
   size = "lg",
   onClick,
+  label = "Book a Strategy Call",
 }: StrategyCallButtonProps) {
   const sizeClasses = {
     sm: "h-10 px-5 text-xs",
@@ -27,7 +29,7 @@ export function StrategyCallButton({
       className={`btn-premium group inline-flex items-center gap-2 rounded-full font-semibold transition-all duration-300 ${sizeClasses[size]} ${className}`}
     >
       <span className="relative z-10 flex items-center gap-2">
-        Book a Strategy Call
+        {label}
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
       </span>
     </Link>

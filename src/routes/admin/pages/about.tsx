@@ -33,21 +33,28 @@ export const Route = createFileRoute("/admin/pages/about")({
 // ─── EXACT 1:1 Default content matching the live about.tsx ───────────────────
 const EXACT_DEFAULT_ABOUT_CONTENT = {
   hero: {
-    eyebrow: "About",
-    heading: "I help founders turn business chaos *into systems.*",
+    eyebrow: "Behind the professional bio",
+    heading: "Hello, I'm\n*Ambesh Kumar Tiwari.*",
+    tagline: "Entrepreneur. Author. AI Educator.",
     subheading:
-      "I am Ambesh Tiwari, a practical AI adoption partner, automation strategist, author, and founder of BDA Technologies. My work combines hands-on training, custom workflow design, and process implementation to help organizations run without founder dependency.",
-    button_text: "Work With Ambesh",
+      "I grew up in a small town with big ambitions and a curiosity about how things work.",
+    paragraph_2:
+      "That curiosity has taken me from engineering and marketing to building companies, writing a book and teaching artificial intelligence across industries and borders.",
+    paragraph_3:
+      "I'm still learning, still building and still discovering what's possible when people and technology come together.",
+    button_text: "Discover my journey",
     since: "Building since 2017",
   },
   pullQuote: {
-    eyebrow: "A line he keeps coming back to",
-    quote_p1: "You don't need to be perfect in everything to achieve your dreams.",
-    quote_p2: "You just have to find someone who knows what you don't.",
+    eyebrow: "A belief I live by",
+    quote_p1: "You don't have to know everything.",
+    quote_p2: "You just have to be willing to learn from those who know what you don't.",
+    note: "This belief has shaped my journey as an entrepreneur, educator and lifelong learner.",
+    author: "Ambesh Kumar Tiwari",
   },
   story: {
-    eyebrow: "The story",
-    heading: "From small town to building across *three continents.*",
+    eyebrow: "My story",
+    heading: "Small town. Big dreams.\n*A curiosity that never faded.*",
     paragraph_1:
       "I started by helping people understand AI and automation in a practical way. Over time, one pattern became clear: most businesses do not struggle because they lack tools. They struggle because their execution depends too much on the founder.",
     paragraph_2:

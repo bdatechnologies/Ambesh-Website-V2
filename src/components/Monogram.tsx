@@ -10,7 +10,7 @@ export function Monogram({
   className = "",
   location = "Delhi · India",
   since = "Training since 2019",
-  name = "Ambesh Tiwari",
+  name = "Ambesh Kumar Tiwari",
 }: MonogramProps) {
   return (
     <figure className={`group relative overflow-hidden rounded-3xl ${className}`}>

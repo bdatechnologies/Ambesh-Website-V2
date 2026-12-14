@@ -98,3 +98,33 @@ export function CorePillars() {
     </section>
   );
 }
+
+/** Compact, static version of the pillars for the site footer (no scroll animation). */
+export function CorePillarsStrip() {
+  return (
+    <div>
+      <div className="flex items-center justify-center gap-4">
+        <span className="hidden h-px w-16 bg-accent sm:block" aria-hidden />
+        <p className="text-center font-mono text-xs font-bold uppercase tracking-[0.25em] text-accent">
+          The ideas that drive me
+        </p>
+        <span className="hidden h-px w-16 bg-accent sm:block" aria-hidden />
+      </div>
+      <div className="mt-6 grid grid-cols-3 gap-3 md:flex md:gap-4">
+        {ITEMS.map((item) => (
+          <div
+            key={item.letter}
+            className="group flex min-h-[96px] select-none flex-col items-center justify-center rounded-[18px] bg-[color-mix(in_oklch,var(--accent)_9%,white)] px-3 py-4 dark:bg-white/5 text-center md:min-h-[112px] md:flex-auto"
+          >
+            <span className="font-display text-3xl font-black tracking-tight text-ink transition-all duration-500 ease-out group-hover:scale-110 group-hover:text-accent md:text-4xl">
+              {item.letter}
+            </span>
+            <span className="mt-1 font-sans text-[0.6rem] font-bold uppercase leading-tight tracking-wide text-ink-soft md:text-xs">
+              {item.title}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

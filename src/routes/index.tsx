@@ -1,18 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { motion, AnimatePresence, useScroll, useSpring, useInView } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
   GraduationCap,
   Workflow,
   Compass,
-  BookOpen,
   Sparkles,
   Wrench,
-  AlertCircle,
   Briefcase,
-  FolderOpen,
   User,
   Users,
   Rocket,
@@ -22,7 +19,6 @@ import {
 } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { TypeLine } from "@/components/TypeLine";
-import { CorePillars } from "@/components/CorePillars";
 import { StrategyCallButton } from "@/components/StrategyCallButton";
 import { Marquee } from "@/components/Marquee";
 import { ServiceCarousel } from "@/components/ServiceCarousel";
@@ -33,6 +29,11 @@ import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_HOME_CONTENT } from "@/lib/cms-defaults";
 import { RichHeading } from "@/components/RichHeading";
+import { TestimonialCard } from "@/components/TestimonialCard";
+import { RotatingTestimonials } from "@/components/RotatingTestimonials";
+import { AiWithAmbeshSignup } from "@/components/AiWithAmbeshSignup";
+import { GridPulse } from "@/components/GridPulse";
+import { TESTIMONIALS, SPOTLIGHT_TESTIMONIAL } from "@/lib/testimonials";
 import { ParticleField } from "@/components/ParticleField";
 
 export const Route = createFileRoute("/")({
@@ -42,11 +43,11 @@ export const Route = createFileRoute("/")({
   head: () => {
     const m = buildMeta({
       path: "/",
-      title: "Ambesh Tiwari | Business Operating Systems Consultant and AI Trainer",
+      title: "Ambesh Kumar Tiwari | Business Operating Systems Consultant and AI Trainer",
       description:
-        "Ambesh Tiwari helps founder-led businesses build SOPs, workflows, reporting systems and AI-enabled execution. Consulting and training led by Ambesh, with implementation from BDA Technologies.",
+        "Ambesh Kumar Tiwari helps founder-led businesses build SOPs, workflows, reporting systems and AI-enabled execution. Consulting and training led by Ambesh, with implementation from BDA Technologies.",
       keywords:
-        "Business Systems Consultant, Business Operating System, SOPs and workflows, founder dependency, corporate AI training, Ambesh Tiwari, BDA Technologies",
+        "Business Systems Consultant, Business Operating System, SOPs and workflows, founder dependency, corporate AI training, Ambesh Kumar Tiwari, BDA Technologies",
     });
     return {
       ...m,
@@ -54,14 +55,14 @@ export const Route = createFileRoute("/")({
         jsonLd({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "Ambesh Tiwari",
+          name: "Ambesh Kumar Tiwari",
           url: SITE_URL,
           inLanguage: "en-IN",
         }),
         jsonLd({
           "@context": "https://schema.org",
           "@type": "ProfessionalService",
-          name: "Ambesh Tiwari - Business Systems Consulting and AI Training",
+          name: "Ambesh Kumar Tiwari - Business Systems Consulting and AI Training",
           url: SITE_URL,
           areaServed: ["India", "United Arab Emirates", "Tanzania", "Africa"],
           serviceType: [
@@ -69,7 +70,7 @@ export const Route = createFileRoute("/")({
             "SOPs and workflow design",
             "Corporate AI training",
           ],
-          provider: { "@type": "Person", name: "Ambesh Tiwari" },
+          provider: { "@type": "Person", name: "Ambesh Kumar Tiwari" },
         }),
         jsonLd(breadcrumbSchema([{ name: "Home", path: "/" }])),
       ],
@@ -96,12 +97,12 @@ const proofLogos = [
 ];
 
 const problems = [
-  "Everything depends on me to keep the business running",
-  "My team isn't productive without constant supervision",
-  "We don't know where AI actually fits in our business",
-  "Sales and marketing teams aren't aligned or connected",
-  "We waste too much time on manual, repetitive tasks",
-  "We have too many software tools but poor execution",
+  "We know AI is important, but we don't know where to start.",
+  "We're using ChatGPT, but we know AI can do much more.",
+  "How can we prepare our team for the age of AI?",
+  "Which AI tools are actually worth investing in?",
+  "How can we automate repetitive work using AI?",
+  "How do we integrate AI into our existing business?",
 ];
 
 const beliefs = [
@@ -206,10 +207,7 @@ function HomePage() {
   const [hoveredService, setHoveredService] = useState<number | null>(null);
   const [spotIndex, setSpotIndex] = useState(0);
   const problemsRef = useRef<HTMLDivElement>(null);
-  const [easeActive, setEaseActive] = useState(0);
-  const easeRef = useRef<HTMLDivElement>(null);
-  const testimonialsRef = useRef<HTMLDivElement>(null);
-  const starsInView = useInView(testimonialsRef, { once: true, margin: "0px 0px -80px 0px" });
+  const featuredTestimonials = TESTIMONIALS.filter((t) => t.featured !== false);
 
   const dynamicProblems = [
     cms.problems?.problem_1,
@@ -266,34 +264,6 @@ function HomePage() {
     };
   }, [activeProblems.length]);
 
-  useEffect(() => {
-    const el = easeRef.current;
-    if (!el) return;
-    let timer: ReturnType<typeof setInterval> | undefined;
-    let running = false;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting && !running) {
-            running = true;
-            timer = setInterval(() => {
-              setEaseActive((i) => (i + 1) % 4);
-            }, 1900);
-          } else if (!e.isIntersecting && running) {
-            running = false;
-            if (timer) clearInterval(timer);
-          }
-        }
-      },
-      { threshold: 0.3 },
-    );
-    observer.observe(el);
-    return () => {
-      observer.disconnect();
-      if (timer) clearInterval(timer);
-    };
-  }, []);
-
   return (
     <div className="homepage-wrapper">
       <ScrollProgress />
@@ -315,27 +285,37 @@ function HomePage() {
             <div className="lg:col-span-7">
               <div className="animate-fade-in-up">
                 <span className="eyebrow flex items-center gap-2 whitespace-nowrap max-sm:gap-1 max-sm:px-2 max-sm:text-[0.45rem] min-[360px]:max-sm:text-[0.52rem] max-sm:tracking-[0.08em]">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  {cms.hero?.eyebrow || "AI Strategist  |  Author  |  Entrepreneur"}
+                  {cms.hero?.eyebrow || "Entrepreneur  |  Author  |  AI Educator"}
                 </span>
               </div>
 
-              <h1 className="animate-fade-in-up delay-80 mt-6 font-display text-[8.5vw] min-[360px]:text-[2.4rem] font-extrabold leading-[1.05] tracking-[-0.03em] text-ink dark:text-white sm:text-5xl md:text-6xl lg:text-[4rem]">
+              <div className="w-fit max-w-full">
+              <h1 className="animate-fade-in-up delay-80 mt-6 font-display text-balance text-[8vw] min-[360px]:text-[2.1rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink dark:text-white sm:text-5xl md:text-6xl lg:text-[4rem]">
                 <RichHeading
                   text={
                     cms.hero?.heading ||
-                    "I Help Founders Scale Their [Service Business] *Without Depending on Them.*"
+                    "Helping businesses\n[scale] *in the age of AI.*"
                   }
                 />
               </h1>
 
-              <p className="animate-fade-in-up delay-150 mt-4 max-w-2xl text-base leading-[1.6] text-ink-soft md:text-lg">
+              <p className="animate-fade-in-up delay-150 mt-4 md:w-0 md:min-w-full text-left text-base md:text-justify leading-[1.6] text-ink-soft md:text-lg">
                 {cms.hero?.subheading ||
-                  "For over 13 years, I've worked across business development, sales, marketing, branding, operations, technology, and entrepreneurship. Today, I help founders simplify their business, build better systems, and use AI where it creates real business value."}
+                  "I'm Ambesh. Over the past 13 years, I've worked across business development, marketing, technology and entrepreneurship. Today, I help businesses build better systems, empower people and make AI part of everyday work."}
               </p>
+              </div>
 
               <div className="animate-fade-in-up delay-280 mt-6 flex flex-col items-start">
-                <StrategyCallButton size="lg" />
+                <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+                  <StrategyCallButton size="lg" label="Work With Me" className="w-full justify-center sm:w-auto" />
+                  <Link
+                    to="/work"
+                    className="group inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border border-rule px-8 sm:w-auto text-base font-semibold text-ink transition-all duration-300 hover:border-accent dark:text-white"
+                  >
+                    Explore My Work
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -355,7 +335,7 @@ function HomePage() {
                   <div className="absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
                   <img
                     src="/ambesh-tiwari.jpg"
-                    alt="Ambesh Tiwari"
+                    alt="Ambesh Kumar Tiwari"
                     className="absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-105"
                     loading="eager"
                     fetchPriority="high"
@@ -378,10 +358,10 @@ function HomePage() {
                     <div>
                       <div className="h-px w-16 bg-white/40" />
                       <p className="mt-4 font-serif text-xl italic text-white/90">
-                        &ldquo;{cms.hero?.quote || "A business that only runs when the founder pushes it, is a job with extra steps."}&rdquo;
+                        &ldquo;{cms.hero?.quote || "The biggest opportunity with AI is how we rethink the way we work."}&rdquo;
                       </p>
                       <p className="mt-3 font-mono text-[0.65rem] font-bold uppercase tracking-[0.25em] text-white">
-                        Ambesh Tiwari
+                        Ambesh Kumar Tiwari
                       </p>
                     </div>
                   </div>
@@ -452,14 +432,50 @@ function HomePage() {
         </div>
       </section>
 
+      {/* ABOUT INTRO + SPOTLIGHT TESTIMONIAL */}
+      <section id="intro" className="relative z-10 bg-canvas py-16 md:py-24">
+        <div className="container-edit relative">
+          <div className="grid items-start gap-10 md:grid-cols-12 md:gap-12">
+            <Reveal className="md:col-span-6">
+              <p className="eyebrow eyebrow-indigo">A little about me</p>
+              <div className="mt-6 max-w-xl space-y-5 text-left text-base leading-[1.7] text-ink-soft md:text-justify md:text-lg">
+                <p>
+                  Being an entrepreneur gives me a different perspective on AI. Every day, I face
+                  many of the same challenges that business owners and their teams face.
+                </p>
+                <p>
+                  At BDA Technologies, my team and I build software, develop AI solutions and help
+                  organisations put technology to work. What I learn along the way, I share through
+                  my training programmes, writing and speaking engagements.
+                </p>
+                <p>
+                  I also wrote <em>Accelerate with AI</em> to help business leaders understand the
+                  opportunities AI presents and make better decisions about its adoption.
+                </p>
+              </div>
+              <Link
+                to="/about"
+                className="group mt-8 inline-flex items-center gap-2 text-sm font-semibold text-ink transition-colors hover:text-accent"
+              >
+                More About My Journey
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Reveal>
+            <Reveal delay={120} className="md:col-span-6 md:translate-y-28 lg:translate-y-40">
+              <TestimonialCard t={SPOTLIGHT_TESTIMONIAL} variant="feature" />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* PROBLEM */}
       <section
         id="problems"
-        className="relative overflow-hidden bg-canvas bg-premium-side-gradient py-20 md:py-32 lg:py-36 optimize-render"
+        className="dark relative overflow-hidden bg-[oklch(0.18_0.04_260)] py-16 md:pb-28 md:pt-28 lg:pb-32 lg:pt-32 optimize-render"
         style={{ containIntrinsicSize: "0 700px" }}
       >
         <GridVignetteBackground
-          className="hidden dark:block opacity-35"
+          className="opacity-50"
           x={50}
           y={50}
           intensity={100}
@@ -467,18 +483,23 @@ function HomePage() {
           horizontalVignetteSize={80}
           verticalVignetteSize={60}
         />
-        <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
+        <GridPulse />
+        <div
+          className="pointer-events-none absolute -top-40 left-1/2 h-[40rem] w-[40rem] -translate-x-1/2 rounded-full opacity-30 blur-3xl"
+          style={{ background: "var(--accent)" }}
+          aria-hidden
+        />
         <div className="container-edit relative">
           <div className="grid gap-12 md:grid-cols-12 md:items-start lg:gap-16">
             <Reveal className="md:col-span-5">
               <p className="eyebrow eyebrow-indigo flex items-center gap-2">
-                <AlertCircle className="h-3.5 w-3.5" /> {cms.problems?.section_eyebrow || "The Problems I Solve"}
+                {cms.problems?.section_eyebrow || "The AI Opportunity"}
               </p>
               <h2 className="mt-4 pb-2 font-display text-[2.2rem] sm:text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.1] tracking-[-0.03em] text-ink">
                 <RichHeading
                   text={
                     cms.problems?.section_heading ||
-                    "Running a business\nshouldn't feel like\n*putting out fires\nevery day.*"
+                    "Everyone is talking about AI.\n*Few know how to put it to work.*"
                   }
                 />
               </h2>
@@ -486,7 +507,7 @@ function HomePage() {
             <Reveal delay={120} className="md:col-span-7">
               <div className="space-y-4 text-ink-soft">
                 <TypeLine
-                  text={cms.problems?.section_subheading || "I help founders solve problems like:"}
+                  text={cms.problems?.section_subheading || "These are some of the most common challenges I hear from business leaders and professionals:"}
                   className="text-ink text-xl md:text-2xl font-bold tracking-tight"
                 />
               </div>
@@ -539,114 +560,10 @@ function HomePage() {
         </div>
       </section>
 
-      {/* MY APPROACH & EASE FRAMEWORK */}
-      <section className="relative overflow-hidden bg-canvas py-16 md:py-24 home-section-alt optimize-render">
-        <div className="container-edit relative">
-          <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-12 mb-12">
-            <Reveal className="md:col-span-7">
-              <p className="eyebrow eyebrow-indigo flex items-center gap-2">
-                <Compass className="h-3.5 w-3.5" /> {cms.ease?.section_eyebrow || "My Approach"}
-              </p>
-              <h2 className="mt-4 font-display text-[2.2rem] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-4xl md:text-5xl text-ink">
-                <RichHeading
-                  text={
-                    cms.ease?.section_heading ||
-                    "Better businesses aren't built by *adding more tools.*"
-                  }
-                />
-              </h2>
-            </Reveal>
-            <Reveal delay={100} className="md:col-span-5">
-              <p className="text-base leading-[1.6] text-ink-soft md:text-lg dark:text-white">
-                {cms.ease?.section_subheading || "They're built by improving the way work gets done. The EASE Framework is a structured path to simplification, clarity, and automation."}
-              </p>
-            </Reveal>
-          </div>
-
-          <div className="text-center mb-12">
-            <Reveal>
-              <h3 className="font-display text-2xl font-extrabold text-ink tracking-tight">
-                {cms.ease?.framework_title || "The EASE Framework"}
-              </h3>
-            </Reveal>
-          </div>
-
-          {/* EASE journey highlight (cycling card glow) */}
-          <div ref={easeRef} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              {
-                stage: "Stage 01",
-                label: cms.ease?.stage1_label || "Eliminate",
-                desc: cms.ease?.stage1_desc || "Remove work that doesn't create value.",
-              },
-              {
-                stage: "Stage 02",
-                label: cms.ease?.stage2_label || "Automate",
-                desc: cms.ease?.stage2_desc || "Use AI only after the process is clear.",
-              },
-              {
-                stage: "Stage 03",
-                label: cms.ease?.stage3_label || "Streamline",
-                desc: cms.ease?.stage3_desc || "Connect people, processes, and technology.",
-              },
-              {
-                stage: "Stage 04",
-                label: cms.ease?.stage4_label || "Execute",
-                desc: cms.ease?.stage4_desc || "Turn ideas into consistent business results.",
-              },
-            ].map(({ stage, label, desc }, i) => (
-              <Reveal key={label} delay={i * 120} className="h-full">
-                <div className="relative h-full">
-                  <motion.div
-                    className="pointer-events-none absolute inset-0 rounded-[20px]"
-                    animate={{ opacity: i === easeActive ? 1 : 0 }}
-                    transition={{ duration: 0.7, ease: "easeInOut" }}
-                    style={{
-                      boxShadow: "0 0 0 1.5px var(--accent), 0 0 30px -4px var(--accent)",
-                    }}
-                    aria-hidden
-                  />
-                  <div className="custom-theme-card group relative flex h-full flex-col justify-between overflow-hidden rounded-[20px] backdrop-blur-md p-6">
-                    <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-[1100ms] ease-out group-hover:translate-x-full pointer-events-none" />
-                    <div
-                      className="pointer-events-none absolute -top-20 -right-20 h-44 w-44 rounded-full opacity-0 blur-3xl transition-opacity duration-[850ms] ease-out group-hover:opacity-50"
-                      style={{ background: "var(--accent-soft)" }}
-                      aria-hidden
-                    />
-                    <div>
-                      <span className="font-mono text-[0.65rem] md:text-[0.78rem] font-bold uppercase tracking-[0.15em] text-accent">
-                        {stage}
-                      </span>
-                      <h4 className="mt-3 font-display text-lg md:text-xl font-extrabold tracking-tight text-ink">
-                        {label}
-                      </h4>
-                      <p className="mt-3 text-[15px] md:text-[16px] leading-[1.65] text-ink-soft">
-                        {desc}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal delay={300}>
-            <div className="mt-10 text-center">
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:opacity-70"
-              >
-                Learn More About EASE <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       {/* HOW I HELP */}
       <section
         id="services"
-        className="relative overflow-hidden bg-canvas bg-premium-side-gradient py-16 md:py-24 optimize-render"
+        className="relative overflow-hidden bg-canvas py-16 md:py-24 optimize-render"
       >
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
@@ -657,22 +574,21 @@ function HomePage() {
           horizontalVignetteSize={80}
           verticalVignetteSize={60}
         />
-        <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
         <div className="container-edit relative">
           <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-12">
             <Reveal className="md:col-span-7">
               <p className="eyebrow eyebrow-indigo flex items-center gap-2">
-                <Wrench className="h-3.5 w-3.5" /> {cms.howIHelp?.section_eyebrow || "How I Help"}
+                {cms.howIHelp?.section_eyebrow || "How I Help"}
               </p>
               <h2 className="mt-4 font-display text-[2.2rem] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-4xl md:text-5xl">
                 <RichHeading
-                  text={cms.howIHelp?.section_heading || "I Build. I Advise. *I Train.*"}
+                  text={cms.howIHelp?.section_heading || "I build. I advise.\n*I educate.*"}
                 />
               </h2>
             </Reveal>
             <Reveal delay={100} className="md:col-span-5">
               <p className="text-base leading-[1.6] text-ink-soft md:text-lg dark:text-white">
-                {cms.howIHelp?.section_subheading || "Practical, hands-on support for founder-led businesses. Building software-driven operations, advising on management processes, and training teams for AI adoption."}
+                {cms.howIHelp?.section_subheading || "My work with AI goes beyond teaching and consulting. I build AI products, help organisations adopt AI and equip people with the skills to thrive in a changing world."}
               </p>
             </Reveal>
           </div>
@@ -681,34 +597,39 @@ function HomePage() {
             {[
               {
                 num: "01",
-                title: cms.howIHelp?.card1_title || "Build",
-                eyebrow: cms.howIHelp?.card1_eyebrow || "Operating Systems",
-                desc: cms.howIHelp?.card1_desc || "I build practical AI products to turn messy business operations into systems people actually use.",
+                title: cms.howIHelp?.card1_title || "Build.",
+                eyebrow: cms.howIHelp?.card1_eyebrow || "AI Solutions & Automation",
+                desc: cms.howIHelp?.card1_desc || "I build AI products and intelligent systems that simplify work and unlock new possibilities for businesses.",
                 image: "/service-os.jpg",
-                href: "/services",
+                href: "/work",
+                cta: "Explore My Work",
               },
               {
                 num: "02",
-                title: cms.howIHelp?.card2_title || "Advice",
-                eyebrow: cms.howIHelp?.card2_eyebrow || "Better Ways of Working",
-                desc: cms.howIHelp?.card2_desc || "I help founders improve systems, align execution rhythms, and drive practical AI adoption across the team.",
+                title: cms.howIHelp?.card2_title || "Advise.",
+                eyebrow: cms.howIHelp?.card2_eyebrow || "AI Strategy & Adoption",
+                desc: cms.howIHelp?.card2_desc || "I help business leaders identify AI opportunities, make informed decisions and move from exploration to implementation.",
                 image: "/service-transformation.jpg",
-                href: "/services",
+                href: "/contact",
+                search: { service: "strategy" },
+                cta: "Work With Me",
               },
               {
                 num: "03",
-                title: cms.howIHelp?.card3_title || "Train",
-                eyebrow: cms.howIHelp?.card3_eyebrow || "Practical AI Training",
-                desc: cms.howIHelp?.card3_desc || "I help teams & professionals to use AI in their daily work, not only learn about new tools.",
+                title: cms.howIHelp?.card3_title || "Educate.",
+                eyebrow: cms.howIHelp?.card3_eyebrow || "AI Training & Speaking",
+                desc: cms.howIHelp?.card3_desc || "I help teams and professionals understand AI, develop practical skills and confidently apply them in everyday work.",
                 image: "/service-ai-training.jpg",
-                href: "/services",
+                href: "/training",
+                cta: "Explore Training",
               },
-            ].map(({ num, title, eyebrow, desc, image, href }, i) => {
+            ].map(({ num, title, eyebrow, desc, image, href, cta, search }: any, i) => {
               const isHovered = hoveredService === i;
               return (
                 <Link
                   key={title}
                   to={href}
+                  search={search}
                   onMouseEnter={() => setHoveredService(i)}
                   onMouseLeave={() => setHoveredService(null)}
                   onFocus={() => setHoveredService(i)}
@@ -766,7 +687,7 @@ function HomePage() {
 
                     {/* Bottom row CTA */}
                     <div className="mt-6 flex items-center gap-3 text-sm font-medium text-white">
-                      <span className="transition-opacity duration-1000">Explore Service</span>
+                      <span className="transition-opacity duration-1000">{cta}</span>
                       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/20 text-white transition-all duration-300 group-hover:rotate-45 group-hover:bg-white group-hover:text-black">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
@@ -779,93 +700,76 @@ function HomePage() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section
-        id="testimonials"
-        ref={testimonialsRef}
-        className="relative overflow-hidden bg-canvas home-section-alt py-16 md:py-24"
-      >
+      {/* STATS */}
+      <section className="relative overflow-hidden bg-canvas bg-premium-side-gradient py-12 md:py-16">
+        <GridVignetteBackground
+          className="hidden dark:block opacity-35"
+          x={50}
+          y={50}
+          intensity={100}
+          size={48}
+          horizontalVignetteSize={80}
+          verticalVignetteSize={60}
+        />
+        <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
         <div className="container-edit relative">
-          <Reveal>
-            <p className="eyebrow eyebrow-indigo flex items-center gap-2">
-              <Star className="h-3.5 w-3.5" /> {cms.testimonials?.section_eyebrow || "What clients say"}
-            </p>
-            <h2 className="mt-4 max-w-3xl font-display text-[2.2rem] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-4xl md:text-5xl text-ink">
-              <RichHeading
-                text={
-                  cms.testimonials?.section_heading || "Results that speak *for themselves.*"
-                }
-              />
-            </h2>
-          </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
             {[
-              {
-                quote:
-                  cms.testimonials?.t1_quote ||
-                  "Ambesh didn't just teach AI — he rewired how our team thinks about work. Three months later, we've cut manual reporting time by 60% and our managers actually own their numbers.",
-                name: cms.testimonials?.t1_name || "Chief Operating Officer",
-                role: cms.testimonials?.t1_role || "Mid-size Financial Services Firm",
-                rating: 5,
-              },
-              {
-                quote:
-                  cms.testimonials?.t2_quote ||
-                  "We've had plenty of consultants come in with slides. Ambesh came in with a system. The SOPs, the accountability structure, the AI workflows — it all clicked together in weeks, not quarters.",
-                name: cms.testimonials?.t2_name || "Founder & CEO",
-                role: cms.testimonials?.t2_role || "E-commerce Brand, UAE",
-                rating: 5,
-              },
-              {
-                quote:
-                  cms.testimonials?.t3_quote ||
-                  "The session rating doesn't lie — 9.6 out of 10 from a room of sceptical senior managers. He made AI feel practical, not threatening. People left wanting to try things the very next day.",
-                name: cms.testimonials?.t3_name || "Head of Learning & Development",
-                role: cms.testimonials?.t3_role || "Large Retail Group, India",
-                rating: 5,
-              },
-            ].map(({ quote, name, role, rating }, i) => (
-              <Reveal key={i} delay={i * 80}>
-                <div className="custom-theme-card group relative flex h-full flex-col justify-between rounded-[20px] p-7">
-                  <div>
-                    <div className="flex gap-0.5 mb-5">
-                      {Array.from({ length: rating }).map((_, s) => {
-                        const delay = 0.4 + s * 0.13;
-                        return (
-                          <motion.span
-                            key={s}
-                            initial={{ scale: 0, opacity: 0 }}
-                            animate={starsInView ? { scale: 1, opacity: 1 } : { scale: 0, opacity: 0 }}
-                            transition={{
-                              delay,
-                              duration: 0.35,
-                              type: "spring",
-                              stiffness: 400,
-                              damping: 18,
-                            }}
-                            style={{ display: "inline-flex" }}
-                          >
-                            <Star className="testimonial-star h-4 w-4 fill-current text-accent dark:text-white" />
-                          </motion.span>
-                        );
-                      })}
+              { v: cms.stats?.stat1_value || "5,000+", l: cms.stats?.stat1_label || "Professionals trained", icon: Users },
+              { v: cms.stats?.stat2_value || "150+", l: cms.stats?.stat2_label || "Sessions and engagements", icon: Rocket },
+              { v: cms.stats?.stat3_value || "11+", l: cms.stats?.stat3_label || "Industries delivered in", icon: Building2 },
+              { v: "100+", l: "Businesses worked with", icon: Briefcase },
+            ].map((st, i) => (
+              <Reveal key={st.l} delay={i * 60}>
+                <div className="relative h-full overflow-hidden rounded-[20px] bg-white p-4 text-center shadow-soft ring-1 ring-rule dark:bg-[var(--card,#111827)]">
+                  <div className="relative flex items-center justify-center gap-2">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-brand text-white shadow-glow">
+                      <st.icon className="h-3.5 w-3.5" />
                     </div>
-                    <p className="text-[15px] leading-[1.7] text-ink-soft">
-                      &ldquo;{quote}&rdquo;
+                    <p className="stats-value font-display text-2xl font-extrabold tracking-tight text-gradient-brand animate-gradient md:text-3xl">
+                      <CountUp value={st.v} />
                     </p>
                   </div>
-                  <div className="mt-6 flex items-center gap-3 border-t border-rule pt-5">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-soft font-display text-sm font-bold text-accent">
-                      {name.charAt(0)}
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-ink">{name}</p>
-                      <p className="text-xs text-ink-muted">{role}</p>
-                    </div>
-                  </div>
+                  <p className="stats-label relative mt-2 text-xs font-semibold uppercase leading-tight tracking-wider text-ink-muted">
+                    {st.l}
+                  </p>
                 </div>
               </Reveal>
             ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* TESTIMONIALS */}
+      <section id="testimonials" className="relative overflow-hidden bg-canvas home-section-alt py-16 md:py-24">
+        <div className="container-edit relative">
+          <Reveal>
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="eyebrow eyebrow-indigo">
+                  {cms.testimonials?.section_eyebrow || "Words that matter"}
+                </p>
+                <h2 className="mt-4 max-w-3xl font-display text-[2.2rem] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-4xl md:text-5xl text-ink">
+                  <RichHeading
+                    text={cms.testimonials?.section_heading || "What people say *about my work.*"}
+                  />
+                </h2>
+              </div>
+              <Link
+                to="/wall-of-love"
+                className="btn-premium group inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-all duration-300 md:w-auto"
+              >
+                <span className="relative z-10 flex items-center gap-2">
+                  Visit the Wall of Love
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="mt-10">
+            <RotatingTestimonials items={featuredTestimonials} />
           </div>
         </div>
       </section>
@@ -889,11 +793,11 @@ function HomePage() {
           <div className="grid gap-6 md:grid-cols-12 md:items-start md:gap-12 mb-12">
             <Reveal className="md:col-span-6">
               <p className="eyebrow eyebrow-indigo flex items-center gap-2">
-                <Briefcase className="h-3.5 w-3.5" /> {cms.ventures?.section_eyebrow || "Brands and Products"}
+                {cms.ventures?.section_eyebrow || "What I'm building"}
               </p>
               <h2 className="mt-4 pb-2 font-display text-[2.2rem] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-4xl md:text-5xl text-ink">
                 <RichHeading
-                  text={cms.ventures?.section_heading || "I do not only advise.\n*I build.*"}
+                  text={cms.ventures?.section_heading || "Ideas are easy.\n*Building is where I learn.*"}
                 />
               </h2>
             </Reveal>
@@ -901,7 +805,7 @@ function HomePage() {
               <div className="space-y-2 text-[15px] leading-[1.5] text-ink-soft md:text-base dark:text-white">
                 <p className="dark:text-white">
                   {cms.ventures?.section_subheading ||
-                    "Building products has taught me lessons that cannot be learned from presentations. You have to understand customers, make difficult choices, work with a team, manage costs and make the product useful enough for people to keep using it."}
+                    "Building companies and products keeps me close to the challenges businesses face. It gives me a space to experiment with AI, test ideas and discover what works beyond the classroom."}
                 </p>
               </div>
             </Reveal>
@@ -910,33 +814,33 @@ function HomePage() {
           <div className="grid gap-6 md:grid-cols-3">
             {[
               {
-                n: "01 / Product",
+                n: "Business transformation",
                 title: cms.ventures?.v1_title || "BDA Technologies",
                 eyebrow: cms.ventures?.v1_eyebrow || "Business systems & automation",
                 color: "to-cyan-500/15",
                 logo: "/logos/bda.png",
-                desc: cms.ventures?.v1_desc || "BDA Technologies helps founder-led businesses improve reporting, workflows, dashboards, automation and use of AI.",
-                link: { href: "https://bdatechnologies.com", label: "Visit BDA Technologies" },
+                desc: cms.ventures?.v1_desc || "Helping businesses transform the way they operate through better systems, technology and AI.",
+                link: { href: "https://bdatechnologies.com", label: "Visit Website" },
               },
               {
-                n: "02 / Product",
-                title: cms.ventures?.v2_title || "LinkAssist",
+                n: "AI product",
+                title: cms.ventures?.v2_title || "LinkAssist.ai",
                 eyebrow: cms.ventures?.v2_eyebrow || "AI support for LinkedIn authority",
                 color: "to-accent-soft/30",
                 logo: "/logos/linkassist.png",
-                desc: cms.ventures?.v2_desc || "LinkAssist helps professionals find ideas, write stronger LinkedIn content and build authority with more consistency.",
+                desc: cms.ventures?.v2_desc || "Helping professionals turn their expertise into content, build authority and generate business through LinkedIn.",
                 link: { href: "https://linkassist.ai/", label: "Explore LinkAssist" },
               },
               {
-                n: "03 / Platform",
+                n: "AI education",
                 title: cms.ventures?.v3_title || "Automation School",
                 eyebrow: cms.ventures?.v3_eyebrow || "AI Training For Professionals",
                 color: "to-amber-500/15",
                 logo: "/logos/automation-school.png",
-                desc: cms.ventures?.v3_desc || "Practical AI training courses and customized corporate programs designed for hands-on operational adoption.",
-                link: { href: "https://automationschool.in/", label: "Explore Automation School" },
+                desc: cms.ventures?.v3_desc || "Helping individuals and organisations develop practical skills in AI, automation and emerging technologies.",
+                link: { href: "https://automationschool.in/", label: "Explore Learning" },
               },
-            ].map(({ n, title, eyebrow, logo, desc, link }) => (
+            ].map(({ n, title, logo, desc, link }) => (
               <Reveal key={n} delay={100}>
                 <div className="custom-theme-card group relative flex h-full flex-col justify-between overflow-hidden rounded-[20px] backdrop-blur-md p-7 md:p-8">
                   <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/60 to-transparent transition-transform duration-[1100ms] ease-out group-hover:translate-x-full pointer-events-none" />
@@ -960,10 +864,7 @@ function HomePage() {
                     <h3 className="mt-0 font-display text-xl font-extrabold tracking-tight text-ink md:text-2xl">
                       {title}
                     </h3>
-                    <p className="mt-2 inline-flex w-fit items-center gap-1.5 border-l-2 pl-2.5 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-accent border-accent">
-                      {eyebrow}
-                    </p>
-                    <p className="mt-4 text-[15px] leading-[1.65] text-ink-soft">{desc}</p>
+                    <p className="mt-3 text-[15px] leading-[1.65] text-ink-soft">{desc}</p>
                   </div>
                   <div className="mt-6 pt-4 border-t border-rule">
                     <a
@@ -992,7 +893,7 @@ function HomePage() {
           <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-12">
             <Reveal className="md:col-span-7">
               <p className="eyebrow eyebrow-indigo flex items-center gap-2">
-                <FolderOpen className="h-3.5 w-3.5" /> {cms.stats?.section_eyebrow || "Selected Work"}
+                {cms.stats?.section_eyebrow || "AI in action"}
               </p>
               <h2 className="mt-4 font-display text-[2.2rem] font-extrabold leading-[1.1] tracking-[-0.03em] sm:text-4xl md:text-5xl">
                 <RichHeading
@@ -1017,76 +918,44 @@ function HomePage() {
                 title: "Landmark Group, Dubai",
                 desc: "Practical AI & automation training for retail operations teams.",
                 image: "/training/landmark-group-dubai.jpg",
-                href: "/services",
+                href: "/work",
               },
               {
                 title: "TATA Digital",
                 desc: "AI consulting & training program for cross-functional digital teams.",
                 image: "/service-transformation.jpg",
-                href: "/services",
+                href: "/work",
               },
               {
                 title: "NICASA of NIRC of ICAI",
                 desc: "AI training for finance professionals across ICAI chapters.",
                 image: "/training/icai-nirc-new-delhi.jpg",
-                href: "/services",
+                href: "/work",
               },
               {
                 title: "Ministry of Finance, Tanzania",
                 desc: "AI awareness & practical use program for government officials.",
                 image: "/training/ministry-of-finance-tanzania.jpg",
-                href: "/services",
+                href: "/work",
               },
               {
                 title: "Future Engagements",
                 desc: "New case studies and training programs are added regularly.",
                 image: "/service-os.jpg",
-                href: "/services",
+                href: "/work",
               },
               {
                 title: "Recent Workshops",
                 desc: "Fresh AI workshops and consulting across emerging industries.",
                 image: "/service-ai-training.jpg",
-                href: "/services",
+                href: "/work",
               },
             ]}
           />
-
-          {/* Training/Speaking Stats Strip */}
-          <div className="mt-20 md:mt-8">
-            <div className="grid gap-6 grid-cols-2 md:grid-cols-4 max-w-5xl mx-auto">
-              {[
-                { v: cms.stats?.stat1_value || "5,000+", l: cms.stats?.stat1_label || "Professionals trained", icon: Users },
-                { v: cms.stats?.stat2_value || "150+", l: cms.stats?.stat2_label || "Sessions and engagements", icon: Rocket },
-                { v: cms.stats?.stat3_value || "11+", l: cms.stats?.stat3_label || "Industries delivered in", icon: Building2 },
-                { v: cms.stats?.stat4_value || "9.5/10", l: cms.stats?.stat4_label || "Average session rating", icon: Star },
-              ].map((s, i) => (
-                <Reveal key={s.l} delay={120 + i * 60}>
-                  <div className="custom-theme-card-static relative h-full overflow-hidden rounded-[20px] p-4 text-center">
-                    <div
-                      className="stat-aurora pointer-events-none absolute inset-0 opacity-50"
-                      aria-hidden
-                    />
-                    <div className="relative flex items-center justify-center gap-2">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-brand text-white shadow-glow">
-                        <s.icon className="h-3.5 w-3.5" />
-                      </div>
-                      <p className="stats-value font-display text-2xl font-extrabold tracking-tight text-gradient-brand animate-gradient md:text-3xl">
-                        <CountUp value={s.v} />
-                      </p>
-                    </div>
-                    <p className="stats-label relative mt-2 text-xs uppercase tracking-wider font-semibold text-ink-muted leading-tight">
-                      {s.l}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
-      {/* ABOUT */}
+      {/* COMMENTED OUT: "Meet Ambesh" ABOUT section. Ask to add it back when needed.
       <section className="relative overflow-hidden bg-canvas bg-premium-side-gradient py-12 md:py-16">
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
@@ -1110,7 +979,7 @@ function HomePage() {
             </Reveal>
             <Reveal delay={120} className="md:col-span-7">
               <p className="text-base text-ink leading-relaxed font-semibold">
-                {cms.about?.intro || "I am Ambesh Tiwari, an AI Trainer, Business Systems Consultant, author and founder of BDA Technologies."}
+                {cms.about?.intro || "I am Ambesh Kumar Tiwari, an AI Trainer, Business Systems Consultant, author and founder of BDA Technologies."}
               </p>
               <hr className="border-rule my-3" />
               <div className="space-y-3.5 text-[15px] md:text-base leading-[1.6] text-ink-soft">
@@ -1151,37 +1020,38 @@ function HomePage() {
           </div>
         </div>
       </section>
+      */}
 
       {/* BOOK */}
       <BookStickySection>
         <p className="eyebrow eyebrow-indigo flex items-center gap-2 mb-4">
-          <BookOpen className="h-3.5 w-3.5" /> {cms.book?.section_eyebrow || "THE BOOK"}
+          {cms.book?.section_eyebrow || "MY BOOK"}
         </p>
         <h2 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.03em] md:text-5xl text-ink">
           <RichHeading text={cms.book?.section_heading || "Accelerate *with AI.*"} />
         </h2>
         <p className="mt-3 font-serif text-xl italic text-ink-soft">
-          {cms.book?.section_subheading || "A simple guide to using AI in business."}
+          {cms.book?.section_subheading || "The AI revolution is here. Make it your advantage."}
         </p>
         <div className="mt-6 max-w-xl text-[15px] md:text-base leading-[1.65] text-ink-soft space-y-4">
           <p>
-            {cms.book?.desc || "Accelerate with AI helps founders and professionals understand what AI can do and how they can start using it in practical work."}
+            {cms.book?.desc || "I wrote this book for business leaders and professionals who want to understand AI without getting lost in its technical complexities."}
+          </p>
+          <p>
+            {cms.book?.desc2 || "Drawing from my experience in business and technology, I explore how AI can help you make better decisions, improve productivity and discover new opportunities for growth."}
           </p>
 
-          {/* Key pillars bullets in book section (Desktop Only) */}
-          <ul className="hidden md:grid mt-6 grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold text-ink-soft pt-3 border-t border-rule/50">
-            <li className="flex items-center gap-2">
-              <div className="h-1.5 w-1.5 rounded-full bg-accent" /> No-Code Automation
-            </li>
-            <li className="flex items-center gap-2">
-              <div className="h-1.5 w-1.5 rounded-full bg-accent" /> Practical Business Value
-            </li>
-            <li className="flex items-center gap-2">
-              <div className="h-1.5 w-1.5 rounded-full bg-accent" /> LLM Fine-Tuning Basics
-            </li>
-            <li className="flex items-center gap-2">
-              <div className="h-1.5 w-1.5 rounded-full bg-accent" /> Operations Scaling
-            </li>
+          <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2.5 border-t border-rule/50 pt-4 text-sm font-semibold text-ink-soft sm:grid-cols-2">
+            {[
+              "Understand AI without the technical jargon.",
+              "Discover practical business applications.",
+              "Identify opportunities for automation.",
+              "Take your first steps towards AI adoption.",
+            ].map((point) => (
+              <li key={point} className="flex items-start gap-2">
+                <div className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /> {point}
+              </li>
+            ))}
           </ul>
         </div>
         <div className="mt-8 flex w-full flex-wrap items-center gap-2 sm:gap-3">
@@ -1192,19 +1062,22 @@ function HomePage() {
             className="btn-premium group inline-flex h-12 w-full justify-center items-center gap-2 whitespace-nowrap rounded-full px-2 text-xs font-semibold min-[400px]:w-auto min-[400px]:flex-1 sm:px-6 sm:text-sm"
           >
             <span className="relative z-10 flex items-center gap-2">
-              Get the Book <ArrowRight className="h-4 w-4" />
+              Get Your Copy <ArrowRight className="h-4 w-4" />
             </span>
           </a>
           <Link
             to="/book"
             className="inline-flex h-12 w-full justify-center items-center gap-2 whitespace-nowrap rounded-full border border-rule bg-canvas px-2 text-xs font-semibold text-ink hover:bg-sand transition-colors min-[400px]:w-auto min-[400px]:flex-1 sm:px-6 sm:text-sm"
           >
-            See What Is Inside
+            Read a Sample <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </BookStickySection>
 
-      {/* FINAL CTA */}
+      {/* AI WITH AMBESH SIGNUP */}
+      <AiWithAmbeshSignup />
+
+      {/* COMMENTED OUT: FINAL CTA "Ready to Build a Business That Runs Better?" section. Ask to add it back.
       <section className="cta-dark relative overflow-hidden border-b border-white/10">
         <ParticleField className="opacity-70" color="rgba(255,255,255,0.8)" count={26} seed={11} />
         <div
@@ -1292,9 +1165,8 @@ function HomePage() {
           </Reveal>
         </div>
       </section>
+      */}
 
-      {/* CORE PILLARS (A-M-B-E-S-H) */}
-      <CorePillars />
     </div>
   );
 }
