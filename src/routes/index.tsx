@@ -84,13 +84,19 @@ const HERO_SRCSET =
   "/ambesh-hero-cutout-400.webp 400w, /ambesh-hero-cutout-640.webp 640w, /ambesh-hero-cutout-940.webp 940w";
 const HERO_SIZES = "(min-width: 1024px) 480px, 90vw";
 
+// AI logos sit exactly on the dotted orbit: each one is placed by its angle on
+// the circle (degrees, 90 = top), so the line always passes through its centre.
 const HERO_AI_LOGOS = [
-  { name: "Meta AI", src: "/logos/ai/meta.svg", pos: "left-[4%] top-[12%]", anim: "animate-float-2" },
-  { name: "Gemini", src: "/logos/ai/gemini.svg", pos: "left-[20%] top-[-1%]", anim: "animate-float-3" },
-  { name: "ChatGPT", src: "/logos/ai/openai.svg", pos: "left-1/2 top-[-6%] -translate-x-1/2", anim: "animate-float-1" },
-  { name: "Claude", src: "/logos/ai/claude.svg", pos: "right-[18%] top-[0%]", anim: "animate-float-2" },
-  { name: "Perplexity", src: "/logos/ai/perplexity.svg", pos: "right-[0%] top-[16%]", anim: "animate-float-3" },
-];
+  { name: "Meta AI", src: "/logos/ai/meta.svg", angle: 150 },
+  { name: "Gemini", src: "/logos/ai/gemini.svg", angle: 120 },
+  { name: "ChatGPT", src: "/logos/ai/openai.svg", angle: 90 },
+  { name: "Claude", src: "/logos/ai/claude.svg", angle: 60 },
+  { name: "Perplexity", src: "/logos/ai/perplexity.svg", angle: 30 },
+].map((l) => ({
+  ...l,
+  left: `${50 + 50 * Math.cos((l.angle * Math.PI) / 180)}%`,
+  top: `${50 - 50 * Math.sin((l.angle * Math.PI) / 180)}%`,
+}));
 
 const proofLogos = [
   { name: "Forbes India", src: "/logos/forbes-india.svg", width: 367, height: 100, className: "h-5 sm:h-8" },
@@ -279,7 +285,7 @@ function HomePage() {
                 <div className="group relative aspect-[4/5] w-full">
                   {/* Arch backdrop: the cutout's head rises above it */}
                   <div
-                    className="absolute inset-x-[7%] bottom-0 top-[18%] overflow-hidden rounded-t-full rounded-b-[28px] shadow-lift"
+                    className="absolute inset-x-[7%] bottom-0 top-[24%] overflow-hidden rounded-t-full rounded-b-[28px] shadow-lift"
                     style={{ background: "linear-gradient(165deg, var(--accent) 0%, #1e1b4b 85%)" }}
                     aria-hidden
                   >
@@ -293,22 +299,32 @@ function HomePage() {
                     />
                     <div className="absolute -top-16 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-white/25 blur-3xl" />
                   </div>
-                  {/* Slow dashed orbit behind the head */}
+                  {/* Dotted orbit with the AI tools sitting on the line */}
                   <div
-                    className="absolute left-1/2 top-[4%] aspect-square w-[92%] -translate-x-1/2 rounded-full border border-dashed animate-[spin_80s_linear_infinite]"
-                    style={{ borderColor: "color-mix(in oklab, var(--accent) 45%, transparent)" }}
+                    className="pointer-events-none absolute left-1/2 top-[1%] aspect-square w-[94%] -translate-x-1/2"
                     aria-hidden
-                  />
-                  {/* AI tools orbiting the head */}
-                  {HERO_AI_LOGOS.map((l) => (
+                  >
                     <div
-                      key={l.name}
-                      className={`${l.pos} ${l.anim} absolute z-10 flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-white p-2 shadow-lift transition-transform duration-300 hover:scale-110 md:h-12 md:w-12 md:p-2.5`}
-                      title={l.name}
-                    >
-                      <img src={l.src} alt={l.name} className="h-full w-full object-contain" loading="eager" />
-                    </div>
-                  ))}
+                      className="absolute inset-0 rounded-full border border-dashed motion-safe:animate-[spin_80s_linear_infinite]"
+                      style={{ borderColor: "color-mix(in oklab, var(--accent) 45%, transparent)" }}
+                    />
+                  </div>
+                  <div className="absolute left-1/2 top-[1%] z-10 aspect-square w-[94%] -translate-x-1/2">
+                    {HERO_AI_LOGOS.map((l) => (
+                      <div
+                        key={l.name}
+                        className="absolute -translate-x-1/2 -translate-y-1/2"
+                        style={{ left: l.left, top: l.top }}
+                      >
+                        <div
+                          className="flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-white p-2 shadow-lift transition-transform duration-300 hover:scale-110 md:h-12 md:w-12 md:p-2.5"
+                          title={l.name}
+                        >
+                          <img src={l.src} alt={l.name} className="h-full w-full object-contain" loading="eager" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                   <img
                     src="/ambesh-hero-cutout-640.webp"
                     srcSet={HERO_SRCSET}
@@ -317,12 +333,12 @@ function HomePage() {
                     height={1100}
                     decoding="async"
                     alt="Ambesh Kumar Tiwari"
-                    className="absolute bottom-0 left-1/2 h-[97%] w-auto max-w-none -translate-x-1/2 origin-bottom drop-shadow-[0_20px_30px_rgba(15,23,42,0.35)] transition-transform duration-700 ease-out group-hover:scale-[1.03] [mask-image:linear-gradient(to_bottom,black_88%,transparent)]"
+                    className="absolute bottom-0 left-1/2 h-[90%] w-auto max-w-none -translate-x-1/2 origin-bottom drop-shadow-[0_20px_30px_rgba(15,23,42,0.35)] transition-transform duration-700 ease-out group-hover:scale-[1.03] [mask-image:linear-gradient(to_bottom,black_88%,transparent)]"
                     loading="eager"
                     fetchPriority="high"
                   />
                   <div className="absolute bottom-4 left-[6%] right-[6%] rounded-2xl border border-white/15 bg-black/45 px-4 py-3.5 backdrop-blur-md md:px-5 md:py-4">
-                    <p className="font-serif text-[14px] italic leading-snug text-white text-balance sm:text-[15px] md:text-base">
+                    <p className="font-serif text-[14px] italic leading-snug text-white text-pretty sm:text-[15px] md:text-base">
                       &ldquo;{cms.hero?.quote || "The biggest opportunity with AI is how we rethink the way we work."}&rdquo;
                     </p>
                     <p className="mt-2 font-mono text-[0.6rem] font-bold uppercase tracking-[0.25em] text-white/80">
@@ -331,7 +347,7 @@ function HomePage() {
                   </div>
                 </div>
                 {/* Floating circle 1: Dynamic badge 1 */}
-                <div className="animate-float-1 absolute top-[22%] left-0 lg:-left-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-canvas/40 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
+                <div className="animate-float-1 absolute top-[32%] left-0 lg:-left-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-white/95 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
                   <span className="font-display text-[12px] md:text-lg font-extrabold text-gradient-brand animate-gradient hero-stat-solid-white">
                     {badge1Num}
                   </span>
@@ -340,7 +356,7 @@ function HomePage() {
                   </span>
                 </div>
                 {/* Floating circle 2: Dynamic badge 2 */}
-                <div className="animate-float-2 absolute -bottom-10 right-0 lg:-bottom-10 lg:-right-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-canvas/40 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
+                <div className="animate-float-2 absolute -bottom-10 right-0 lg:-bottom-10 lg:-right-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-white/95 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
                   <span className="font-display text-[12px] md:text-lg font-extrabold text-gradient-brand animate-gradient hero-stat-solid-white">
                     {badge2Num}
                   </span>
@@ -349,7 +365,7 @@ function HomePage() {
                   </span>
                 </div>
                 {/* Floating circle 3: Dynamic badge 3 */}
-                <div className="animate-float-3 absolute top-[35%] right-0 lg:-right-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-canvas/40 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
+                <div className="animate-float-3 absolute top-[35%] right-0 lg:-right-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-white/95 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
                   <span className="font-display text-[12px] md:text-lg font-extrabold text-gradient-brand animate-gradient hero-stat-solid-white">
                     {badge3Num}
                   </span>
