@@ -12,6 +12,10 @@ export type RouteMeta = {
   path: string;
   title: string;
   description: string;
+  /** Social share title (OpenGraph + Twitter). Defaults to `title`. */
+  ogTitle?: string;
+  /** Social share description (OpenGraph + Twitter). Defaults to `description`. */
+  ogDescription?: string;
   keywords?: string;
   ogImage?: string;
   ogType?: "website" | "article" | "book" | "profile";
@@ -25,6 +29,8 @@ export function buildMeta(m: RouteMeta) {
   const url = `${SITE_URL}${m.path === "/" ? "" : m.path}`;
   const image = m.ogImage ?? DEFAULT_OG_IMAGE;
   const ogType = m.ogType ?? "website";
+  const ogTitle = m.ogTitle ?? m.title;
+  const ogDescription = m.ogDescription ?? m.description;
   return {
     meta: [
       { title: m.title },
@@ -36,16 +42,16 @@ export function buildMeta(m: RouteMeta) {
       // OpenGraph
       { property: "og:type", content: ogType },
       { property: "og:url", content: url },
-      { property: "og:title", content: m.title },
-      { property: "og:description", content: m.description },
+      { property: "og:title", content: ogTitle },
+      { property: "og:description", content: ogDescription },
       { property: "og:image", content: image },
       { property: "og:locale", content: "en_IN" },
       { property: "og:site_name", content: SITE_NAME },
 
       // Twitter
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: m.title },
-      { name: "twitter:description", content: m.description },
+      { name: "twitter:title", content: ogTitle },
+      { name: "twitter:description", content: ogDescription },
       { name: "twitter:image", content: image },
     ],
     links: [{ rel: "canonical", href: url }],

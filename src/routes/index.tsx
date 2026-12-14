@@ -42,9 +42,11 @@ export const Route = createFileRoute("/")({
   head: () => {
     const m = buildMeta({
       path: "/",
-      title: "Ambesh Kumar Tiwari | Business Operating Systems Consultant and AI Trainer",
+      title: "Ambesh Kumar Tiwari | Entrepreneur, Author & AI Educator",
       description:
-        "Ambesh Kumar Tiwari helps founder-led businesses build SOPs, workflows, reporting systems and AI-enabled execution. Consulting and training led by Ambesh, with implementation from BDA Technologies.",
+        "Helping businesses scale in the age of AI. Explore my work, AI training, ventures, book and practical insights on artificial intelligence.",
+      ogTitle: "Ambesh Kumar Tiwari | Entrepreneur · Author · AI Educator",
+      ogDescription: "Helping Businesses Scale in the Age of AI.",
       keywords:
         "Business Systems Consultant, Business Operating System, SOPs and workflows, founder dependency, corporate AI training, Ambesh Kumar Tiwari, BDA Technologies",
     });
