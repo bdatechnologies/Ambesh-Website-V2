@@ -1,20 +1,24 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Camera, Check, FileText } from "lucide-react";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { ArrowDown, ArrowRight, ImageIcon, MapPin } from "lucide-react";
 import { buildMeta, jsonLd, breadcrumbSchema, SITE_URL, PERSON_ID, WEBSITE_ID } from "@/lib/seo";
 import {
   ENGAGEMENTS,
-  RELATIONSHIP_LABELS,
   displayName,
   engagementPath,
   getEngagement,
+  getEngagementByPreviousSlug,
 } from "@/lib/engagements";
-import { InfoSection, InfoList, linkClass } from "@/components/InfoPage";
+import { linkClass } from "@/components/InfoPage";
 import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/training/$slug")({
   loader: ({ params }) => {
     const engagement = getEngagement(params.slug);
-    if (!engagement) throw notFound();
+    if (!engagement) {
+      const moved = getEngagementByPreviousSlug(params.slug);
+      if (moved) throw redirect({ to: "/training/$slug", params: { slug: moved.slug }, statusCode: 301 });
+      throw notFound();
+    }
     return { slug: engagement.slug };
   },
   head: ({ loaderData }) => {
@@ -67,177 +71,227 @@ function EngagementPage() {
   const e = getEngagement(slug)!;
   const index = ENGAGEMENTS.findIndex((x) => x.slug === slug);
   const next = ENGAGEMENTS[(index + 1) % ENGAGEMENTS.length];
+  const [heroPhoto, ...morePhotos] = e.photos;
 
-  const facts: [string, string | undefined][] = [
-    ["Organisation", e.organisation],
-    ["Role", RELATIONSHIP_LABELS[e.relationship]],
-    ["Delivery", e.deliveryPartner],
-    ["When", e.period],
-    ["Where", e.location],
-    ["Format", e.format],
-  ];
 
   return (
     <div className="bg-canvas">
-      <section className="hero-tint relative isolate overflow-hidden bg-premium-side-gradient pb-14 pt-28 md:pb-20 md:pt-36">
+      <section className="hero-tint relative isolate overflow-hidden bg-premium-side-gradient pb-12 pt-28 md:pb-16 md:pt-32">
         <div className="container-edit relative">
           <Reveal eager>
-            <nav aria-label="Breadcrumb" className="text-sm text-ink-muted">
-              <Link
-                to="/training"
-                hash="engagements"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" /> All engagements
-              </Link>
-            </nav>
-            <p className="eyebrow mt-6">
-              {displayName(e)} · {RELATIONSHIP_LABELS[e.relationship]}
-            </p>
-            <h1 className="mt-5 max-w-4xl font-display text-4xl font-extrabold tracking-tighter text-ink md:text-6xl">
-              {e.headline}
-            </h1>
-            <p className="mt-5 max-w-2xl font-serif text-xl italic text-ink-soft md:text-2xl">
-              {e.organisation} · {e.period} · {e.location}
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      <div className="container-edit py-14 md:py-20">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <article className="lg:col-span-8">
-            <InfoSection title="About the engagement">
-              {e.body.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </InfoSection>
-
-            <InfoSection title="Engagement highlights">
-              <ul className="grid gap-3 sm:grid-cols-2">
-                {e.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-3 rounded-2xl border border-rule bg-white px-4 py-3 dark:bg-white/5">
-                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-brand text-white">
-                      <Check className="h-3.5 w-3.5" />
-                    </span>
-                    <span className="text-ink">{h}</span>
-                  </li>
-                ))}
-              </ul>
-            </InfoSection>
-
-            <InfoSection title="Relevant for">
-              <p>{e.comparisonSignal}</p>
-            </InfoSection>
-
-            {(e.photos.length > 0 || !e.published) && (
-              <InfoSection title="Photographs">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  {e.photos.map((ph) => (
-                    <figure key={ph.src} className="overflow-hidden rounded-2xl border border-rule">
-                      <img
-                        src={ph.src}
-                        alt={ph.alt}
-                        width={ph.width}
-                        height={ph.height}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-auto w-full object-cover"
-                      />
-                      {ph.caption && (
-                        <figcaption className="px-4 py-3 text-sm text-ink-muted">{ph.caption}</figcaption>
-                      )}
-                    </figure>
-                  ))}
-                  {!e.published &&
-                    Array.from({ length: Math.max(0, 2 - e.photos.length) }).map((_, i) => (
-                      <div
-                        key={i}
-                        className="flex aspect-[4/3] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-rule text-ink-muted"
-                      >
-                        <Camera className="h-6 w-6" />
-                        <span className="text-sm">Original photograph to be added</span>
-                      </div>
-                    ))}
+            <div className="grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-12">
+              <div>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <p className="text-lg font-semibold text-ink md:text-xl">{e.organisation}</p>
+                  <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-ink-muted md:hidden">
+                    {e.location} · {e.period}
+                  </span>
                 </div>
-              </InfoSection>
-            )}
+                <h1 className="mt-5 font-display text-3xl font-extrabold leading-[1.1] tracking-tighter text-ink sm:text-4xl lg:text-5xl">
+                  {e.headline}
+                  {e.headlineAccent && (
+                    <>
+                      <br />
+                      <span className="font-serif font-semibold italic text-accent">{e.headlineAccent}</span>
+                    </>
+                  )}
+                </h1>
+              </div>
+              <div className="hidden flex-col items-end gap-6 md:flex">
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-ink-muted">
+                  {e.location} · {e.period}
+                </span>
+                {e.logo && (
+                  <div className="flex h-36 w-56 items-center justify-center rounded-[24px] border border-rule bg-white p-6 shadow-soft">
+                    <img
+                      src={e.logo.src}
+                      alt={`${displayName(e)} logo`}
+                      width={e.logo.width}
+                      height={e.logo.height}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          </Reveal>
 
-            {(e.evidenceLinks.length > 0 || !e.published) && (
-              <InfoSection title="Supporting evidence">
-                {e.evidenceLinks.length > 0 ? (
-                  <InfoList
-                    items={e.evidenceLinks.map((l) => (
-                      <a href={l.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                        {l.label}
-                      </a>
-                    ))}
-                  />
+          {(heroPhoto || !e.published) && (
+            <Reveal eager delay={120}>
+              <div className="relative mt-10 overflow-hidden rounded-[28px] border border-rule bg-white shadow-soft dark:bg-white/5">
+                {heroPhoto ? (
+                  <figure>
+                    <img
+                      src={heroPhoto.src}
+                      alt={heroPhoto.alt}
+                      width={heroPhoto.width}
+                      height={heroPhoto.height}
+                      fetchPriority="high"
+                      decoding="async"
+                      className="aspect-[16/7] w-full object-cover"
+                    />
+                    {heroPhoto.caption && <figcaption className="sr-only">{heroPhoto.caption}</figcaption>}
+                  </figure>
                 ) : (
-                  <div className="flex items-center gap-3 rounded-2xl border-2 border-dashed border-rule px-5 py-4 text-ink-muted">
-                    <FileText className="h-5 w-5 shrink-0" />
-                    <span className="text-sm">
-                      Event pages, certificates or organiser announcements to be added after approval.
+                  <div className="flex aspect-[16/7] w-full flex-col items-center justify-center gap-3 bg-ink/[0.04] text-ink-muted">
+                    <ImageIcon className="h-9 w-9" strokeWidth={1.5} />
+                    <span className="text-sm md:text-base">
+                      Full-width original {displayName(e)} training photograph
                     </span>
                   </div>
                 )}
-              </InfoSection>
-            )}
-          </article>
+                <a
+                  href="#details"
+                  aria-label="Read about the engagement"
+                  className="absolute bottom-5 left-1/2 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border border-rule bg-white text-ink shadow-soft transition-transform hover:translate-y-0.5"
+                >
+                  <ArrowDown className="h-5 w-5" />
+                </a>
+              </div>
+            </Reveal>
+          )}
+        </div>
+      </section>
 
-          <aside className="lg:col-span-4">
-            <div className="rounded-[24px] border border-rule bg-white p-6 shadow-soft lg:sticky lg:top-28 dark:bg-white/5">
-              <dl className="space-y-4">
-                {facts
-                  .filter(([, v]) => v)
-                  .map(([k, v]) => (
-                    <div key={k}>
-                      <dt className="font-mono text-[0.65rem] font-bold uppercase tracking-[0.18em] text-ink-muted">
-                        {k}
-                      </dt>
-                      <dd className="mt-1 text-[15px] text-ink">{v}</dd>
+      <div id="details" className="container-edit scroll-mt-24 py-14 md:py-20">
+        <article className="mx-auto max-w-4xl rounded-[28px] border border-rule bg-white px-6 py-10 shadow-soft md:px-12 md:py-14 dark:bg-white/5">
+          {e.stats && e.stats.length > 0 && (
+            <>
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+                {e.stats.map((st) => (
+                  <div key={st.label}>
+                    <dt className="sr-only">{st.label}</dt>
+                    <dd>
+                      <span className="block font-display text-4xl font-extrabold tracking-tight text-accent">
+                        {st.value}
+                      </span>
+                      <span className="mt-1 block text-[15px] text-ink-soft">{st.label}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 text-xs text-ink-muted">Participant numbers are reported attendance.</p>
+              <hr className="mt-8 border-rule" />
+            </>
+          )}
+
+          <section className="mt-8">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-ink md:text-3xl">
+              {e.storyTitle ?? "About the engagement"}
+            </h2>
+            <div className="mt-5 space-y-4 text-[17px] leading-[1.75] text-ink-soft">
+              {(e.story ?? e.body).map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </div>
+          </section>
+
+          {(morePhotos.length > 0 || !e.published) && (
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              {morePhotos.map((ph) => (
+                <figure key={ph.src} className="overflow-hidden rounded-2xl border border-rule">
+                  <img
+                    src={ph.src}
+                    alt={ph.alt}
+                    width={ph.width}
+                    height={ph.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  {ph.caption && (
+                    <figcaption className="px-4 py-3 text-sm text-ink-muted">{ph.caption}</figcaption>
+                  )}
+                </figure>
+              ))}
+              {!e.published &&
+                (e.photoSlots ?? ["Original photograph", "Original photograph"])
+                  .slice(morePhotos.length, 2)
+                  .map((label, i) => (
+                    <div
+                      key={i}
+                      className="flex aspect-[4/3] flex-col items-center justify-center gap-3 rounded-2xl bg-ink/[0.04] text-ink-muted"
+                    >
+                      <ImageIcon className="h-7 w-7" strokeWidth={1.5} />
+                      <span className="px-4 text-center text-sm">{label}</span>
                     </div>
                   ))}
-              </dl>
-              <Link
-                to="/contact"
-                search={{ service: "training" }}
-                className="btn-premium group mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold !text-white"
-              >
-                Bring AI Training to Your Team
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <div className="mt-4 flex flex-col gap-2 text-sm">
-                <Link to="/training" hash="formats" className={linkClass}>
-                  AI training programmes
-                </Link>
-                <Link to="/why-ambesh" className={linkClass}>
-                  Why organisations work with Ambesh
-                </Link>
-                <Link to="/profile" className={linkClass}>
-                  Professional profile
-                </Link>
-              </div>
             </div>
-          </aside>
-        </div>
+          )}
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-rule pt-8 sm:flex-row sm:items-center sm:justify-between">
-          <Link
-            to="/training"
-            hash="engagements"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-accent"
-          >
-            <ArrowLeft className="h-4 w-4" /> All engagements
-          </Link>
+          {e.reflection && (
+            <figure className="mt-10 rounded-2xl bg-accent/[0.06] px-6 py-6 md:px-8">
+              <blockquote className="font-serif text-xl font-semibold italic leading-[1.4] text-accent md:text-2xl">
+                &ldquo;{e.reflection}&rdquo;
+              </blockquote>
+              <figcaption className="mt-3 text-sm text-ink-muted">Ambesh Kumar Tiwari</figcaption>
+            </figure>
+          )}
+
+          {e.sections?.map((sec) => (
+            <section key={sec.title} className="mt-10">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-ink md:text-3xl">{sec.title}</h2>
+              <div className="mt-5 space-y-4 text-[17px] leading-[1.75] text-ink-soft">
+                {sec.paragraphs.map((para) => (
+                  <p key={para}>{para}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+
+          {e.list && e.list.length > 0 && (
+            <section className="mt-10">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-ink md:text-3xl">
+                {e.listTitle}
+              </h2>
+              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+                {e.list.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-3 rounded-2xl border border-rule px-4 py-3 text-ink"
+                  >
+                    <MapPin className="h-4 w-4 shrink-0 text-accent" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {e.signOff && (
+            <p className="mt-10 font-serif text-xl italic text-ink md:text-2xl">{e.signOff}</p>
+          )}
+
           <Link
             to="/training/$slug"
             params={{ slug: next.slug }}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-ink hover:text-accent"
+            className="group mt-12 flex items-center justify-between gap-6 rounded-2xl bg-gradient-brand px-6 py-6 text-white shadow-glow transition-transform hover:-translate-y-0.5 md:px-8 md:py-7"
           >
-            Next: {displayName(next)} <ArrowRight className="h-4 w-4" />
+            <span>
+              <span className="block font-mono text-xs font-bold uppercase tracking-[0.18em] text-white/70">
+                Continue exploring
+              </span>
+              <span className="mt-2 block font-display text-xl font-bold !text-white md:text-2xl">
+                {next.cardTitle ?? displayName(next)}
+              </span>
+              <span className="mt-1 block text-[15px] text-white/80">{next.teaser ?? next.headline}</span>
+            </span>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 transition-transform group-hover:translate-x-1">
+              <ArrowRight className="h-5 w-5" />
+            </span>
           </Link>
-        </div>
+        </article>
+
+        <p className="mx-auto mt-8 max-w-4xl text-center text-sm text-ink-soft">
+          Planning AI training for your organisation?{" "}
+          <Link
+            to="/contact"
+            search={{ service: "training" }}
+            className="font-semibold text-ink underline decoration-accent/40 underline-offset-4 hover:text-accent"
+          >
+            Request a training proposal
+          </Link>
+        </p>
       </div>
     </div>
   );

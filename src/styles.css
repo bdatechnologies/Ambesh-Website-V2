@@ -3217,3 +3217,30 @@ html:not(.dark) main section.hero-tint {
     border-bottom-right-radius: 32px;
   }
 }
+
+/* Let the tinted hero run up behind the fixed header so its grid and glow
+   are not cut off by the flat strip under the header. The transparent top
+   border matches main's top padding (pt-16 / md:pt-20 / xl:pt-24). */
+html:not(.dark) main section.hero-tint {
+  margin-top: -4rem;
+  border-top: 4rem solid transparent;
+  background-origin: border-box;
+}
+
+@media (min-width: 768px) {
+  html:not(.dark) main section.hero-tint {
+    margin-top: -5rem;
+    border-top-width: 5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  html:not(.dark) main section.hero-tint {
+    margin-top: -6rem;
+    border-top-width: 6rem;
+  }
+}
+
+html:not(.dark) .app-shell:has(main section.hero-tint) .home-top-grey {
+  background-color: transparent;
+}
