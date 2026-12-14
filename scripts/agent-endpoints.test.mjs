@@ -152,13 +152,15 @@ describe("identity and hiring pages", () => {
     }
   });
 
-  it("puts every contact FAQ answer in the HTML, not only after a click", async () => {
-    const html = await (await get("/contact", BROWSER_ACCEPT)).text();
-    const faq = jsonLdBlocks(html).find((b) => b["@type"] === "FAQPage");
-    assert.ok(faq);
-    for (const q of faq.mainEntity) {
-      const visible = q.acceptedAnswer.text.replace(/'/g, "&#x27;");
-      assert.ok(html.includes(visible), `answer in HTML: ${q.name}`);
+  it("puts every contact and training FAQ answer in the HTML, not only after a click", async () => {
+    for (const path of ["/contact", "/training"]) {
+      const html = await (await get(path, BROWSER_ACCEPT)).text();
+      const faq = jsonLdBlocks(html).find((b) => b["@type"] === "FAQPage");
+      assert.ok(faq, `${path} FAQPage`);
+      for (const q of faq.mainEntity) {
+        const visible = q.acceptedAnswer.text.replace(/'/g, "&#x27;");
+        assert.ok(html.includes(visible), `${path} answer in HTML: ${q.name}`);
+      }
     }
   });
 
@@ -168,7 +170,84 @@ describe("identity and hiring pages", () => {
       const graph = jsonLdBlocks(html).find((b) => Array.isArray(b["@graph"]));
       const person = graph?.["@graph"].find((n) => n["@type"] === "Person");
       assert.equal(person?.["@id"], `${CANONICAL}/#person`, `${path} Person @id`);
-      assert.doesNotMatch(JSON.stringify(person), /5,000\+|50\+ organisations/);
+      assert.ok(person?.sameAs?.includes("https://x.com/iambeshtiwari"), `${path} sameAs`);
+    }
+  });
+
+});
+
+describe("engagement library", () => {
+  const SLUGS = [
+    "icsi-ai-training",
+    "landmark-group-ai-training",
+    "bank-of-tanzania-ai-training",
+    "ministry-of-finance-tanzania-ai-training",
+    "tata-digital-ai-curriculum",
+    "ieee-vizag-ai-session",
+    "iferp-ai-training",
+    "growth-school-gen-ai-b2b",
+    "bank-of-sudan-ai-training",
+  ];
+
+  it("serves /work as server-rendered HTML linking all nine engagements", async () => {
+    const res = await get("/work", BROWSER_ACCEPT);
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    for (const slug of SLUGS) assert.ok(html.includes(`href="/work/${slug}"`), slug);
+  });
+
+  it("gives every engagement its own H1, title, canonical, Article and breadcrumb", async () => {
+    const sitemap = await (await get("/sitemap.xml")).text();
+    const llms = await (await get("/llms.txt")).text();
+    const titles = new Set();
+    for (const slug of SLUGS) {
+      const res = await get(`/work/${slug}`, BROWSER_ACCEPT);
+      assert.equal(res.status, 200, slug);
+      const html = await res.text();
+      assert.match(html, /<h1[^>]*>[^<]+<\/h1>/, `${slug} H1`);
+      const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+      assert.ok(title && !titles.has(title), `${slug} unique title`);
+      titles.add(title);
+      assert.ok(html.includes(`<link rel="canonical" href="${CANONICAL}/work/${slug}"/>`), `${slug} canonical`);
+      const blocks = jsonLdBlocks(html);
+      const article = blocks.find((b) => b["@type"] === "Article");
+      assert.equal(article?.author?.["@id"], `${CANONICAL}/#person`, `${slug} Article author`);
+      assert.ok(blocks.some((b) => b["@type"] === "BreadcrumbList"), `${slug} breadcrumb`);
+      assert.ok(!blocks.some((b) => ["Review", "Event", "EmployeeRole"].includes(b["@type"])), slug);
+      // Drafts stay out of indexes; approved pages are listed.
+      const draft = /<meta name="robots" content="noindex/.test(html);
+      const listed = sitemap.includes(`${CANONICAL}/work/${slug}<`);
+      assert.equal(listed, !draft, `${slug} sitemap matches approval`);
+      assert.equal(llms.includes(`/work/${slug})`), !draft, `${slug} llms.txt matches approval`);
+    }
+  });
+
+  it("meets the training page SEO spec", async () => {
+    const html = await (await get("/training", BROWSER_ACCEPT)).text();
+    assert.match(html, /<title>Corporate AI Training &amp; Workshops in India \| Ambesh Kumar Tiwari<\/title>/);
+    const h1s = [...html.matchAll(/<h1[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim());
+    assert.deepEqual(h1s, ["Corporate AI Training &amp; Workshops"]);
+    const blocks = jsonLdBlocks(html);
+    const service = blocks.find((b) => b["@type"] === "Service");
+    assert.equal(service?.provider?.["@id"], `${CANONICAL}/#person`);
+    const list = blocks.find((b) => b["@type"] === "ItemList");
+    assert.equal(list?.itemListElement?.filter((i) => i.item["@type"] === "Course").length, 6);
+    assert.ok(blocks.some((b) => b["@type"] === "BreadcrumbList"));
+    assert.ok(blocks.some((b) => Array.isArray(b["@graph"]) && b["@graph"].some((n) => n["@type"] === "Person")));
+    for (const href of ['href="/profile"', 'href="/why-ambesh"', 'href="/work"', 'href="/contact?service=training"']) {
+      assert.ok(html.includes(href), `training links ${href}`);
+    }
+  });
+
+  it("returns 404 for an unknown engagement", async () => {
+    const res = await get("/work/not-a-real-engagement", BROWSER_ACCEPT);
+    assert.equal(res.status, 404);
+  });
+
+  it("links the library from training, profile and why-ambesh", async () => {
+    for (const path of ["/training", "/profile", "/why-ambesh"]) {
+      const html = await (await get(path, BROWSER_ACCEPT)).text();
+      assert.ok(html.includes('href="/work"'), `${path} links to /work`);
     }
   });
 

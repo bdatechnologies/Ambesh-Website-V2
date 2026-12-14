@@ -123,7 +123,7 @@ const EXACT_DEFAULT_ABOUT_CONTENT = {
       "Founded BDA Technologies in 2017. Eight years of building a company, managing clients, growing revenue, making mistakes and learning from them. Everything Ambesh teaches about business comes from having done it.",
     r2_title: "Builder",
     r2_desc:
-      "Shipped three AI-native products in the last year: LinkAssist (LinkedIn authority), HireAssist (recruitment AI), and TaskAssist (productivity AI). All built with the same tools and approach he teaches in workshops.",
+      "Shipped AI-native products including LinkAssist (LinkedIn authority) and HireAssist (recruitment AI). All built with the same tools and approach he teaches in workshops.",
     r3_title: "Teacher",
     r3_desc:
       "Author of Accelerate with AI. Host of Inspire with Ambesh (30+ episodes). Founder of Automation School. Trained 5,000+ professionals across 50+ organisations in 11 industries.",
@@ -162,7 +162,7 @@ const EXACT_DEFAULT_ABOUT_CONTENT = {
     j8_year: "2025",
     j8_title: "Products + International",
     j8_desc:
-      "Shipped LinkAssist, HireAssist, TaskAssist. Delivered training at Landmark Group (Dubai), ISB (Hyderabad), Ministry of Finance (Tanzania).",
+      "Shipped LinkAssist and HireAssist. Delivered training at Landmark Group (Dubai), Ministry of Finance (Tanzania).",
   },
   builds: {
     eyebrow: "Built along the way",

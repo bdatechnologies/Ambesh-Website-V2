@@ -158,7 +158,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-const routeOrder = ["/", "/about", "/work", "/training", "/book", "/podcast", "/insights"];
+const routeOrder = ["/", "/about", "/ventures", "/training", "/book", "/podcast", "/insights"];
 
 function RootComponent() {
   useReveal();

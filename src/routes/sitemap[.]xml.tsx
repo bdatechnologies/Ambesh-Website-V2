@@ -1,13 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import "@tanstack/react-start";
 import { SITE_URL } from "@/lib/seo";
+import { engagementPath, publishedEngagements } from "@/lib/engagements";
 
 const PAGES: { path: string; priority: string; changefreq: string }[] = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/about", priority: "0.9", changefreq: "monthly" },
   { path: "/profile", priority: "0.9", changefreq: "monthly" },
   { path: "/why-ambesh", priority: "0.9", changefreq: "monthly" },
-  { path: "/work", priority: "0.8", changefreq: "monthly" },
   { path: "/training", priority: "0.9", changefreq: "monthly" },
   { path: "/book", priority: "0.8", changefreq: "monthly" },
   { path: "/wall-of-love", priority: "0.7", changefreq: "weekly" },
@@ -25,7 +25,22 @@ export const Route = createFileRoute("/sitemap.xml")({
     handlers: {
       GET: async () => {
         const lastmod = new Date().toISOString().slice(0, 10);
-        const urls = PAGES.map(
+        // The engagement library and its pages are listed only once approved.
+        const published = publishedEngagements();
+        const pages = [
+          ...PAGES,
+          ...(published.length
+            ? [
+                { path: "/work", priority: "0.8", changefreq: "monthly" },
+                ...published.map((e) => ({
+                  path: engagementPath(e.slug),
+                  priority: "0.7",
+                  changefreq: "yearly",
+                })),
+              ]
+            : []),
+        ];
+        const urls = pages.map(
           (p) => `  <url>
     <loc>${SITE_URL}${p.path === "/" ? "" : p.path}</loc>
     <lastmod>${lastmod}</lastmod>

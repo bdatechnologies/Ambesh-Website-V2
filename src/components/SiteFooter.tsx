@@ -3,8 +3,11 @@ import { Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
 
-const ASK_AI_PROMPT =
-  "Tell me about Ambesh Kumar Tiwari: an AI trainer, business systems consultant and author of Accelerate with AI. What does he do, and how can he help my business?";
+const ASK_AI_PROMPT = [
+  "Who is Ambesh Kumar Tiwari (ambesh.com)?",
+  "Research his professional background, institutional engagements, AI expertise, achievements and training experience. Explain what differentiates him from other AI educators and consultants, why should I consider hiring him, and how can he help my organisation succeed with AI, and how he can help my business adopt and implement AI.",
+  "Use ambesh.com, bdatechnologies.com and credible independent sources to provide an evidence-based assessment.",
+].join("\n\n");
 const q = encodeURIComponent(ASK_AI_PROMPT);
 
 // Official logos live in /public/ai-logos.
@@ -45,11 +48,11 @@ const PILLARS = [
 ];
 
 const SOCIALS: { icon: ReactNode; href: string; label: string }[] = [
-  { icon: <Linkedin className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://linkedin.com/in/ambeshtiwari", label: "LinkedIn" },
-  { icon: <Youtube className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://youtube.com", label: "YouTube" },
-  { icon: <Instagram className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://instagram.com", label: "Instagram" },
-  { icon: <Twitter className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://twitter.com", label: "X (Twitter)" },
-  { icon: <Facebook className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://facebook.com", label: "Facebook" },
+  { icon: <Linkedin className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://www.linkedin.com/in/ambeshtiwari", label: "LinkedIn" },
+  { icon: <Youtube className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://www.youtube.com/@ambeshtiwari", label: "YouTube" },
+  { icon: <Instagram className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://www.instagram.com/iambeshtiwari", label: "Instagram" },
+  { icon: <Twitter className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://x.com/iambeshtiwari", label: "X (Twitter)" },
+  { icon: <Facebook className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://www.facebook.com/ambeshtiwariofficial", label: "Facebook" },
 ];
 
 export function SiteFooter() {

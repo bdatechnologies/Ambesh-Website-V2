@@ -264,10 +264,10 @@ function HomePage() {
                 <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
                   <StrategyCallButton size="lg" label="Work With Me" className="w-full justify-center sm:w-auto" />
                   <Link
-                    to="/work"
+                    to="/ventures"
                     className="group hidden h-14 w-full items-center justify-center gap-2 rounded-full border border-rule px-8 sm:inline-flex sm:w-auto text-base font-semibold text-ink transition-all duration-300 hover:border-accent dark:text-white"
                   >
-                    Explore My Work
+                    Explore My Ventures
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </div>
@@ -476,8 +476,8 @@ function HomePage() {
                 eyebrow: cms.howIHelp?.card1_eyebrow || "AI Solutions & Automation",
                 desc: cms.howIHelp?.card1_desc || "I build AI products and intelligent systems that simplify work and unlock new possibilities for businesses.",
                 image: "/service-os.webp",
-                href: "/work",
-                cta: "Explore My Work",
+                href: "/ventures",
+                cta: "Explore My Ventures",
               },
               {
                 num: "02",
@@ -652,7 +652,7 @@ function HomePage() {
           <div className="grid gap-6 md:grid-cols-3">
             {[
               {
-                n: "Business transformation",
+                n: "AI transformation",
                 title: cms.ventures?.v1_title || "BDA Technologies",
                 eyebrow: cms.ventures?.v1_eyebrow || "Business systems & automation",
                 color: "to-cyan-500/15",
@@ -754,39 +754,39 @@ function HomePage() {
             cards={[
               {
                 title: "Landmark Group, Dubai",
-                desc: "Practical AI & automation training for retail operations teams.",
+                desc: "Hands-on AI and n8n automation workshop for non-technical teams.",
                 image: "/training/landmark-group-dubai.webp",
-                href: "/work",
+                href: "/work/landmark-group-ai-training",
               },
               {
-                title: "TATA Digital",
-                desc: "AI consulting & training program for cross-functional digital teams.",
+                title: "Tata Digital",
+                desc: "Team contribution: AI modules, assignments, capstone and learner support.",
                 image: "/service-transformation.webp",
-                href: "/work",
+                href: "/work/tata-digital-ai-curriculum",
               },
               {
                 title: "NICASA of NIRC of ICAI",
                 desc: "AI training for finance professionals across ICAI chapters.",
                 image: "/training/icai-nirc-new-delhi.webp",
-                href: "/work",
+                href: "/training",
               },
               {
                 title: "Ministry of Finance, Tanzania",
                 desc: "AI awareness & practical use program for government officials.",
                 image: "/training/ministry-of-finance-tanzania.webp",
-                href: "/work",
+                href: "/work/ministry-of-finance-tanzania-ai-training",
               },
               {
                 title: "Future Engagements",
                 desc: "New case studies and training programs are added regularly.",
                 image: "/service-os.webp",
-                href: "/work",
+                href: "/training",
               },
               {
                 title: "Recent Workshops",
                 desc: "Fresh AI workshops and consulting across emerging industries.",
                 image: "/service-ai-training.webp",
-                href: "/work",
+                href: "/training",
               },
             ]}
           />
