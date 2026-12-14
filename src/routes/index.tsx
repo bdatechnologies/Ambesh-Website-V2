@@ -293,12 +293,6 @@ function HomePage() {
                     />
                     <div className="absolute -top-16 left-1/2 h-56 w-56 -translate-x-1/2 rounded-full bg-white/25 blur-3xl" />
                   </div>
-                  {/* Slow dashed orbit behind the head */}
-                  <div
-                    className="absolute left-1/2 top-[4%] aspect-square w-[92%] -translate-x-1/2 rounded-full border border-dashed animate-[spin_80s_linear_infinite]"
-                    style={{ borderColor: "color-mix(in oklab, var(--accent) 45%, transparent)" }}
-                    aria-hidden
-                  />
                   {/* AI tools orbiting the head */}
                   {HERO_AI_LOGOS.map((l) => (
                     <div
@@ -331,7 +325,7 @@ function HomePage() {
                   </div>
                 </div>
                 {/* Floating circle 1: Dynamic badge 1 */}
-                <div className="animate-float-1 absolute top-[22%] left-0 lg:-left-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-white/95 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
+                <div className="animate-float-1 absolute top-[32%] left-0 lg:-left-12 z-20 w-[70px] h-[70px] md:w-[96px] md:h-[96px] rounded-full bg-white/95 backdrop-blur-md border border-rule shadow-lift hover:scale-105 hover:border-accent transition-all duration-300 flex flex-col items-center justify-center p-1 text-center">
                   <span className="font-display text-[12px] md:text-lg font-extrabold text-gradient-brand animate-gradient hero-stat-solid-white">
                     {badge1Num}
                   </span>
