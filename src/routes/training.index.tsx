@@ -232,12 +232,23 @@ function TrainingPage() {
                   <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                 </span>
               </Link>
-              <a
+{cms.cta.profile_pdf ? (
+                <a
+                  href={cms.cta.profile_pdf}
+                  download
+                  className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-ink/15 bg-canvas/80 px-2 min-[360px]:px-4 md:px-6 text-[9.5px] min-[340px]:text-[10px] min-[360px]:text-[11px] min-[390px]:text-xs sm:text-sm md:text-[15px] font-semibold text-ink backdrop-blur transition-all hover:border-ink/40 hover:bg-canvas whitespace-nowrap w-full sm:w-auto"
+                >
+                  {cms.cta.profile_btn_text}
+                  <ArrowDown className="h-3.5 w-3.5 shrink-0" />
+                </a>
+              ) : (
+                            <a
                 href="#formats"
                 className="inline-flex h-12 items-center justify-center rounded-full border border-ink/15 bg-canvas/80 px-2 min-[360px]:px-4 md:px-6 text-[9.5px] min-[340px]:text-[10px] min-[360px]:text-[11px] min-[390px]:text-xs sm:text-sm md:text-[15px] font-semibold text-ink backdrop-blur transition-all hover:border-ink/40 hover:bg-canvas whitespace-nowrap w-full sm:w-auto"
               >
                 {cms.hero.secondary_btn_text}
               </a>
+              )}
             </div>
           </Reveal>
           <div className="mt-14 grid gap-6 grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4">

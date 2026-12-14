@@ -250,6 +250,16 @@ describe("engagement library", () => {
     }
   });
 
+  it("offers the trainer profile download and shows approved testimonials", async () => {
+    const html = await (await get("/training", BROWSER_ACCEPT)).text();
+    assert.ok(html.includes('href="/ambesh-ai-trainer-profile.pdf"'), "download link");
+    const pdf = await get("/ambesh-ai-trainer-profile.pdf");
+    assert.equal(pdf.status, 200);
+    assert.match(pdf.headers.get("content-type") || "", /application\/pdf/);
+    assert.ok(html.includes("Voices from the Training Room"), "testimonials section");
+    assert.ok(!html.includes("Insert an authentic"), "no placeholder copy");
+  });
+
   it("returns 404 for an unknown engagement", async () => {
     const res = await get("/training/not-a-real-engagement", BROWSER_ACCEPT);
     assert.equal(res.status, 404);

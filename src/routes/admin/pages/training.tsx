@@ -172,7 +172,7 @@ const EXACT_DEFAULT_TRAINING_CONTENT = {
       "Let's equip your people with the knowledge, skills and confidence to embrace the opportunities of AI.",
     btn_text: "Request a Training Proposal",
     profile_btn_text: "Download Trainer Profile",
-    profile_pdf: "",
+    profile_pdf: "/ambesh-ai-trainer-profile.pdf",
   },
 };
 
