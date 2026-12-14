@@ -292,17 +292,9 @@
   }
 
   body {
-    background-color: oklch(0.99 0.002 260);
-    background-image:
-      radial-gradient(circle at 50% 45%, oklch(0.62 0.17 158 / 0.18), rgba(0, 0, 0, 0) 34%),
-      linear-gradient(
-        135deg,
-        oklch(0.62 0.17 158 / 0.18),
-        rgba(0, 0, 0, 0) 32%,
-        oklch(0.58 0.15 220 / 0.18) 66%,
-        oklch(0.66 0.18 45 / 0.14)
-      );
-    background-attachment: scroll;
+    /* Clean white page; colour lives in the tinted hero panel (.hero-tint). */
+    background-color: #ffffff;
+    background-image: none;
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 17px;
@@ -312,12 +304,6 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  /* fixed attachment only on true desktop (pointer + large screen) — avoids scroll lag on mobile */
-  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
-    body {
-      background-attachment: fixed;
-    }
-  }
 
   h1,
   h2,
@@ -2545,7 +2531,7 @@ html.lenis body {
   /* Simplify body background on mobile — no heavy radial gradient */
   body {
     background-image: none !important;
-    background-color: oklch(0.99 0.002 260) !important;
+    background-color: #ffffff !important;
   }
 
   .dark body {
@@ -3206,4 +3192,28 @@ html.lenis body {
 }
 @media (prefers-reduced-motion: reduce) {
   .flow-dot { animation: none; left: 50%; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Tinted hero panel: pale blue-grey wash, faint blue grid, soft glow and a
+   curved bottom edge. Sits on the white page so each page opens with colour
+   and the rest stays clean. Light mode only; dark mode keeps its own tones.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html:not(.dark) main section.hero-tint {
+  background-color: #f5f7fc !important;
+  background-image:
+    radial-gradient(620px 620px at 12% 18%, rgba(47, 84, 235, 0.14), rgba(47, 84, 235, 0) 70%),
+    radial-gradient(560px 560px at 92% 70%, rgba(47, 84, 235, 0.1), rgba(47, 84, 235, 0) 70%),
+    linear-gradient(rgba(47, 84, 235, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 84, 235, 0.06) 1px, transparent 1px) !important;
+  background-size: auto, auto, 56px 56px, 56px 56px !important;
+  border-bottom-left-radius: 48px;
+  border-bottom-right-radius: 48px;
+}
+
+@media (max-width: 767px) {
+  html:not(.dark) main section.hero-tint {
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+  }
 }

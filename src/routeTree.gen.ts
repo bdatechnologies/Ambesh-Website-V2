@@ -18,6 +18,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as PodcastRouteImport } from './routes/podcast'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RefundRouteImport } from './routes/refund'
 import { Route as ResultsRouteImport } from './routes/results'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
@@ -25,6 +26,7 @@ import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TrainingRouteImport } from './routes/training'
 import { Route as VenturesRouteImport } from './routes/ventures'
 import { Route as WallOfLoveRouteImport } from './routes/wall-of-love'
+import { Route as WhyAmbeshRouteImport } from './routes/why-ambesh'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
@@ -84,6 +86,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RefundRoute = RefundRouteImport.update({
   id: '/refund',
   path: '/refund',
@@ -117,6 +124,11 @@ const VenturesRoute = VenturesRouteImport.update({
 const WallOfLoveRoute = WallOfLoveRouteImport.update({
   id: '/wall-of-love',
   path: '/wall-of-love',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhyAmbeshRoute = WhyAmbeshRouteImport.update({
+  id: '/why-ambesh',
+  path: '/why-ambesh',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkRoute = WorkRouteImport.update({
@@ -195,6 +207,7 @@ export interface FileRoutesByFullPath {
   '/insights': typeof InsightsRoute
   '/podcast': typeof PodcastRoute
   '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
   '/refund': typeof RefundRoute
   '/results': typeof ResultsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -202,6 +215,7 @@ export interface FileRoutesByFullPath {
   '/training': typeof TrainingRoute
   '/ventures': typeof VenturesRoute
   '/wall-of-love': typeof WallOfLoveRoute
+  '/why-ambesh': typeof WhyAmbeshRoute
   '/work': typeof WorkRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/': typeof AdminIndexRoute
@@ -225,6 +239,7 @@ export interface FileRoutesByTo {
   '/insights': typeof InsightsRoute
   '/podcast': typeof PodcastRoute
   '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
   '/refund': typeof RefundRoute
   '/results': typeof ResultsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -232,6 +247,7 @@ export interface FileRoutesByTo {
   '/training': typeof TrainingRoute
   '/ventures': typeof VenturesRoute
   '/wall-of-love': typeof WallOfLoveRoute
+  '/why-ambesh': typeof WhyAmbeshRoute
   '/work': typeof WorkRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin': typeof AdminIndexRoute
@@ -257,6 +273,7 @@ export interface FileRoutesById {
   '/insights': typeof InsightsRoute
   '/podcast': typeof PodcastRoute
   '/privacy': typeof PrivacyRoute
+  '/profile': typeof ProfileRoute
   '/refund': typeof RefundRoute
   '/results': typeof ResultsRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
@@ -264,6 +281,7 @@ export interface FileRoutesById {
   '/training': typeof TrainingRoute
   '/ventures': typeof VenturesRoute
   '/wall-of-love': typeof WallOfLoveRoute
+  '/why-ambesh': typeof WhyAmbeshRoute
   '/work': typeof WorkRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/': typeof AdminIndexRoute
@@ -290,6 +308,7 @@ export interface FileRouteTypes {
     | '/insights'
     | '/podcast'
     | '/privacy'
+    | '/profile'
     | '/refund'
     | '/results'
     | '/sitemap.xml'
@@ -297,6 +316,7 @@ export interface FileRouteTypes {
     | '/training'
     | '/ventures'
     | '/wall-of-love'
+    | '/why-ambesh'
     | '/work'
     | '/admin/login'
     | '/admin/'
@@ -320,6 +340,7 @@ export interface FileRouteTypes {
     | '/insights'
     | '/podcast'
     | '/privacy'
+    | '/profile'
     | '/refund'
     | '/results'
     | '/sitemap.xml'
@@ -327,6 +348,7 @@ export interface FileRouteTypes {
     | '/training'
     | '/ventures'
     | '/wall-of-love'
+    | '/why-ambesh'
     | '/work'
     | '/admin/login'
     | '/admin'
@@ -351,6 +373,7 @@ export interface FileRouteTypes {
     | '/insights'
     | '/podcast'
     | '/privacy'
+    | '/profile'
     | '/refund'
     | '/results'
     | '/sitemap.xml'
@@ -358,6 +381,7 @@ export interface FileRouteTypes {
     | '/training'
     | '/ventures'
     | '/wall-of-love'
+    | '/why-ambesh'
     | '/work'
     | '/admin/login'
     | '/admin/'
@@ -383,6 +407,7 @@ export interface RootRouteChildren {
   InsightsRoute: typeof InsightsRoute
   PodcastRoute: typeof PodcastRoute
   PrivacyRoute: typeof PrivacyRoute
+  ProfileRoute: typeof ProfileRoute
   RefundRoute: typeof RefundRoute
   ResultsRoute: typeof ResultsRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
@@ -390,6 +415,7 @@ export interface RootRouteChildren {
   TrainingRoute: typeof TrainingRoute
   VenturesRoute: typeof VenturesRoute
   WallOfLoveRoute: typeof WallOfLoveRoute
+  WhyAmbeshRoute: typeof WhyAmbeshRoute
   WorkRoute: typeof WorkRoute
 }
 
@@ -458,6 +484,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/refund': {
       id: '/refund'
       path: '/refund'
@@ -505,6 +538,13 @@ declare module '@tanstack/react-router' {
       path: '/wall-of-love'
       fullPath: '/wall-of-love'
       preLoaderRoute: typeof WallOfLoveRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/why-ambesh': {
+      id: '/why-ambesh'
+      path: '/why-ambesh'
+      fullPath: '/why-ambesh'
+      preLoaderRoute: typeof WhyAmbeshRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work': {
@@ -645,6 +685,7 @@ const rootRouteChildren: RootRouteChildren = {
   InsightsRoute: InsightsRoute,
   PodcastRoute: PodcastRoute,
   PrivacyRoute: PrivacyRoute,
+  ProfileRoute: ProfileRoute,
   RefundRoute: RefundRoute,
   ResultsRoute: ResultsRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
@@ -652,6 +693,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrainingRoute: TrainingRoute,
   VenturesRoute: VenturesRoute,
   WallOfLoveRoute: WallOfLoveRoute,
+  WhyAmbeshRoute: WhyAmbeshRoute,
   WorkRoute: WorkRoute,
 }
 export const routeTree = rootRouteImport

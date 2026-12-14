@@ -71,75 +71,61 @@ export function jsonLd(data: Record<string, unknown> | Array<Record<string, unkn
 
 /* ============== Reusable schema fragments ============== */
 
-export const personSchema = {
-  "@context": "https://schema.org",
+/**
+ * One stable identity graph for the whole site. Every page that mentions
+ * Ambesh or BDA Technologies should reference these @ids instead of
+ * re-describing them, so search engines and AI systems resolve one entity.
+ *
+ * Only facts that are visible on the site and confirmed belong here.
+ * Unverified numbers, degrees and social profile URLs are deliberately left
+ * out until the owner confirms them.
+ */
+export const PERSON_ID = `${SITE_URL}/#person`;
+export const BDA_ID = `${SITE_URL}/#bda`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
+export const personEntity = {
   "@type": "Person",
+  "@id": PERSON_ID,
   name: "Ambesh Kumar Tiwari",
-  alternateName: "Ambesh",
-  url: SITE_URL,
-  image: DEFAULT_OG_IMAGE,
-  jobTitle: "Business Operating Systems Consultant, AI Trainer, Author",
+  alternateName: "Ambesh Tiwari",
+  url: `${SITE_URL}/`,
+  jobTitle: "AI Educator, Entrepreneur and Author",
   description:
-    "Ambesh Kumar Tiwari is a Business Operating Systems consultant, AI trainer, author and founder of BDA Technologies. He has trained 5,000+ professionals across 50+ organisations in 11 industries.",
-  worksFor: {
-    "@type": "Organization",
-    name: "BDA Technologies",
-    url: "https://bdatechnologies.com",
-  },
-  alumniOf: [
-    { "@type": "CollegeOrUniversity", name: "Symbiosis Institute, Pune" },
-    { "@type": "CollegeOrUniversity", name: "BPUT, Odisha" },
-    { "@type": "CollegeOrUniversity", name: "University of London" },
-  ],
-  knowsAbout: [
-    "Business Operating Systems",
-    "SOPs and Workflows",
-    "Founder-led business scaling",
-    "Artificial Intelligence",
-    "AI Training",
-    "AI Automation",
-    "Corporate Training",
-  ],
+    "AI educator, entrepreneur, author of Accelerate with AI and founder of BDA Technologies.",
+  worksFor: { "@id": BDA_ID },
   nationality: { "@type": "Country", name: "India" },
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Delhi",
-    addressCountry: "IN",
-  },
-  sameAs: [
-    "https://linkedin.com/in/ambeshtiwari",
-    "https://youtube.com/@ambeshtiwari",
-    "https://twitter.com/ambeshtiwari",
-    "https://instagram.com/ambeshtiwari",
-    "https://bdatechnologies.com",
-    "https://acceleratewithai.in",
+  knowsAbout: [
+    "Artificial intelligence education",
+    "Generative AI",
+    "AI adoption",
+    "Workflow automation",
+    "AI-powered product development",
   ],
 };
 
-export const organizationSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
+export const bdaEntity = {
+  "@type": "Organization",
+  "@id": BDA_ID,
+  name: "BDA Technologies",
+  url: "https://bdatechnologies.com/",
+  founder: { "@id": PERSON_ID },
+  foundingDate: "2017",
+};
+
+export const websiteEntity = {
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  url: `${SITE_URL}/`,
   name: "Ambesh Kumar Tiwari",
-  legalName: "BDA Technologies Pvt. Ltd.",
-  url: SITE_URL,
-  logo: `${SITE_URL}/favicon-512.png`,
-  founder: { "@type": "Person", name: "Ambesh Kumar Tiwari" },
-  foundingLocation: { "@type": "Place", name: "Delhi, India" },
-  areaServed: ["IN", "AE", "TZ"],
-  email: "hello@ambesh.com",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Delhi",
-    addressCountry: "IN",
-  },
-  description:
-    "Ambesh Kumar Tiwari helps founder-led businesses build clear SOPs, workflows, reporting systems and AI-enabled execution. Consulting and training led by Ambesh, with implementation support from BDA Technologies.",
-  sameAs: [
-    "https://ambesh.in",
-    "https://ambeshtiwari.com",
-    "https://acceleratewithai.in",
-    "https://bdatechnologies.com",
-  ],
+  inLanguage: "en-IN",
+  publisher: { "@id": PERSON_ID },
+};
+
+/** Site-wide JSON-LD graph, emitted once from the root route. */
+export const siteGraph = {
+  "@context": "https://schema.org",
+  "@graph": [personEntity, bdaEntity, websiteEntity],
 };
 
 export function breadcrumbSchema(items: { name: string; path: string }[]) {

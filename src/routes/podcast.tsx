@@ -136,7 +136,7 @@ function PodcastPage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative isolate overflow-hidden premium-canvas bg-premium-side-gradient">
+      <section className="hero-tint relative isolate overflow-hidden premium-canvas bg-premium-side-gradient">
         <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
@@ -390,7 +390,7 @@ function PodcastPage() {
       </section>
 
       {/* BE MY GUEST (dark band with a white card, like the Ventures call-to-action) */}
-      <section className="relative isolate overflow-hidden bg-[oklch(0.18_0.04_260)] py-16 md:py-24">
+      <section className="relative isolate overflow-hidden bg-[oklch(0.18_0.04_260)] py-16 md:py-28 lg:py-36">
         <div className="dark pointer-events-none absolute inset-0" aria-hidden>
           <GridVignetteBackground
             className="opacity-50"

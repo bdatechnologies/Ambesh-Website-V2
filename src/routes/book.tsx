@@ -5,7 +5,7 @@ import { Reveal } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
 import { Book3D } from "@/components/Book3D";
 import { BookMockup } from "@/components/BookMockup";
-import { buildMeta, jsonLd, breadcrumbSchema, SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo";
+import { buildMeta, jsonLd, breadcrumbSchema, SITE_URL, DEFAULT_OG_IMAGE, PERSON_ID } from "@/lib/seo";
 import { submitLeadToGHL } from "@/lib/ghl";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { usePageContent } from "@/hooks/use-page-content";
@@ -35,7 +35,7 @@ export const Route = createFileRoute("/book")({
           "@type": "Book",
           name: "Accelerate with AI",
           alternateName: "Accelerate with AI: A Simple Book for a Complicated World",
-          author: { "@type": "Person", name: "Ambesh Kumar Tiwari", url: SITE_URL },
+          author: { "@id": PERSON_ID },
           inLanguage: "en",
           datePublished: "2023-11-12",
           bookFormat: ["https://schema.org/EBook", "https://schema.org/Paperback"],
@@ -182,7 +182,7 @@ function BookPage() {
   return (
     <div className="book-page">
       {/* HERO */}
-      <section className="premium-canvas bg-premium-side-gradient relative isolate overflow-hidden">
+      <section className="hero-tint premium-canvas bg-premium-side-gradient relative isolate overflow-hidden">
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
           x={50}

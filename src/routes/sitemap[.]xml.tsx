@@ -5,6 +5,9 @@ import { SITE_URL } from "@/lib/seo";
 const PAGES: { path: string; priority: string; changefreq: string }[] = [
   { path: "/", priority: "1.0", changefreq: "weekly" },
   { path: "/about", priority: "0.9", changefreq: "monthly" },
+  { path: "/profile", priority: "0.9", changefreq: "monthly" },
+  { path: "/why-ambesh", priority: "0.9", changefreq: "monthly" },
+  { path: "/work", priority: "0.8", changefreq: "monthly" },
   { path: "/training", priority: "0.9", changefreq: "monthly" },
   { path: "/book", priority: "0.8", changefreq: "monthly" },
   { path: "/wall-of-love", priority: "0.7", changefreq: "weekly" },

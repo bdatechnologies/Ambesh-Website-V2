@@ -244,7 +244,7 @@ export const SPOTLIGHT_TESTIMONIAL: Testimonial = {
   context: "On my book, Accelerate with AI",
   // Separate excerpts with a blank line; each one is shown in its own quotes.
   quote:
-    "Tiwari displays a remarkable grasp both of the potential of artificial intelligence and of the challenges facing business leaders...\n\nI heartily recommend Accelerate with AI to current and future executives...",
+    "Ambesh displays a remarkable grasp both of the potential of artificial intelligence and of the challenges facing business leaders...\n\nI heartily recommend Accelerate with AI to current and future executives...",
   name: "William Koehler, Ph.D.",
   role: "Dean, Sloane School of Business & Communication",
   company: "Regis College, Massachusetts, USA",

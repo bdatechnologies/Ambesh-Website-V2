@@ -1,43 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import {
-  BookOpen,
-  Facebook,
-  Heart,
-  Instagram,
-  Layers,
-  Linkedin,
-  Mail,
-  User,
-  Youtube,
-} from "lucide-react";
+import { Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
-import { CorePillarsStrip } from "@/components/CorePillars";
 
 const ASK_AI_PROMPT =
   "Tell me about Ambesh Kumar Tiwari: an AI trainer, business systems consultant and author of Accelerate with AI. What does he do, and how can he help my business?";
 const q = encodeURIComponent(ASK_AI_PROMPT);
-
-// Same size, shape and style for the social icons and the AI logos.
-const chipClass =
-  "flex h-12 w-12 items-center justify-center rounded-full border border-rule bg-white/60 text-ink-soft shadow-soft transition-all hover:-translate-y-0.5 hover:border-accent hover:text-ink dark:bg-white/5";
-
-const iconProps = {
-  viewBox: "0 0 24 24",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.6,
-  strokeLinecap: "round" as const,
-  strokeLinejoin: "round" as const,
-  className: "h-5 w-5",
-  "aria-hidden": true,
-};
-
-const XIcon = () => (
-  <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden>
-    <path d="M18.2 2.2h3.3l-7.2 8.3 8.5 11.3h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.8L1.2 2.2H8l4.7 6.2 5.5-6.2Zm-1.2 17.6h1.8L7.1 4.1H5.1L17 19.8Z" />
-  </svg>
-);
 
 // Official logos live in /public/ai-logos.
 const ASK_AI: { name: string; href: string; icon: ReactNode }[] = [
@@ -49,7 +17,11 @@ const ASK_AI: { name: string; href: string; icon: ReactNode }[] = [
   {
     name: "Perplexity",
     href: `https://www.perplexity.ai/search?q=${q}`,
-    icon: <img src="/ai-logos/perplexity.svg" alt="" loading="lazy" className="h-full w-full object-contain" />,
+    icon: (
+      <span className="flex h-full w-full items-center justify-center rounded-full bg-black p-[3px]">
+        <img src="/ai-logos/perplexity.svg" alt="" loading="lazy" className="h-full w-full object-contain brightness-0 invert" />
+      </span>
+    ),
   },
   {
     name: "Claude",
@@ -59,138 +31,122 @@ const ASK_AI: { name: string; href: string; icon: ReactNode }[] = [
   {
     name: "Gemini",
     href: "https://gemini.google.com/app",
-    icon: <img src="/ai-logos/gemini.svg" alt="" loading="lazy" className="h-full w-full object-contain" />,
+    icon: <img src="/logos/ai/gemini.svg" alt="" loading="lazy" className="h-full w-full object-contain" />,
   },
 ];
 
+const PILLARS = [
+  { letter: "A", title: "AI" },
+  { letter: "M", title: "Marketing" },
+  { letter: "B", title: "Branding" },
+  { letter: "E", title: "Entrepreneurship" },
+  { letter: "S", title: "Systems" },
+  { letter: "H", title: "Human Potential" },
+];
+
+const SOCIALS: { icon: ReactNode; href: string; label: string }[] = [
+  { icon: <Linkedin className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://linkedin.com/in/ambeshtiwari", label: "LinkedIn" },
+  { icon: <Youtube className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://youtube.com", label: "YouTube" },
+  { icon: <Instagram className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://instagram.com", label: "Instagram" },
+  { icon: <Twitter className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://twitter.com", label: "X (Twitter)" },
+  { icon: <Facebook className="h-[18px] w-[18px]" strokeWidth={1.6} />, href: "https://facebook.com", label: "Facebook" },
+];
+
 export function SiteFooter() {
-  const socials: { icon: ReactNode; href: string; label: string }[] = [
-    { icon: <Linkedin className="h-5 w-5" />, href: "https://linkedin.com/in/ambeshtiwari", label: "LinkedIn" },
-    { icon: <Youtube className="h-5 w-5" />, href: "https://youtube.com", label: "YouTube" },
-    { icon: <Instagram className="h-5 w-5" />, href: "https://instagram.com", label: "Instagram" },
-    { icon: <XIcon />, href: "https://twitter.com", label: "X" },
-    { icon: <Facebook className="h-5 w-5" />, href: "https://facebook.com", label: "Facebook" },
-  ];
-
-  const itemClass =
-    "flex items-center justify-center gap-3 px-4 py-4 text-sm font-medium text-ink-soft transition-colors hover:text-ink md:px-6";
-
   return (
-    <footer className="site-footer">
+    <footer className="site-footer relative border-t border-rule">
+      {/* Fine accent hairline along the top edge */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent"
+      />
       <Reveal>
-        <div className="container-edit relative pb-10 pt-10 md:pt-14">
-          {/* Brand + Ask AI */}
-          <div className="grid gap-10 md:grid-cols-2 md:gap-0">
-            <div className="flex flex-col md:border-r md:border-rule md:pr-12 md:pt-[42px]">
-              <div className="flex h-10 items-center gap-3">
-                <img
-                  src="/atlogo-blue.webp"
-                  alt="Ambesh Kumar Tiwari logo"
-                  className="h-10 w-10 shrink-0 rounded-lg object-contain"
-                />
-                <span className="whitespace-nowrap font-display text-xl font-extrabold leading-10 tracking-tight text-ink sm:text-2xl md:text-[1.7rem]">
+        <div className="container-edit pb-10 pt-14 md:pt-20">
+          <div className="relative">
+
+            {/* Brand + Ask AI corner */}
+            <div className="relative flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+              <div>
+                <p className="font-display text-3xl font-extrabold tracking-tight text-ink md:text-4xl">
                   Ambesh Kumar Tiwari
-                </span>
+                </p>
+                <p className="mt-3 font-serif text-lg italic text-ink-soft md:text-xl">
+                  Helping businesses scale in the age of AI.
+                </p>
+                <ul className="mt-6 flex items-center gap-2">
+                  {SOCIALS.map(({ icon, href, label }) => (
+                    <li key={label}>
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={label}
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-rule text-ink-soft transition-all hover:-translate-y-0.5 hover:border-accent hover:text-accent"
+                      >
+                        {icon}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="mt-4 max-w-md text-[15px] leading-[1.65] text-ink-soft">
-                I help businesses and professionals understand, adopt and apply AI to work smarter
-                and grow faster.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3 md:mb-6 md:mt-auto md:pt-6">
-                {socials.map(({ icon, href, label }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={label}
-                    className={chipClass}
-                  >
-                    {icon}
-                  </a>
-                ))}
+
+              <div className="flex flex-col items-start md:items-center">
+                <p className="font-mono text-[0.65rem] font-bold uppercase tracking-[0.22em] text-ink-muted">
+                  Ask AI about me
+                </p>
+                <ul className="mt-3 inline-flex items-center gap-1 rounded-full border border-rule bg-white/70 p-1 dark:bg-white/5">
+                  {ASK_AI.map((ai) => (
+                    <li key={ai.name}>
+                      <a
+                        href={ai.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Ask ${ai.name} about Ambesh Kumar Tiwari`}
+                        title={`Ask ${ai.name}`}
+                        className="flex h-9 w-9 items-center justify-center rounded-full transition-all hover:bg-ink/5 hover:scale-110"
+                      >
+                        <span className="block h-5 w-5">{ai.icon}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
-            <div className="flex flex-col md:pl-12">
-              <span className="eyebrow eyebrow-indigo self-start">Ask AI</span>
-              <h2 className="mt-3 h-10 whitespace-nowrap font-display text-xl font-extrabold leading-10 tracking-tight text-ink sm:text-2xl md:text-[1.7rem]">
-                Ask AI about <span className="font-serif italic text-accent">Ambesh</span>
-              </h2>
-              <p className="mt-4 text-[15px] leading-[1.65] text-ink-soft">
-                Get instant answers about my work, book, ventures and how I can help you with AI.
-              </p>
-              <ul className="mt-6 grid grid-cols-4 gap-3 md:mt-auto md:pt-6">
-                {ASK_AI.map((ai) => (
-                  <li key={ai.name}>
-                    <a
-                      href={ai.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Ask ${ai.name} about Ambesh Kumar Tiwari`}
-                      className="flex h-full flex-col items-center justify-center gap-2 rounded-2xl border border-rule bg-white/60 px-2 py-4 text-sm font-semibold text-ink shadow-soft transition-all hover:-translate-y-0.5 hover:border-accent dark:bg-white/5"
-                    >
-                      <span className="block h-8 w-8">{ai.icon}</span>
-                      {ai.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Quick links */}
-          <nav
-            aria-label="Footer"
-            className="mt-10 border-y border-rule md:mt-12"
-          >
-            <ul className="grid grid-cols-2 sm:grid-cols-3 md:flex md:items-center md:justify-between md:divide-x md:divide-rule">
-              <li className="md:flex-1">
-                <Link to="/about" className={itemClass}>
-                  <User className="h-5 w-5" /> About Me
-                </Link>
-              </li>
-              <li className="md:flex-1">
-                <Link to="/book" className={itemClass}>
-                  <BookOpen className="h-5 w-5" /> My Book
-                </Link>
-              </li>
-              <li className="md:flex-1">
-                <Link to="/ventures" className={itemClass}>
-                  <Layers className="h-5 w-5" /> My Ventures
-                </Link>
-              </li>
-              <li className="md:flex-1">
-                <Link to="/wall-of-love" className={itemClass}>
-                  <Heart className="h-5 w-5" /> Wall of Love
-                </Link>
-              </li>
-              <li className="col-span-2 sm:col-span-1 md:flex-1">
-                <Link to="/contact" className={itemClass}>
-                  <Mail className="h-5 w-5" /> Contact
-                </Link>
-              </li>
+            {/* Core pillars */}
+            <ul
+              aria-label="Core pillars"
+              className="relative mt-10 grid grid-cols-3 gap-y-8 border-y border-rule py-10 md:mt-12 md:grid-cols-6"
+            >
+              {PILLARS.map((p) => (
+                <li key={p.letter} className="flex min-w-0 flex-col items-center px-1 text-center sm:px-2">
+                  <span className="text-gradient-brand font-serif text-5xl font-semibold italic leading-none" aria-hidden>
+                    {p.letter}
+                  </span>
+                  <span className="mt-3 font-mono text-[0.55rem] font-bold uppercase tracking-[0.08em] text-ink-muted sm:text-[0.62rem] sm:tracking-[0.18em]">
+                    {p.title}
+                  </span>
+                </li>
+              ))}
             </ul>
-          </nav>
 
-          <div className="mt-10">
-            <CorePillarsStrip />
-          </div>
-
-          {/* Bottom legal */}
-          <div className="mt-10 flex flex-col gap-4 border-t border-rule pt-6 text-sm text-ink-muted md:flex-row md:items-center md:justify-between">
-            <p className="text-center md:text-left">
-              © {new Date().getFullYear()} Ambesh Kumar Tiwari. All rights reserved.
-            </p>
-            <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 md:justify-end">
-              <Link to="/privacy" className="transition-colors hover:text-ink">
-                Privacy Policy
-              </Link>
-              <span aria-hidden>·</span>
-              <Link to="/terms" className="transition-colors hover:text-ink">
-                Terms of Use
-              </Link>
-            </nav>
+            {/* Bottom legal */}
+            <div className="relative mt-6 flex flex-col items-center gap-3 text-sm text-ink-muted sm:flex-row sm:justify-between">
+              <p>© {new Date().getFullYear()} Ambesh Kumar Tiwari</p>
+              <p>
+                <Link to="/profile" className="transition-colors hover:text-ink">
+                  Profile
+                </Link>
+                <span aria-hidden> · </span>
+                <Link to="/privacy" className="transition-colors hover:text-ink">
+                  Privacy
+                </Link>
+                <span aria-hidden> · </span>
+                <Link to="/terms" className="transition-colors hover:text-ink">
+                  Terms
+                </Link>
+              </p>
+            </div>
           </div>
         </div>
       </Reveal>

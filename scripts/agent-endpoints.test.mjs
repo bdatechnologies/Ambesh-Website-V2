@@ -9,6 +9,16 @@ const BROWSER_ACCEPT = "text/html,application/xhtml+xml,application/xml;q=0.9,*/
 const get = (path, accept, method = "GET") =>
   fetch(BASE + path, { method, headers: accept ? { Accept: accept } : {}, redirect: "manual" });
 
+// Links in llms.txt and the sitemap are absolute on the canonical host;
+// map them onto whichever server is under test.
+const CANONICAL = "https://ambesh.com";
+const toPath = (url) => (url.startsWith(CANONICAL) ? url.slice(CANONICAL.length) || "/" : url);
+
+const jsonLdBlocks = (html) =>
+  [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) =>
+    JSON.parse(m[1]),
+  );
+
 const varyHas = (res, token) =>
   (res.headers.get("vary") || "")
     .split(",")
@@ -79,7 +89,9 @@ describe("machine-readable files", () => {
     const body = await res.text();
     assert.match(body, /^# .+\n\n> .+/, "starts with an H1 and a blockquote summary");
     assert.match(body, /^## /m, "has at least one H2 section of links");
-    const links = [...body.matchAll(/\]\((\/[^)\s]*)\)/g)].map((m) => m[1]);
+    const links = [...body.matchAll(/\]\(((?:https:\/\/ambesh\.com)?\/[^)\s]*)\)/g)].map((m) =>
+      toPath(m[1]),
+    );
     assert.ok(links.length > 5);
     for (const link of links) {
       const page = await get(link, "text/markdown");
@@ -90,7 +102,9 @@ describe("machine-readable files", () => {
   it("serves robots.txt that points to the sitemap", async () => {
     const res = await get("/robots.txt");
     assert.equal(res.status, 200);
-    assert.match(await res.text(), /Sitemap:\s*https?:\/\/\S+\/sitemap\.xml/i);
+    const body = await res.text();
+    assert.match(body, /Sitemap:\s*https:\/\/ambesh\.com\/sitemap\.xml/i);
+    assert.match(body, /Disallow:\s*\/admin\//);
   });
 
   it("serves a valid XML sitemap", async () => {
@@ -99,5 +113,70 @@ describe("machine-readable files", () => {
     assert.match(res.headers.get("content-type") || "", /xml/);
     const body = await res.text();
     assert.match(body, /<urlset[\s\S]*<loc>[\s\S]*<\/urlset>/);
+  });
+
+  it("lists only live pages, each with a self-referencing canonical", async () => {
+    const body = await (await get("/sitemap.xml")).text();
+    const locs = [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    for (const required of ["/profile", "/why-ambesh"]) {
+      assert.ok(locs.includes(CANONICAL + required), `sitemap should list ${required}`);
+    }
+    for (const loc of locs) {
+      const res = await get(toPath(loc), BROWSER_ACCEPT);
+      assert.equal(res.status, 200, `${loc} should return 200`);
+      const html = await res.text();
+      const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+      assert.equal(canonical, loc, `${loc} canonical`);
+    }
+  });
+});
+
+describe("identity and hiring pages", () => {
+  it("serves the profile as server-rendered HTML with ProfilePage data", async () => {
+    const html = await (await get("/profile", BROWSER_ACCEPT)).text();
+    assert.match(html, /<h1[^>]*>Ambesh Kumar Tiwari<\/h1>/);
+    assert.match(html, /founder of BDA Technologies/);
+    const page = jsonLdBlocks(html).find((b) => b["@type"] === "ProfilePage");
+    assert.ok(page, "ProfilePage JSON-LD present");
+    assert.equal(page.mainEntity["@id"], `${CANONICAL}/#person`);
+  });
+
+  it("serves why-ambesh with visible FAQs matching its FAQPage data", async () => {
+    const html = await (await get("/why-ambesh", BROWSER_ACCEPT)).text();
+    assert.match(html, /<h1[^>]*>Why Work With Ambesh Kumar Tiwari\?<\/h1>/);
+    const faq = jsonLdBlocks(html).find((b) => b["@type"] === "FAQPage");
+    assert.ok(faq && faq.mainEntity.length >= 5, "FAQPage JSON-LD present");
+    for (const q of faq.mainEntity) {
+      const visible = q.acceptedAnswer.text.replace(/'/g, "&#x27;");
+      assert.ok(html.includes(visible), `answer visible in HTML: ${q.name}`);
+    }
+  });
+
+  it("puts every contact FAQ answer in the HTML, not only after a click", async () => {
+    const html = await (await get("/contact", BROWSER_ACCEPT)).text();
+    const faq = jsonLdBlocks(html).find((b) => b["@type"] === "FAQPage");
+    assert.ok(faq);
+    for (const q of faq.mainEntity) {
+      const visible = q.acceptedAnswer.text.replace(/'/g, "&#x27;");
+      assert.ok(html.includes(visible), `answer in HTML: ${q.name}`);
+    }
+  });
+
+  it("publishes one stable Person entity site-wide", async () => {
+    for (const path of ["/", "/about", "/book"]) {
+      const html = await (await get(path, BROWSER_ACCEPT)).text();
+      const graph = jsonLdBlocks(html).find((b) => Array.isArray(b["@graph"]));
+      const person = graph?.["@graph"].find((n) => n["@type"] === "Person");
+      assert.equal(person?.["@id"], `${CANONICAL}/#person`, `${path} Person @id`);
+      assert.doesNotMatch(JSON.stringify(person), /5,000\+|50\+ organisations/);
+    }
+  });
+
+  it("serves the new pages as markdown for agents", async () => {
+    for (const path of ["/profile", "/why-ambesh"]) {
+      const res = await get(path, "text/markdown");
+      assert.equal(res.status, 200);
+      assert.match(res.headers.get("content-type") || "", /^text\/markdown/);
+    }
   });
 });

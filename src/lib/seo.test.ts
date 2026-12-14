@@ -38,3 +38,19 @@ test("canonical URL and default share image are on ambesh.com", async () => {
   assert.equal(content(meta, "og:url"), "https://ambesh.com/about");
   assert.equal(content(meta, "og:image"), "https://ambesh.com/og-image.jpg");
 });
+
+test("site graph links Person, BDA and WebSite by stable @ids without unverified claims", async () => {
+  const { siteGraph, PERSON_ID, BDA_ID, WEBSITE_ID } = await import("./seo.ts");
+  assert.equal(PERSON_ID, "https://ambesh.com/#person");
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const byType: Record<string, any> = Object.fromEntries(
+    siteGraph["@graph"].map((n) => [n["@type"], n]),
+  );
+  assert.equal(byType.Person["@id"], PERSON_ID);
+  assert.equal(byType.Person.worksFor["@id"], BDA_ID);
+  assert.equal(byType.Organization["@id"], BDA_ID);
+  assert.equal(byType.Organization.founder["@id"], PERSON_ID);
+  assert.equal(byType.WebSite["@id"], WEBSITE_ID);
+  assert.equal(byType.WebSite.publisher["@id"], PERSON_ID);
+  assert.doesNotMatch(JSON.stringify(siteGraph), /5,000|50\+|11 industries|alumniOf|sameAs/);
+});

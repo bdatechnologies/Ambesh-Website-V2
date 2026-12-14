@@ -76,7 +76,7 @@ export function BookStickySection({
   if (isMobile) {
     return (
       <section
-        className={`relative overflow-hidden bg-canvas py-16 md:py-24 border-t border-b border-rule/30 ${sectionClass}`}
+        className={`relative overflow-hidden bg-canvas py-16 md:py-28 lg:py-36 border-t border-b border-rule/30 ${sectionClass}`}
         style={{ transform: "translate3d(0,0,0)" }}
       >
         <div className="container-edit relative">

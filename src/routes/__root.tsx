@@ -7,7 +7,7 @@ import { PageTransition, FrozenRoute } from "@/components/PageTransition";
 import { AnimatePresence } from "framer-motion";
 import { useReveal } from "@/hooks/use-reveal";
 import Lenis from "lenis";
-import { SITE_URL, DEFAULT_OG_IMAGE, jsonLd, personSchema, organizationSchema } from "@/lib/seo";
+import { SITE_URL, DEFAULT_OG_IMAGE, jsonLd, siteGraph } from "@/lib/seo";
 import { applyElevenLabsTheme, applyElevenLabsLayout } from "@/lib/elevenLabsTheme";
 import { enhanceElevenLabsAnimations, updateElevenLabsOrbTheme } from "@/lib/elevenLabsAnimations";
 import { setupElevenLabsCollapse } from "@/lib/elevenLabsCollapse";
@@ -128,7 +128,7 @@ export const Route = createRootRoute({
       { rel: "alternate", hrefLang: "en", href: SITE_URL },
       { rel: "alternate", hrefLang: "x-default", href: SITE_URL },
     ],
-    scripts: [jsonLd(personSchema), jsonLd(organizationSchema)],
+    scripts: [jsonLd(siteGraph)],
   }),
   shellComponent: RootShell,
   component: RootComponent,

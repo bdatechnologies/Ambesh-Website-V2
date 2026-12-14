@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import {
   ArrowRight,
@@ -210,7 +210,7 @@ function ContactPage() {
   return (
     <>
       {/* HERO */}
-      <section className="premium-canvas bg-premium-side-gradient relative isolate overflow-hidden">
+      <section className="hero-tint premium-canvas bg-premium-side-gradient relative isolate overflow-hidden">
         <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
         <div className="container-edit relative pt-12 pb-16 md:pt-16 md:pb-20">
           <Reveal>
@@ -349,14 +349,22 @@ function ContactPage() {
                         {openFaq === i ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                       </span>
                     </button>
-                    {openFaq === i && (
-                      <div className="pb-4 pr-12">
-                        <p className="text-sm text-ink-muted md:text-base">{f.a}</p>
-                      </div>
-                    )}
+                    {/* Always in the HTML so crawlers and AI systems can read every answer. */}
+                    <div className="pb-4 pr-12" hidden={openFaq !== i}>
+                      <p className="text-sm text-ink-muted md:text-base">{f.a}</p>
+                    </div>
                   </li>
                 ))}
               </ul>
+              <p className="mt-6 text-sm text-ink-soft">
+                Comparing options?{" "}
+                <Link
+                  to="/why-ambesh"
+                  className="font-semibold text-ink underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent"
+                >
+                  See why organisations work with Ambesh
+                </Link>
+              </p>
             </Reveal>
           </div>
         </div>

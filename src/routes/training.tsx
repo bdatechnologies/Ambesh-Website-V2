@@ -207,7 +207,7 @@ function TrainingPage() {
   return (
     <div className="relative w-full bg-canvas min-h-screen" style={{ backgroundImage: "none" }}>
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-premium-side-gradient">
+      <section className="hero-tint relative isolate overflow-hidden bg-premium-side-gradient">
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
           x={50}
@@ -285,7 +285,7 @@ function TrainingPage() {
       </section>
 
       {/* FORMATS */}
-      <section id="formats" className="relative overflow-hidden bg-canvas py-14 md:py-20">
+      <section id="formats" className="relative overflow-hidden bg-canvas py-14 md:py-24 lg:py-32">
         <div className="container-edit relative">
           <div className="grid gap-12 md:grid-cols-12 md:items-end">
             <Reveal className="md:col-span-7">
@@ -339,7 +339,7 @@ function TrainingPage() {
       </section>
 
       {/* NAMED ENGAGEMENTS */}
-      <section className="relative isolate overflow-hidden bg-premium-side-gradient py-14 md:py-20">
+      <section className="relative isolate overflow-hidden bg-premium-side-gradient py-14 md:py-24 lg:py-32">
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
           x={50}
@@ -385,7 +385,7 @@ function TrainingPage() {
       </section>
 
       {/* OUTCOMES */}
-      <section id="outcomes" className="relative overflow-hidden bg-canvas py-14 md:py-20">
+      <section id="outcomes" className="relative overflow-hidden bg-canvas py-14 md:py-24 lg:py-32">
         <div className="container-edit relative">
           <Reveal>
             <p className="eyebrow flex items-center gap-2">
@@ -411,7 +411,7 @@ function TrainingPage() {
       </section>
 
       {/* THEMES */}
-      <section className="relative isolate overflow-hidden bg-premium-side-gradient py-14 md:py-20">
+      <section className="relative isolate overflow-hidden bg-premium-side-gradient py-14 md:py-24 lg:py-32">
         <GridVignetteBackground
           className="hidden dark:block opacity-40"
           x={50}
@@ -459,7 +459,7 @@ function TrainingPage() {
       </section>
 
       {/* INDUSTRIES */}
-      <section className="relative overflow-hidden bg-canvas py-14 md:py-20">
+      <section className="relative overflow-hidden bg-canvas py-14 md:py-24 lg:py-32">
         <div className="container-edit relative">
           <Reveal>
             <p className="eyebrow flex items-center gap-2">
@@ -519,7 +519,7 @@ function TrainingPage() {
             aria-hidden
           />
         </div>
-        <div className="container-edit relative py-14 md:py-20">
+        <div className="container-edit relative py-14 md:py-24 lg:py-32">
           <Reveal>
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.25em] text-white/50">
               <Sparkles className="mr-2 inline h-3 w-3" />
@@ -568,6 +568,12 @@ function TrainingPage() {
                 />
               </a>
             </div>
+            <p className="mt-6 text-sm opacity-80">
+              Choosing an AI trainer?{" "}
+              <Link to="/why-ambesh" className="font-semibold underline underline-offset-4">
+                See why organisations work with Ambesh
+              </Link>
+            </p>
           </Reveal>
         </div>
       </section>
