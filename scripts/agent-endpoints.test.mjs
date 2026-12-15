@@ -60,6 +60,21 @@ describe("markdown content negotiation", () => {
   });
 });
 
+describe("old WordPress addresses", () => {
+  it("permanently redirect to the matching new page", async () => {
+    for (const [from, to] of [
+      ["/about-ambesh-tiwari/", "/about"],
+      ["/blog/page/2/", "/insights"],
+      ["/book-call/", "/contact"],
+      ["/privacy-policy/", "/privacy"],
+    ]) {
+      const res = await get(from, BROWSER_ACCEPT);
+      assert.equal(res.status, 301, from);
+      assert.equal(res.headers.get("location"), to, from);
+    }
+  });
+});
+
 describe("404 handling", () => {
   const missing = "/this-page-does-not-exist-agent-check";
 

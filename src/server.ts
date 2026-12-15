@@ -17,6 +17,7 @@ import {
   pageToMarkdown,
   prefersMarkdown,
 } from "./lib/agent-markdown";
+import { legacyRedirect } from "./lib/legacy-redirects";
 
 type FetchArgs = Parameters<typeof handler.fetch>;
 
@@ -70,6 +71,15 @@ export default createServerEntry({
 
     if ((method !== "GET" && method !== "HEAD") || !isPagePath(url.pathname)) {
       return handler.fetch(...args);
+    }
+
+    // Old WordPress addresses from the previous ambesh.com site.
+    const moved = legacyRedirect(url.pathname);
+    if (moved) {
+      return new Response(null, {
+        status: 301,
+        headers: { Location: moved, "Cache-Control": "public, max-age=86400" },
+      });
     }
 
     if (prefersMarkdown(accept)) return serveMarkdown(args, url, method);
