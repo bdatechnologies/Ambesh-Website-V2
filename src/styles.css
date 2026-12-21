@@ -3244,3 +3244,23 @@ html:not(.dark) main section.hero-tint {
 html:not(.dark) .app-shell:has(main section.hero-tint) .home-top-grey {
   background-color: transparent;
 }
+
+/* Heroes paint a grey grid layer (.home-grid-light) over the tinted panel, but
+   overflow:hidden clips it out of the transparent top border that runs behind
+   the fixed header, so that strip showed the blue tint instead. Where the grey
+   layer exists, give the panel itself the same plain grey so the area behind
+   the header matches the hero on every page. */
+html:not(.dark) main section.hero-tint:has(> .home-grid-light) {
+  background-color: oklch(0.975 0.005 250) !important;
+  background-image: none !important;
+}
+
+/* Heroes without the grey layer (engagement pages, profile, why-ambesh) get
+   the same grey and faint grid directly, so every page's hero matches. */
+html:not(.dark) main section.hero-tint:not(:has(> .home-grid-light)) {
+  background-color: oklch(0.975 0.005 250) !important;
+  background-image:
+    linear-gradient(to right, oklch(0.18 0.04 260 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.18 0.04 260 / 0.035) 1px, transparent 1px) !important;
+  background-size: 56px 56px, 56px 56px !important;
+}
