@@ -510,11 +510,14 @@ function HomePage() {
                 title: cms.howIHelp?.card3_title || "Educate.",
                 eyebrow: cms.howIHelp?.card3_eyebrow || "AI Training & Speaking",
                 desc: cms.howIHelp?.card3_desc || "I help teams and professionals understand AI, develop practical skills and confidently apply them in everyday work.",
-                image: "/corporate-ai-training-workshop.webp",
+                image: "/ambesh-kumar-tiwari-ai-training-icsi-nirc-new-delhi.webp",
+                imageAlt: "Ambesh Kumar Tiwari speaking at the ICSI-NIRC certificate course on AI in New Delhi",
+                // Keep the face in view as the card widens on hover.
+                imagePosition: "50% 15%",
                 href: "https://bdatechnologies.com/ai-training",
                 cta: "Explore Training",
               },
-            ].map(({ num, title, eyebrow, desc, image, href, cta, search }: any, i) => {
+            ].map(({ num, title, eyebrow, desc, image, imageAlt, imagePosition, href, cta, search }: any, i) => {
               const isHovered = hoveredService === i;
               const isExternal = /^https?:\/\//.test(href);
               const CardLink: any = isExternal ? "a" : Link;
@@ -539,8 +542,9 @@ function HomePage() {
                   {/* Background Image */}
                   <img
                     src={image}
-                    alt={title}
+                    alt={imageAlt || title}
                     loading="lazy"
+                    style={imagePosition ? { objectPosition: imagePosition } : undefined}
                     className={`absolute inset-0 h-full w-full object-cover transition-all duration-1500 ease-out ${isHovered ? "scale-100" : "scale-105"
                       }`}
                   />
