@@ -89,6 +89,20 @@ describe("404 handling", () => {
     }
   });
 
+  it("also returns a markdown 404 for underscore paths (audit probes like /__probe)", async () => {
+    const res = await get("/__ora-404-probe-0a1g9oy4", "text/markdown");
+    assert.equal(res.status, 404);
+    assert.match(res.headers.get("content-type") || "", /^text\/markdown/);
+    const body = await res.text();
+    assert.ok(body.length >= 20);
+    assert.match(body, /llms\.txt/);
+  });
+
+  it("leaves the framework's server-function prefix to the framework", async () => {
+    const res = await get("/_serverFn/does-not-exist", "text/markdown");
+    assert.doesNotMatch(res.headers.get("content-type") || "", /^text\/markdown/);
+  });
+
   it("returns the normal HTML 404 page to browsers", async () => {
     const res = await get(missing, BROWSER_ACCEPT);
     assert.equal(res.status, 404);
@@ -112,6 +126,35 @@ describe("machine-readable files", () => {
       const page = await get(link, "text/markdown");
       assert.equal(page.status, 200, `llms.txt link ${link} should resolve`);
     }
+  });
+
+  it("tells agents when to use the site, inside the llms.txt free-text area", async () => {
+    const body = await (await get("/llms.txt")).text();
+    const beforeFirstH2 = body.split(/^## /m)[0];
+    assert.match(beforeFirstH2, /When to use this site/);
+    assert.match(beforeFirstH2, /Not the right source for/);
+    assert.match(beforeFirstH2, /How to use it/);
+    assert.match(beforeFirstH2, /Accept: text\/markdown/);
+    assert.doesNotMatch(beforeFirstH2.split("\n").slice(1).join("\n"), /^#/m, "no headings before the first H2");
+  });
+
+  it("publishes a complete Organization with contact details and address", async () => {
+    const html = await (await get("/", BROWSER_ACCEPT)).text();
+    const blocks = jsonLdBlocks(html).flatMap((b) => b["@graph"] ?? [b]);
+    const org = blocks.find((b) => b["@type"] === "Organization");
+    assert.ok(org, "Organization JSON-LD present");
+    assert.ok(org.email || org.telephone || org.contactPoint?.email || org.contactPoint?.telephone);
+    assert.equal(org.contactPoint?.["@type"], "ContactPoint");
+    assert.equal(org.address?.["@type"], "PostalAddress");
+  });
+
+  it("serves at least 5% of the homepage HTML as readable text, with one H1", async () => {
+    const html = await (await get("/", BROWSER_ACCEPT)).text();
+    const body = html.replace(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<svg\b[\s\S]*?<\/svg>/g, "");
+    const text = body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    assert.ok(text.length >= 500, "at least 500 characters of text");
+    assert.ok(text.length / html.length >= 0.05, `content ratio ${(100 * text.length / html.length).toFixed(1)}%`);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1);
   });
 
   it("serves robots.txt that points to the sitemap", async () => {

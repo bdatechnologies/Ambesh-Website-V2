@@ -65,7 +65,7 @@ export const Route = createFileRoute("/book")({
 
 const pressLogos = [
   { name: "Forbes India", src: "/logos/forbes-india.svg", width: 367, height: 100, className: "h-5 sm:h-8" },
-  { name: "Mid-day", src: "/logos/mid-day.png", width: 600, height: 136, className: "h-5 sm:h-8" },
+  { name: "Mid-day", src: "/logos/mid-day.webp", width: 300, height: 68, className: "h-5 sm:h-8" },
   { name: "Disrupt", src: "/logos/disrupt.png", width: 300, height: 150, className: "h-10 sm:h-14" },
   { name: "Navbharat Times", src: "/logos/navbharat-times.png", width: 366, height: 149, className: "h-5 sm:h-8" },
   { name: "Dailyhunt", src: "/logos/dailyhunt-full.png", width: 300, height: 150, className: "h-8 sm:h-16" },

@@ -56,6 +56,13 @@ test("site graph links Person, BDA and WebSite by stable @ids without unverified
   assert.equal(byType.WebSite.name, "Ambesh Kumar Tiwari");
   assert.equal(byType.WebSite.url, "https://ambesh.com/");
   assert.doesNotMatch(JSON.stringify(siteGraph), /alumniOf|aggregateRating/);
+  // Organization carries contact details and an address (agent-readiness).
+  const org = byType.Organization;
+  assert.equal(org.email, "hello@ambesh.com");
+  assert.equal(org.contactPoint["@type"], "ContactPoint");
+  assert.ok(org.contactPoint.contactType && (org.contactPoint.email || org.contactPoint.telephone));
+  assert.equal(org.address["@type"], "PostalAddress");
+  assert.equal(org.address.addressCountry, "IN");
   assert.deepEqual(byType.Person.sameAs, [
     "https://www.linkedin.com/in/ambeshtiwari",
     "https://www.youtube.com/@ambeshtiwari",

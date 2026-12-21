@@ -12,6 +12,7 @@ import { applyElevenLabsTheme, applyElevenLabsLayout } from "@/lib/elevenLabsThe
 import { enhanceElevenLabsAnimations, updateElevenLabsOrbTheme } from "@/lib/elevenLabsAnimations";
 import { setupElevenLabsCollapse } from "@/lib/elevenLabsCollapse";
 import { captureAttribution, installVentureLinkTagging } from "@/lib/attribution";
+import { StarSymbol } from "@/components/StarIcon";
 
 import appCss from "../styles.css?url";
 
@@ -152,6 +153,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: WIDGET_LOADER_SCRIPT }} />
       </head>
       <body>
+        <StarSymbol />
         {children}
         <Scripts />
       </body>
