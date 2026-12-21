@@ -62,7 +62,8 @@ export const CHAPTER_ENTREPRENEUR: StoryChapter = {
     "Digital marketing paid the bills, but building products remained my passion. Social Phone, ApnaBharat, MilkMetrics and several other experiments followed.",
   ],
   photo: {
-    alt: "The early BDA Technologies office",
+    image: "/story/early-bda-office.jpg",
+    alt: "Ambesh at his desk with a laptop in the early BDA Technologies office",
     title: "Early BDA office photograph",
     hint: "First team, workspace or product",
     tone: "slate",
