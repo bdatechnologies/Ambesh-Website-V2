@@ -7,6 +7,7 @@ type NavLink = { label: string; to?: string; href?: string };
 
 const nav: NavLink[] = [
   { label: "About", to: "/about" },
+  { label: "Training", to: "/training" },
   { label: "Ventures", to: "/ventures" },
   { label: "Book", to: "/book" },
   { label: "Podcast", to: "/podcast" },

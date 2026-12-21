@@ -2,10 +2,8 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/clients")({
   beforeLoad: () => {
-    throw redirect({
-      to: "/training",
-      replace: true,
-    });
+    // Old address: moved permanently to /training.
+    throw redirect({ to: "/training", statusCode: 301 });
   },
   component: () => null,
 });

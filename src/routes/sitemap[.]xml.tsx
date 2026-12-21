@@ -24,7 +24,6 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        const lastmod = new Date().toISOString().slice(0, 10);
         // Engagement pages are listed only once approved.
         const published = publishedEngagements();
         const pages = [
@@ -38,7 +37,6 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls = pages.map(
           (p) => `  <url>
     <loc>${SITE_URL}${p.path === "/" ? "" : p.path}</loc>
-    <lastmod>${lastmod}</lastmod>
     <changefreq>${p.changefreq}</changefreq>
     <priority>${p.priority}</priority>
   </url>`,
