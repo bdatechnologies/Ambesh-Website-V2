@@ -52,6 +52,9 @@ test("site graph links Person, BDA and WebSite by stable @ids without unverified
   assert.equal(byType.Organization.founder["@id"], PERSON_ID);
   assert.equal(byType.WebSite["@id"], WEBSITE_ID);
   assert.equal(byType.WebSite.publisher["@id"], PERSON_ID);
+  // Site name Google shows above results.
+  assert.equal(byType.WebSite.name, "Ambesh Kumar Tiwari");
+  assert.equal(byType.WebSite.url, "https://ambesh.com/");
   assert.doesNotMatch(JSON.stringify(siteGraph), /alumniOf|aggregateRating/);
   assert.deepEqual(byType.Person.sameAs, [
     "https://www.linkedin.com/in/ambeshtiwari",

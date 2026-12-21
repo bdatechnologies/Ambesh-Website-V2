@@ -134,7 +134,9 @@ export const websiteEntity = {
   "@type": "WebSite",
   "@id": WEBSITE_ID,
   url: `${SITE_URL}/`,
+  // Google uses this as the site name shown above search results (instead of "ambesh.com").
   name: "Ambesh Kumar Tiwari",
+  alternateName: ["Ambesh Tiwari"],
   inLanguage: "en-IN",
   publisher: { "@id": PERSON_ID },
 };
