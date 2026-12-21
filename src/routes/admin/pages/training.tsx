@@ -30,11 +30,10 @@ export const Route = createFileRoute("/admin/pages/training")({
 const EXACT_DEFAULT_TRAINING_CONTENT = {
   hero: {
     eyebrow: "Corporate AI Training & Workshops",
-    heading: "Empowering People.\nTransforming Businesses.\n*Through AI.*",
+    heading: "Build an AI-Ready Workforce.\n*Unlock Human Potential.*",
     subheading:
-      "I help organisations prepare their people for the age of AI through hands-on training, industry-specific workshops and practical implementation.",
-    subheading_2:
-      "Because the future of your organisation depends on what your people are capable of achieving.",
+      "I help leaders and teams move beyond AI awareness to everyday adoption. Through hands-on training and industry-specific use cases, your people learn to work smarter, automate repetitive tasks and solve business challenges using AI.",
+    subheading_2: "",
     primary_btn_text: "Bring AI Training to Your Team",
     secondary_btn_text: "View Programmes",
     stat1_val: "5000+",

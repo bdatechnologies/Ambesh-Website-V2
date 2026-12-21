@@ -221,13 +221,13 @@ function TrainingPage() {
             )}
           </Reveal>
           <Reveal delay={220} eager>
-            <div className="mt-10 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 to="/contact"
                 search={{ service: "training" }}
-                className="btn-premium inline-flex h-12 items-center justify-center rounded-full px-2 min-[360px]:px-4 md:px-6 text-[9.5px] min-[340px]:text-[10px] min-[360px]:text-[11px] min-[390px]:text-xs sm:text-sm md:text-[15px] font-semibold whitespace-nowrap w-full sm:w-auto"
+                className="btn-premium inline-flex h-12 items-center justify-center rounded-full px-6 text-sm md:text-[15px] font-semibold whitespace-nowrap w-full sm:w-auto"
               >
-                <span className="relative z-10 flex items-center gap-1 min-[360px]:gap-2">
+                <span className="relative z-10 flex items-center gap-2">
                   {cms.hero.primary_btn_text}
                   <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                 </span>
@@ -236,7 +236,7 @@ function TrainingPage() {
                 <a
                   href={cms.cta.profile_pdf}
                   download
-                  className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-ink/15 bg-canvas/80 px-2 min-[360px]:px-4 md:px-6 text-[9.5px] min-[340px]:text-[10px] min-[360px]:text-[11px] min-[390px]:text-xs sm:text-sm md:text-[15px] font-semibold text-ink backdrop-blur transition-all hover:border-ink/40 hover:bg-canvas whitespace-nowrap w-full sm:w-auto"
+                  className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-ink/15 bg-canvas/80 px-6 text-sm md:text-[15px] font-semibold text-ink backdrop-blur transition-all hover:border-ink/40 hover:bg-canvas whitespace-nowrap w-full sm:w-auto"
                 >
                   {cms.cta.profile_btn_text}
                   <ArrowDown className="h-3.5 w-3.5 shrink-0" />
@@ -244,7 +244,7 @@ function TrainingPage() {
               ) : (
                             <a
                 href="#formats"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-ink/15 bg-canvas/80 px-2 min-[360px]:px-4 md:px-6 text-[9.5px] min-[340px]:text-[10px] min-[360px]:text-[11px] min-[390px]:text-xs sm:text-sm md:text-[15px] font-semibold text-ink backdrop-blur transition-all hover:border-ink/40 hover:bg-canvas whitespace-nowrap w-full sm:w-auto"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-ink/15 bg-canvas/80 px-6 text-sm md:text-[15px] font-semibold text-ink backdrop-blur transition-all hover:border-ink/40 hover:bg-canvas whitespace-nowrap w-full sm:w-auto"
               >
                 {cms.hero.secondary_btn_text}
               </a>
