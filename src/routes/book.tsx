@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, type FormEvent } from "react";
-import { ArrowRight, BookOpen, Mail, Award, Users, List, User } from "lucide-react";
+import { ArrowRight, BookOpen, Mail, Award, Users, List } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
 import { Book3D } from "@/components/Book3D";
@@ -82,7 +82,6 @@ function BookPage() {
   const audiencesSec = content.audiences || EXACT_DEFAULT_BOOK_CONTENT.audiences;
   const takeawaysSec = content.takeaways || EXACT_DEFAULT_BOOK_CONTENT.takeaways;
   const endorsementsSec = content.endorsements || EXACT_DEFAULT_BOOK_CONTENT.endorsements;
-  const authorSec = content.author || EXACT_DEFAULT_BOOK_CONTENT.author;
   const chapterCta = content.chapter_cta || EXACT_DEFAULT_BOOK_CONTENT.chapter_cta;
 
   const audienceList = useMemo(
@@ -120,6 +119,7 @@ function BookPage() {
         "Dean, Sloane School of Business & Communication, Regis College, Massachusetts, USA",
       q: endorsementsSec.featured_quote || "",
       initials: endorsementsSec.featured_initials || "WK",
+      photo: "/endorsements/william-koehler-accelerate-with-ai-endorsement.webp",
     }),
     [endorsementsSec],
   );
@@ -130,21 +130,25 @@ function BookPage() {
         name: endorsementsSec.end1_name || "Madhu C Dutta-Koehler, PhD, MIT",
         role: endorsementsSec.end1_role || "Founder and President, The Greener Health Corp.",
         q: endorsementsSec.end1_quote || "",
+        photo: "/endorsements/madhu-dutta-koehler-accelerate-with-ai-endorsement.webp",
       },
       {
-        name: endorsementsSec.end2_name || "Aditya Lohia",
-        role: endorsementsSec.end2_role || "Executive Director, Lohia Industries (P) Ltd.",
+        name: endorsementsSec.end2_name || "Prabhat Sinha",
+        role: endorsementsSec.end2_role || "IT Expert, Entrepreneur & Best-selling Author",
         q: endorsementsSec.end2_quote || "",
+        photo: "/endorsements/prabhat-sinha-accelerate-with-ai-endorsement.webp",
       },
       {
-        name: endorsementsSec.end3_name || "Shyam Sunder",
-        role: endorsementsSec.end3_role || "AI Researcher, CSIR-CEERI, Pilani",
+        name: endorsementsSec.end3_name || "Aditya Lohia",
+        role: endorsementsSec.end3_role || "Speaker, Executive Director, Lohia Industries (P) Ltd.",
         q: endorsementsSec.end3_quote || "",
+        photo: "/endorsements/aditya-lohia-accelerate-with-ai-endorsement.webp",
       },
       {
-        name: endorsementsSec.end4_name || "Prabhat Sinha",
-        role: endorsementsSec.end4_role || "IT Expert, Entrepreneur & Best-selling Author",
+        name: endorsementsSec.end4_name || "Dr Shyam Sunder",
+        role: endorsementsSec.end4_role || "AI Researcher, CSIR-CEERI, Pilani",
         q: endorsementsSec.end4_quote || "",
+        photo: "/endorsements/shyam-sunder-accelerate-with-ai-endorsement.webp",
       },
     ],
     [endorsementsSec],
@@ -397,9 +401,14 @@ function BookPage() {
                 "{featuredEndorsement.q}"
               </p>
               <div className="mt-8 flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-brand font-mono text-sm font-bold text-white shrink-0">
-                  {featuredEndorsement.initials}
-                </div>
+                <img
+                  src={featuredEndorsement.photo}
+                  alt={featuredEndorsement.name}
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-white shadow-soft"
+                />
                 <div>
                   <p className="text-lg font-bold tracking-tight">{featuredEndorsement.name}</p>
                   <p className="text-sm text-ink-muted">{featuredEndorsement.role}</p>
@@ -414,51 +423,23 @@ function BookPage() {
               <Reveal key={e.name} delay={80}>
                 <div className="custom-theme-card h-full rounded-3xl p-8">
                   <p className="font-serif text-lg italic leading-snug text-ink">"{e.q}"</p>
-                  <div className="mt-6">
-                    <p className="text-base font-bold tracking-tight">{e.name}</p>
-                    <p className="text-sm text-ink-muted">{e.role}</p>
+                  <div className="mt-6 flex items-center gap-4">
+                    <img
+                      src={e.photo}
+                      alt={e.name}
+                      width={48}
+                      height={48}
+                      loading="lazy"
+                      className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-white shadow-soft"
+                    />
+                    <div>
+                      <p className="text-base font-bold tracking-tight">{e.name}</p>
+                      <p className="text-sm text-ink-muted">{e.role}</p>
+                    </div>
                   </div>
                 </div>
               </Reveal>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ABOUT THE AUTHOR */}
-      <section className="relative bg-canvas py-16">
-        <div className="container-edit relative">
-          <div className="grid gap-12 md:grid-cols-12 md:gap-20">
-            <Reveal className="md:col-span-4">
-              <p className="eyebrow flex items-center gap-2">
-                <User className="h-3.5 w-3.5" /> {authorSec.eyebrow}
-              </p>
-            </Reveal>
-            <Reveal delay={150} className="md:col-span-8">
-              <div className="text-2xl font-medium leading-relaxed tracking-tight text-ink md:text-3xl">
-                <RichHeading
-                  text={authorSec.bio_text}
-                  defaultContent={
-                    <>
-                      Ambesh Kumar Tiwari is the founder of BDA Technologies, host of the{" "}
-                      <em className="font-serif italic">Inspire with Ambesh</em> podcast, and an AI
-                      trainer who has worked with{" "}
-                      <span className="text-gradient-brand animate-gradient">5,000+ professionals</span>{" "}
-                      across 50+ organisations in India, UAE and Africa. He blends an engineering
-                      background with an MBA in International Marketing, a decade of business building,
-                      and a practical, no-hype approach to AI that comes from using it in his own work
-                      every day.
-                    </>
-                  }
-                />
-              </div>
-              <Link
-                to={authorSec.link_url || "/about"}
-                className="mt-8 inline-flex items-center gap-2 text-base font-semibold text-violet hover:text-pink"
-              >
-                {authorSec.link_text} <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Reveal>
           </div>
         </div>
       </section>

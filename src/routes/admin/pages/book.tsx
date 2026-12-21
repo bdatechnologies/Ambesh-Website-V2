@@ -80,32 +80,32 @@ const EXACT_DEFAULT_BOOK_CONTENT = {
     heading: "The people who *read it first.*",
     featured_label: "Featured endorsement",
     featured_quote:
-      "In his timely new book, Accelerate with AI, growth consultant and entrepreneur Ambesh Kumar Tiwari has provided something the business world sorely needs: a strategically focused, practical, and accessible guide to the myriad ways in which firms of all sizes can harness artificial intelligence to be more efficient and effective.",
+      "In his timely new book, Accelerate with AI, growth consultant and entrepreneur Ambesh Tiwari has provided something the business world sorely needs: a strategically focused, practical, and accessible guide to the myriad ways in which firms of all sizes can harness artificial intelligence to be more efficient and effective.",
     featured_name: "William Koehler, Ph.D.",
     featured_role:
       "Dean, Sloane School of Business & Communication, Regis College, Massachusetts, USA",
     featured_initials: "WK",
     end1_quote:
-      "If businesses want to leverage AI to get ahead, Ambesh Kumar Tiwari's insights and takeaways are certainly a fundamental stepping stone in this field.",
+      "If businesses want to leverage AI to get ahead, Ambesh Tiwari’s insights and takeaways are certainly a fundamental stepping stone in this field.",
     end1_name: "Madhu C Dutta-Koehler, PhD, MIT",
     end1_role: "Founder and President, The Greener Health Corp.",
     end2_quote:
-      "Ambesh has done an excellent job in making everyone aware of the fact that AI is not for the corporate houses only but of every businessperson.",
-    end2_name: "Aditya Lohia",
-    end2_role: "Executive Director, Lohia Industries (P) Ltd.",
+      "In the book “Accelerate with AI” Ambesh has tried to accumulate some highly effective AI tools, tips & tricks at one place for business owners.",
+    end2_name: "Prabhat Sinha",
+    end2_role: "IT Expert, Entrepreneur & Best-selling Author",
     end3_quote:
-      "The academic world often dwells on theory, but Ambesh's book is a refreshing pivot to action. It translates high-level concepts into actionable strategies that can be implemented from day one.",
-    end3_name: "Shyam Sunder",
-    end3_role: "AI Researcher, CSIR-CEERI, Pilani",
+      "Ambesh has done an excellent job in making everyone aware of the fact that AI is not for the corporate houses only but of every businessperson.",
+    end3_name: "Aditya Lohia",
+    end3_role: "Speaker, Executive Director, Lohia Industries (P) Ltd.",
     end4_quote:
-      "In the book Accelerate with AI, Ambesh has tried to accumulate some highly effective AI tools, tips and tricks at one place for business owners.",
-    end4_name: "Prabhat Sinha",
-    end4_role: "IT Expert, Entrepreneur & Best-selling Author",
+      "The academic world often dwells on theory, but Ambesh’s book is a refreshing pivot to action. It translates high-level concepts into actionable strategies that can be implemented from day one.",
+    end4_name: "Dr Shyam Sunder",
+    end4_role: "AI Researcher, CSIR-CEERI, Pilani",
   },
   author: {
     eyebrow: "About the author",
     bio_text:
-      "Ambesh Kumar Tiwari is the founder of BDA Technologies, host of the _Inspire with Ambesh_ podcast, and an AI trainer who has worked with *5,000+ professionals* across 50+ organisations in India, UAE and Africa. He blends an engineering background with an MBA in International Marketing, a decade of business building, and a practical, no-hype approach to AI that comes from using it in his own work every day.",
+      "Ambesh Kumar Tiwari is the founder of BDA Technologies, host of the *Inspire with Ambesh* podcast, and an AI trainer who has worked with *5,000+ professionals* across 50+ organisations in India, UAE and Africa. He blends an engineering background with an MBA in International Marketing, a decade of business building, and a practical, no-hype approach to AI that comes from using it in his own work every day.",
     link_text: "Read the full story",
     link_url: "/about",
   },
@@ -822,9 +822,9 @@ function BookPageEditor() {
                             <div className="grid gap-4 sm:grid-cols-2">
                               {[
                                 { num: 1, title: "Review 1 (Dr. Madhu Dutta-Koehler)" },
-                                { num: 2, title: "Review 2 (Aditya Lohia)" },
-                                { num: 3, title: "Review 3 (Shyam Sunder)" },
-                                { num: 4, title: "Review 4 (Prabhat Sinha)" },
+                                { num: 2, title: "Review 2 (Prabhat Sinha)" },
+                                { num: 3, title: "Review 3 (Aditya Lohia)" },
+                                { num: 4, title: "Review 4 (Dr Shyam Sunder)" },
                               ].map((item) => {
                                 const qKey = `end${item.num}_quote`;
                                 const nKey = `end${item.num}_name`;
