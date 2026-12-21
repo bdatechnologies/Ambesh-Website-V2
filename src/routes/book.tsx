@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, type FormEvent } from "react";
-import { ArrowRight, BookOpen, Mail, Award, Users, List, User } from "lucide-react";
+import { ArrowRight, BookOpen, Mail, Award, Users, List } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { Marquee } from "@/components/Marquee";
 import { Book3D } from "@/components/Book3D";
@@ -82,7 +82,6 @@ function BookPage() {
   const audiencesSec = content.audiences || EXACT_DEFAULT_BOOK_CONTENT.audiences;
   const takeawaysSec = content.takeaways || EXACT_DEFAULT_BOOK_CONTENT.takeaways;
   const endorsementsSec = content.endorsements || EXACT_DEFAULT_BOOK_CONTENT.endorsements;
-  const authorSec = content.author || EXACT_DEFAULT_BOOK_CONTENT.author;
   const chapterCta = content.chapter_cta || EXACT_DEFAULT_BOOK_CONTENT.chapter_cta;
 
   const audienceList = useMemo(
@@ -441,44 +440,6 @@ function BookPage() {
                 </div>
               </Reveal>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ABOUT THE AUTHOR */}
-      <section className="relative bg-canvas py-16">
-        <div className="container-edit relative">
-          <div className="grid gap-12 md:grid-cols-12 md:gap-20">
-            <Reveal className="md:col-span-4">
-              <p className="eyebrow flex items-center gap-2">
-                <User className="h-3.5 w-3.5" /> {authorSec.eyebrow}
-              </p>
-            </Reveal>
-            <Reveal delay={150} className="md:col-span-8">
-              <div className="text-2xl font-medium leading-relaxed tracking-tight text-ink md:text-3xl">
-                <RichHeading
-                  text={authorSec.bio_text}
-                  defaultContent={
-                    <>
-                      Ambesh Kumar Tiwari is the founder of BDA Technologies, host of the{" "}
-                      <em className="font-serif italic">Inspire with Ambesh</em> podcast, and an AI
-                      trainer who has worked with{" "}
-                      <span className="text-gradient-brand animate-gradient">5,000+ professionals</span>{" "}
-                      across 50+ organisations in India, UAE and Africa. He blends an engineering
-                      background with an MBA in International Marketing, a decade of business building,
-                      and a practical, no-hype approach to AI that comes from using it in his own work
-                      every day.
-                    </>
-                  }
-                />
-              </div>
-              <Link
-                to={authorSec.link_url || "/about"}
-                className="mt-8 inline-flex items-center gap-2 text-base font-semibold text-violet hover:text-pink"
-              >
-                {authorSec.link_text} <ArrowRight className="h-4 w-4" />
-              </Link>
-            </Reveal>
           </div>
         </div>
       </section>
