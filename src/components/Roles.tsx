@@ -10,9 +10,9 @@ const r = {
 const CARDS = [
   {
     label: "01",
-    image: "/ambesh-kumar-tiwari-portrait.jpg",
-    alt: "Ambesh Kumar Tiwari, founder of BDA Technologies",
-    position: "object-top",
+    image: "/ambesh-kumar-tiwari-with-bda-technologies-team.webp",
+    alt: "Ambesh Kumar Tiwari with his BDA Technologies team at a team celebration",
+    position: "object-center",
     title: "Entrepreneur.",
     body: "Since founding BDA Technologies in 2017, I've felt the excitement of building, the pain of failure and the satisfaction of creating something of value.",
   },
