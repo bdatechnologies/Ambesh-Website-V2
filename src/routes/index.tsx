@@ -822,7 +822,6 @@ function HomePage() {
                 desc: "Hands-on AI training session with the LoanOne team.",
                 image: "/training/ai-training-loanone-team.webp",
                 alt: "Ambesh Kumar Tiwari with the LoanOne team after an AI training session",
-                fit: "contain",
                 href: "/training",
               },
             ]}
