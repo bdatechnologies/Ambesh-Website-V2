@@ -4,6 +4,8 @@ interface MonogramProps {
   location?: string;
   since?: string;
   name?: string;
+  /** A real photograph to show instead of the monogram artwork. */
+  photo?: { src: string; alt: string };
 }
 
 export function Monogram({
@@ -11,7 +13,28 @@ export function Monogram({
   location = "Delhi · India",
   since = "Training since 2019",
   name = "Ambesh Kumar Tiwari",
+  photo,
 }: MonogramProps) {
+  if (photo) {
+    return (
+      <figure className={`group relative overflow-hidden rounded-3xl bg-[#3a2a1e] shadow-lift ${className}`}>
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          width={880}
+          height={1100}
+          loading="eager"
+          fetchPriority="high"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-black/65 via-black/0 to-black/0" />
+        <div className="absolute bottom-6 left-6 right-6 flex justify-between text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white">
+          <span>{location}</span>
+          <span>{since}</span>
+        </div>
+      </figure>
+    );
+  }
   return (
     <figure className={`group relative overflow-hidden rounded-3xl ${className}`}>
       <div className="absolute inset-0 bg-black" />
