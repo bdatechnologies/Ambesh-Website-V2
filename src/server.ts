@@ -17,7 +17,7 @@ import {
   pageToMarkdown,
   prefersMarkdown,
 } from "./lib/agent-markdown";
-import { legacyRedirect } from "./lib/legacy-redirects";
+import { legacyImageRedirect, legacyRedirect } from "./lib/legacy-redirects";
 
 type FetchArgs = Parameters<typeof handler.fetch>;
 
@@ -68,6 +68,15 @@ export default createServerEntry({
     const url = new URL(request.url);
     const method = request.method.toUpperCase();
     const accept = request.headers.get("accept");
+
+    // Images that were renamed to descriptive file names.
+    const renamedImage = method === "GET" || method === "HEAD" ? legacyImageRedirect(url.pathname) : null;
+    if (renamedImage) {
+      return new Response(null, {
+        status: 301,
+        headers: { Location: renamedImage + url.search, "Cache-Control": "public, max-age=31536000" },
+      });
+    }
 
     if ((method !== "GET" && method !== "HEAD") || !isPagePath(url.pathname)) {
       return handler.fetch(...args);

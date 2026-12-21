@@ -81,7 +81,7 @@ const heroStats = [
 
 // Responsive WebP versions of the hero portrait (the page's LCP image).
 const HERO_SRCSET =
-  "/ambesh-hero-cutout-400.webp 400w, /ambesh-hero-cutout-640.webp 640w, /ambesh-hero-cutout-940.webp 940w";
+  "/ambesh-kumar-tiwari-ai-educator-400.webp 400w, /ambesh-kumar-tiwari-ai-educator-640.webp 640w, /ambesh-kumar-tiwari-ai-educator-940.webp 940w";
 const HERO_SIZES = "(min-width: 1024px) 480px, 90vw";
 
 // AI logos sit exactly on the dotted orbit: each one is placed by its angle on
@@ -326,7 +326,7 @@ function HomePage() {
                     ))}
                   </div>
                   <img
-                    src="/ambesh-hero-cutout-640.webp"
+                    src="/ambesh-kumar-tiwari-ai-educator-640.webp"
                     srcSet={HERO_SRCSET}
                     sizes={HERO_SIZES}
                     width={940}
@@ -491,7 +491,7 @@ function HomePage() {
                 title: cms.howIHelp?.card1_title || "Build.",
                 eyebrow: cms.howIHelp?.card1_eyebrow || "AI Solutions & Automation",
                 desc: cms.howIHelp?.card1_desc || "I build AI products and intelligent systems that simplify work and unlock new possibilities for businesses.",
-                image: "/service-os.webp",
+                image: "/ai-business-operating-system-dashboards.webp",
                 href: "/ventures",
                 cta: "Explore My Ventures",
               },
@@ -500,7 +500,7 @@ function HomePage() {
                 title: cms.howIHelp?.card2_title || "Advise.",
                 eyebrow: cms.howIHelp?.card2_eyebrow || "AI Strategy & Adoption",
                 desc: cms.howIHelp?.card2_desc || "I help business leaders identify AI opportunities, make informed decisions and move from exploration to implementation.",
-                image: "/service-transformation.webp",
+                image: "/ai-business-transformation-strategy.webp",
                 href: "/contact",
                 search: { service: "strategy" },
                 cta: "Work With Me",
@@ -510,7 +510,7 @@ function HomePage() {
                 title: cms.howIHelp?.card3_title || "Educate.",
                 eyebrow: cms.howIHelp?.card3_eyebrow || "AI Training & Speaking",
                 desc: cms.howIHelp?.card3_desc || "I help teams and professionals understand AI, develop practical skills and confidently apply them in everyday work.",
-                image: "/service-ai-training.webp",
+                image: "/corporate-ai-training-workshop.webp",
                 href: "https://bdatechnologies.com/ai-training",
                 cta: "Explore Training",
               },
@@ -771,37 +771,37 @@ function HomePage() {
               {
                 title: "Landmark Group, Dubai",
                 desc: "Hands-on AI and n8n automation workshop for non-technical teams.",
-                image: "/training/landmark-group-dubai.webp",
+                image: "/training/ai-training-landmark-group-dubai.webp",
                 href: "/training/ai-training-in-landmark-group",
               },
               {
                 title: "Tata Digital",
                 desc: "Team contribution: AI modules, assignments, capstone and learner support.",
-                image: "/service-transformation.webp",
+                image: "/ai-business-transformation-strategy.webp",
                 href: "/training/ai-training-in-tata-digital",
               },
               {
                 title: "NICASA of NIRC of ICAI",
                 desc: "AI training for finance professionals across ICAI chapters.",
-                image: "/training/icai-nirc-new-delhi.webp",
+                image: "/training/ai-training-icai-nirc-new-delhi.webp",
                 href: "/training",
               },
               {
                 title: "Ministry of Finance, Tanzania",
                 desc: "AI awareness & practical use program for government officials.",
-                image: "/training/ministry-of-finance-tanzania.webp",
+                image: "/training/ai-training-ministry-of-finance-tanzania.webp",
                 href: "/training/ai-training-in-ministry-of-finance-tanzania",
               },
               {
                 title: "Future Engagements",
                 desc: "New case studies and training programs are added regularly.",
-                image: "/service-os.webp",
+                image: "/ai-business-operating-system-dashboards.webp",
                 href: "/training",
               },
               {
                 title: "Recent Workshops",
                 desc: "Fresh AI workshops and consulting across emerging industries.",
-                image: "/service-ai-training.webp",
+                image: "/corporate-ai-training-workshop.webp",
                 href: "/training",
               },
             ]}

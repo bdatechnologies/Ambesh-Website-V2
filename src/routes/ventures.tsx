@@ -31,7 +31,7 @@ export const Route = createFileRoute("/ventures")({
 });
 
 // Optional hero photo shown on the right of the page header. Leave undefined to show a placeholder.
-const HERO_PHOTO: string | undefined = "/ventures/hero.webp";
+const HERO_PHOTO: string | undefined = "/ventures/ambesh-kumar-tiwari-ventures-ai-automation.webp";
 
 type Tone = "mint" | "blue" | "sand";
 

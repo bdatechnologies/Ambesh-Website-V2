@@ -29,7 +29,7 @@ export const CHAPTER_CURIOUS_KID: StoryChapter = {
     "My parents saw an engineer in me. I saw endless possibilities in the things I could take apart and build again.",
   ],
   photo: {
-    image: "/story/childhood-school.jpg",
+    image: "/story/ambesh-kumar-tiwari-childhood-school-cadets.jpg",
     alt: "Ambesh with classmates in school uniform, performing at a school function",
     title: "Your childhood photograph",
     hint: "Original family or school photograph",
@@ -45,7 +45,7 @@ export const CHAPTER_EARLY_YEARS: StoryChapter = {
     "In 2017, I left my corporate job to pursue that dream. Life had different plans, but the discipline and sense of purpose stayed with me.",
   ],
   photo: {
-    image: "/story/early-years-defence.jpg",
+    image: "/story/ambesh-kumar-tiwari-defence-events.jpg",
     alt: "Collage of Ambesh at defence events: on the steps of an Indian Air Force jet, with Air Force officers, aiming a rifle, and at a defence exhibition stand",
     title: "College or early career photograph",
     hint: "Army selection memories, if available",
@@ -62,7 +62,7 @@ export const CHAPTER_ENTREPRENEUR: StoryChapter = {
     "Digital marketing paid the bills, but building products remained my passion. Social Phone, ApnaBharat, MilkMetrics and several other experiments followed.",
   ],
   photo: {
-    image: "/story/early-bda-office.jpg",
+    image: "/story/ambesh-kumar-tiwari-bda-technologies-office.jpg",
     alt: "Ambesh at his desk with a laptop in the early BDA Technologies office",
     title: "Early BDA office photograph",
     hint: "First team, workspace or product",

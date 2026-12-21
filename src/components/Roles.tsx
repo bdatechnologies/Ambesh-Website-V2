@@ -10,7 +10,7 @@ const r = {
 const CARDS = [
   {
     label: "01",
-    image: "/ambesh-tiwari.jpg",
+    image: "/ambesh-kumar-tiwari-portrait.jpg",
     alt: "Ambesh Kumar Tiwari, founder of BDA Technologies",
     position: "object-top",
     title: "Entrepreneur.",
@@ -27,7 +27,7 @@ const CARDS = [
   },
   {
     label: "03",
-    image: "/training/landmark-group-dubai.webp",
+    image: "/training/ai-training-landmark-group-dubai.webp",
     alt: "Ambesh with the Landmark Group team after an AI workshop in Dubai",
     position: "object-center",
     title: "Educator.",
