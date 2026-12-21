@@ -62,9 +62,13 @@ export function StarRow({
   label: string;
 }) {
   const step = 27; // 24px star + ~2px gap, in viewBox units
+  const viewWidth = step * (total - 1) + 24;
   return (
     <svg
-      viewBox={`0 0 ${step * (total - 1) + 24} 24`}
+      viewBox={`0 0 ${viewWidth} 24`}
+      // SVGs don't size their width from the viewBox reliably, so set the
+      // aspect ratio explicitly; the height class then fixes the width.
+      style={{ aspectRatio: `${viewWidth} / 24` }}
       fill="none"
       stroke="currentColor"
       strokeWidth={2}
@@ -74,9 +78,19 @@ export function StarRow({
       role="img"
       aria-label={label}
     >
-      {Array.from({ length: total }, (_, i) => (
-        <use key={i} href={`#${STAR_SYMBOL_ID}`} x={i * step} className={i < filled ? filledClass : emptyClass} />
-      ))}
+      {/* Filled colour is set once on the group; only empty stars override it. */}
+      <g className={filledClass}>
+        {Array.from({ length: total }, (_, i) => (
+          <use
+            key={i}
+            href={`#${STAR_SYMBOL_ID}`}
+            x={i * step}
+            width={24}
+            height={24}
+            className={i < filled ? undefined : emptyClass}
+          />
+        ))}
+      </g>
     </svg>
   );
 }

@@ -94,8 +94,10 @@ const heroStats = [
 
 // Responsive WebP versions of the hero portrait (the page's LCP image).
 const HERO_SRCSET =
-  "/ambesh-kumar-tiwari-ai-educator-400.webp 400w, /ambesh-kumar-tiwari-ai-educator-640.webp 640w, /ambesh-kumar-tiwari-ai-educator-940.webp 940w";
-const HERO_SIZES = "(min-width: 1024px) 480px, 90vw";
+  "/ambesh-kumar-tiwari-ai-educator-400.webp 400w, /ambesh-kumar-tiwari-ai-educator-640.webp 640w, /ambesh-kumar-tiwari-ai-educator-720.webp 720w, /ambesh-kumar-tiwari-ai-educator-940.webp 940w";
+// The portrait shows at about 87% of the viewport width on phones; this lets
+// phones pick the 640px file instead of the 940px one.
+const HERO_SIZES = "(min-width: 1024px) 480px, 87vw";
 
 // AI logos sit exactly on the dotted orbit: each one is placed by its angle on
 // the circle (degrees, 90 = top), so the line always passes through its centre.
@@ -113,7 +115,7 @@ const HERO_AI_LOGOS = [
 
 const proofLogos = [
   { name: "Forbes India", src: "/logos/forbes-india.svg", width: 367, height: 100, className: "h-5 sm:h-8" },
-  { name: "Mid-day", src: "/logos/mid-day.png", width: 600, height: 136, className: "h-5 sm:h-8" },
+  { name: "Mid-day", src: "/logos/mid-day.webp", width: 300, height: 68, className: "h-5 sm:h-8" },
   { name: "Disrupt", src: "/logos/disrupt.png", width: 300, height: 150, className: "h-10 sm:h-14" },
   { name: "Navbharat Times", src: "/logos/navbharat-times.png", width: 366, height: 149, className: "h-5 sm:h-8" },
   { name: "Dailyhunt", src: "/logos/dailyhunt-full.png", width: 300, height: 150, className: "h-8 sm:h-16" },
