@@ -151,7 +151,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "Since 2023, Ambesh Kumar Tiwari has conducted more than ten AI sessions for the Institute of Company Secretaries of India (ICSI), reaching a reported 3,000+ professionals.",
     photos: [],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -214,7 +214,7 @@ export const ENGAGEMENTS: Engagement[] = [
       },
     ],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -273,7 +273,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "Ambesh delivered recurring five-day AI training programmes for Bank of Tanzania professionals through Traincrest.",
     photos: [],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -335,7 +335,7 @@ export const ENGAGEMENTS: Engagement[] = [
       },
     ],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -390,7 +390,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "Ambesh and his team worked directly with Tata Digital to support an online AI learning programme associated with Tata Neu.",
     photos: [],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -444,7 +444,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "Ambesh was invited by IEEE, Visakhapatnam, to deliver an online session on how engineers can use AI in 2023.",
     photos: [],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -495,7 +495,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "Ambesh delivered AI-focused online sessions for members of IFERP (Institute For Engineering Research and Publication) during 2023 and 2024 as an invited speaker and trainer.",
     photos: [],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -546,7 +546,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "Ambesh was invited by Growth School as a mentor to deliver a live guest training session on Gen AI in B2B Business in 2024.",
     photos: [],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -599,7 +599,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "In 2025, Ambesh delivered a four-day AI training programme for five professionals from the Bank of Sudan in Gurugram, India, through Traincrest.",
     photos: [],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
 ];
