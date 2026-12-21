@@ -3245,22 +3245,41 @@ html:not(.dark) .app-shell:has(main section.hero-tint) .home-top-grey {
   background-color: transparent;
 }
 
-/* Heroes paint a grey grid layer (.home-grid-light) over the tinted panel, but
-   overflow:hidden clips it out of the transparent top border that runs behind
-   the fixed header, so that strip showed the blue tint instead. Where the grey
-   layer exists, give the panel itself the same plain grey so the area behind
-   the header matches the hero on every page. */
-html:not(.dark) main section.hero-tint:has(> .home-grid-light) {
-  background-color: oklch(0.975 0.005 250) !important;
-  background-image: none !important;
-}
+/* In the utilities layer so its !important beats the layered
+   .premium-canvas.bg-premium-side-gradient background (higher specificity). */
+@layer utilities {
+  /* Every hero uses the Insights look: plain grey with an even, clearly
+     visible 56px grid that runs right up behind the fixed header.
+     - The panel paints the grid itself, offset by the header strip height so
+       its lines line up with the grid layer below the strip.
+     - The grid layer's own faded grid is hidden, so the grid reads the same
+       on short heroes as on the tall Insights hero. */
+  html:not(.dark) main section.hero-tint {
+    --hero-strip: 4rem;
+    background-color: oklch(0.975 0.005 250) !important;
+    background-image:
+      linear-gradient(to right, oklch(0.18 0.04 260 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.18 0.04 260 / 0.06) 1px, transparent 1px) !important;
+    background-size: 56px 56px, 56px 56px !important;
+    background-position:
+      -1px calc(var(--hero-strip) - 1px),
+      -1px calc(var(--hero-strip) - 1px) !important;
+  }
 
-/* Heroes without the grey layer (engagement pages, profile, why-ambesh) get
-   the same grey and faint grid directly, so every page's hero matches. */
-html:not(.dark) main section.hero-tint:not(:has(> .home-grid-light)) {
-  background-color: oklch(0.975 0.005 250) !important;
-  background-image:
-    linear-gradient(to right, oklch(0.18 0.04 260 / 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(0.18 0.04 260 / 0.035) 1px, transparent 1px) !important;
-  background-size: 56px 56px, 56px 56px !important;
+  @media (min-width: 768px) {
+    html:not(.dark) main section.hero-tint { --hero-strip: 5rem; }
+  }
+
+  @media (min-width: 1280px) {
+    html:not(.dark) main section.hero-tint { --hero-strip: 6rem; }
+  }
+
+  html:not(.dark) main section.hero-tint > .home-grid-light {
+    background-color: transparent;
+  }
+
+  /* The panel already draws the grid; hide the layer's copy so lines aren't doubled. */
+  html:not(.dark) main section.hero-tint > .home-grid-light::after {
+    display: none;
+  }
 }
