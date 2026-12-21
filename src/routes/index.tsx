@@ -553,12 +553,14 @@ function HomePage() {
                       }`}
                   />
 
-                  {/* Gradient Overlay */}
+                  {/* Gradient Overlay: dark only behind the text, so the photo stays bright above it. */}
                   <div
-                    className={`absolute inset-0 transition-opacity duration-1500 ${isHovered
-                        ? "bg-gradient-to-t from-black/95 via-black/55 to-black/15"
-                        : "bg-gradient-to-t from-black/95 via-black/75 to-black/40"
-                      }`}
+                    className="absolute inset-0 transition-[background] duration-1500"
+                    style={{
+                      background: isHovered
+                        ? "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0.1) 70%, rgba(0,0,0,0) 100%)"
+                        : "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.68) 45%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0.05) 100%)",
+                    }}
                   />
 
                   {/* Service Number Badge */}
@@ -567,7 +569,7 @@ function HomePage() {
                   </span>
 
                   {/* Card Content */}
-                  <div className="relative p-6 md:p-8 w-full">
+                  <div className="relative w-full p-6 [text-shadow:0_1px_10px_rgba(0,0,0,0.55)] md:p-8">
                     <h3
                       className={`font-display leading-tight tracking-tight text-white transition-all duration-1000 ${isHovered
                           ? "text-2xl md:text-[30px] font-extrabold"
