@@ -6,6 +6,8 @@ export type ServiceCarouselCard = {
   image: string;
   /** Describes the photo for screen readers and search; falls back to the title. */
   alt?: string;
+  /** "contain" shows a wide group photo whole, over a blurred copy of itself, instead of cropping its edges. */
+  fit?: "cover" | "contain";
   title: string;
   desc: string;
   href: string;
@@ -113,13 +115,36 @@ export function ServiceCarousel({ cards, className = "" }: ServiceCarouselProps)
             aria-hidden
           />
         )}
-        {/* Full-bleed image — object-cover always fills 100% */}
-        <img
-          src={card.image}
-          alt={card.alt || card.title}
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        {card.fit === "contain" ? (
+          <>
+            {/* Blurred, darkened copy fills the frame; the full photo sits on top, uncropped. */}
+            <img
+              src={card.image}
+              alt=""
+              aria-hidden
+              loading="lazy"
+              className="absolute inset-0 h-full w-full scale-125 object-cover blur-2xl brightness-[0.45] saturate-[0.8]"
+            />
+            <img
+              src={card.image}
+              alt={card.alt || card.title}
+              loading="lazy"
+              className="absolute inset-x-0 top-[8%] w-full object-contain"
+              style={{
+                maskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
+                WebkitMaskImage: "linear-gradient(to bottom, black 78%, transparent 100%)",
+              }}
+            />
+          </>
+        ) : (
+          /* Full-bleed image — object-cover always fills 100% */
+          <img
+            src={card.image}
+            alt={card.alt || card.title}
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
 
         {/* Subtle gradient only at very bottom for text legibility */}
         <div
