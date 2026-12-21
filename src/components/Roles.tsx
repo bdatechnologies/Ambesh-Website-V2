@@ -18,8 +18,8 @@ const CARDS = [
   },
   {
     label: "02",
-    image: "/ambesh-kumar-tiwari-receiving-award.webp" as string | undefined,
-    alt: "Ambesh Kumar Tiwari receiving an award on stage",
+    image: "/ambesh-kumar-tiwari-ai-excellence-award.webp" as string | undefined,
+    alt: "Ambesh Kumar Tiwari receiving an AI Excellence Award trophy on stage",
     position: "object-center",
     title: "Builder.",
     body: "I've built things since childhood, from broken toys to technology products. Today, AI lets me bring ideas to life that once seemed out of reach.",
