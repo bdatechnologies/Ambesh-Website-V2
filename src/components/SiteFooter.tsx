@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Reveal } from "@/components/Reveal";
 
 const ASK_AI_PROMPT = [
@@ -11,7 +11,9 @@ const ASK_AI_PROMPT = [
 const q = encodeURIComponent(ASK_AI_PROMPT);
 
 // Official logos live in /public/ai-logos.
-const ASK_AI: { name: string; href: string; icon: ReactNode }[] = [
+// Gemini's web app ignores a prompt in its link, so its button copies the prompt
+// to the clipboard instead and tells the visitor to paste it.
+const ASK_AI: { name: string; href: string; icon: ReactNode; copyPrompt?: boolean }[] = [
   {
     name: "ChatGPT",
     href: `https://chatgpt.com/?q=${q}`,
@@ -34,6 +36,7 @@ const ASK_AI: { name: string; href: string; icon: ReactNode }[] = [
   {
     name: "Gemini",
     href: "https://gemini.google.com/app",
+    copyPrompt: true,
     icon: <img src="/logos/ai/gemini.svg" alt="" loading="lazy" className="h-full w-full object-contain" />,
   },
 ];
@@ -56,6 +59,13 @@ const SOCIALS: { icon: ReactNode; href: string; label: string }[] = [
 ];
 
 export function SiteFooter() {
+  const [copiedFor, setCopiedFor] = useState<string | null>(null);
+  useEffect(() => {
+    if (!copiedFor) return;
+    const t = setTimeout(() => setCopiedFor(null), 6000);
+    return () => clearTimeout(t);
+  }, [copiedFor]);
+
   return (
     <footer className="site-footer relative border-t border-rule">
       {/* Fine accent hairline along the top edge */}
@@ -105,7 +115,14 @@ export function SiteFooter() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Ask ${ai.name} about Ambesh Kumar Tiwari`}
-                        title={`Ask ${ai.name}`}
+                        title={ai.copyPrompt ? `Ask ${ai.name} (prompt is copied for you to paste)` : `Ask ${ai.name}`}
+                        onClick={() => {
+                          if (!ai.copyPrompt) return;
+                          navigator.clipboard?.writeText(ASK_AI_PROMPT).then(
+                            () => setCopiedFor(ai.name),
+                            () => setCopiedFor(null),
+                          );
+                        }}
                         className="flex h-9 w-9 items-center justify-center rounded-full transition-all hover:bg-ink/5 hover:scale-110"
                       >
                         <span className="block h-5 w-5">{ai.icon}</span>
@@ -113,6 +130,13 @@ export function SiteFooter() {
                     </li>
                   ))}
                 </ul>
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className={`mt-2 max-w-[16rem] text-xs text-ink-muted transition-opacity md:text-center ${copiedFor ? "opacity-100" : "opacity-0"}`}
+                >
+                  {copiedFor ? `Prompt copied. Paste it into ${copiedFor} (Ctrl+V or ⌘V).` : "\u00a0"}
+                </p>
               </div>
             </div>
 
