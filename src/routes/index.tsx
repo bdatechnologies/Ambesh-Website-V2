@@ -818,10 +818,11 @@ function HomePage() {
                 href: "/training",
               },
               {
-                title: "Tata Digital",
-                desc: "Team contribution: AI modules, assignments, capstone and learner support.",
-                image: "/ai-business-transformation-strategy.webp",
-                href: "/training/ai-training-in-tata-digital",
+                title: "LoanOne",
+                desc: "Hands-on AI training session with the LoanOne team.",
+                image: "/training/ai-training-loanone-team.webp",
+                alt: "Ambesh Kumar Tiwari with the LoanOne team after an AI training session",
+                href: "/training",
               },
             ]}
           />
