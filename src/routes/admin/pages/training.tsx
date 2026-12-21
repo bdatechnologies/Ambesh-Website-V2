@@ -74,7 +74,7 @@ const EXACT_DEFAULT_TRAINING_CONTENT = {
     p4_audience: "Technology teams and advanced users",
     p4_body: "Build intelligent workflows, explore AI agents and automate repetitive tasks.",
     p4_duration: "One-day / Multi-day",
-    p5_title: "AI Keynotes & Masterclasses",
+    p5_title: "AI Keynotes & Workshops",
     p5_audience: "Conferences and institutional events",
     p5_body: "Understand emerging AI opportunities and prepare for a changing world of work.",
     p5_duration: "Custom duration",
