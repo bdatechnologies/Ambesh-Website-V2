@@ -29,7 +29,8 @@ export const CHAPTER_CURIOUS_KID: StoryChapter = {
     "My parents saw an engineer in me. I saw endless possibilities in the things I could take apart and build again.",
   ],
   photo: {
-    alt: "Ambesh as a child",
+    image: "/story/childhood-school.jpg",
+    alt: "Ambesh with classmates in school uniform, performing at a school function",
     title: "Your childhood photograph",
     hint: "Original family or school photograph",
     tone: "sand",

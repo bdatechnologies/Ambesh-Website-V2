@@ -51,7 +51,12 @@ function ChapterRow({ chapter }: { chapter: StoryChapter }) {
     <Reveal>
       <div className="grid items-start gap-8 md:grid-cols-2 md:gap-10">
         <div className={chapter.photoRight ? "md:order-2" : ""}>
-          <Photo photo={chapter.photo} className="aspect-[4/3] md:aspect-auto md:min-h-[24rem]" />
+          <Photo
+            photo={chapter.photo}
+            // Real photos keep their own shape so nobody is cropped out;
+            // placeholders fill a fixed block.
+            className={chapter.photo.image ? "h-auto shadow-lift" : "aspect-[4/3] md:aspect-auto md:min-h-[24rem]"}
+          />
         </div>
         <div className={chapter.photoRight ? "md:order-1" : ""}>
           <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent">
