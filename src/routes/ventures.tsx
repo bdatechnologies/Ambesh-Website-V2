@@ -313,8 +313,8 @@ function VenturesPage() {
           verticalVignetteSize={60}
         />
         <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
-        <div className="container-edit relative pb-14 pt-10 md:pb-16 md:pt-14">
-          <div className="grid items-center gap-12 md:grid-cols-12 md:gap-16">
+        <div className="container-edit relative pt-10 pb-16 md:pt-14 md:pb-20">
+          <div className="grid items-center gap-16 md:grid-cols-12 md:gap-16">
             <div className="md:col-span-7">
               <Reveal eager>
                 <p className="eyebrow eyebrow-blue inline-flex">What I build</p>
@@ -383,8 +383,17 @@ function VenturesPage() {
             </Reveal>
           </div>
 
-          <Reveal delay={500}>
-            <ul className="mt-14 flex flex-wrap items-center justify-between gap-x-8 gap-y-6 border-t border-rule pt-10">
+        </div>
+      </section>
+
+      {/* VENTURE LOGOS (same band style as the Book page's "Featured in") */}
+      <section className="relative bg-canvas py-6">
+        <div className="container-edit">
+          <Reveal eager>
+            <p className="text-center text-xs uppercase tracking-widest text-ink-muted">My ventures</p>
+          </Reveal>
+          <Reveal delay={150}>
+            <ul className="mt-5 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 md:gap-x-16">
               {VENTURES.filter((v) => !HIDDEN_FROM_STRIP.has(v.name)).map((v) => (
                 <li key={v.name} className="flex items-center justify-center">
                   {v.logo ? (

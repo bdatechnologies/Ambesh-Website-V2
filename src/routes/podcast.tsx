@@ -147,8 +147,8 @@ function PodcastPage() {
           horizontalVignetteSize={80}
           verticalVignetteSize={60}
         />
-        <div className="container-edit relative pb-10 pt-10 md:pb-14 md:pt-14">
-          <div className="grid items-center gap-10 md:grid-cols-12 md:gap-14">
+        <div className="container-edit relative pt-10 pb-16 md:pt-14 md:pb-20">
+          <div className="grid items-center gap-16 md:grid-cols-12 md:gap-16">
             <div className="md:col-span-7">
               <Reveal eager>
                 <p className="eyebrow eyebrow-blue inline-flex">The podcast</p>
@@ -195,25 +195,29 @@ function PodcastPage() {
             </Reveal>
           </div>
 
-          <Reveal delay={450} eager>
-            <div className="mt-12 border-t border-rule pt-8">
-              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
-                <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-ink-muted">
-                  Listen on
-                </p>
-                {platformLinks.map((p) => (
-                  <a
-                    key={p.name}
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 text-sm font-semibold text-ink-soft transition-colors hover:text-ink"
-                  >
-                    <img src={p.logo} alt="" className="h-5 w-5 shrink-0 rounded-[4px] object-contain" />
-                    {p.name}
-                  </a>
-                ))}
-              </div>
+        </div>
+      </section>
+
+      {/* LISTEN ON (same band style as the Book page's "Featured in") */}
+      <section className="relative bg-canvas py-6">
+        <div className="container-edit">
+          <Reveal eager>
+            <p className="text-center text-xs uppercase tracking-widest text-ink-muted">Listen on</p>
+          </Reveal>
+          <Reveal delay={150}>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:gap-x-12">
+              {platformLinks.map((p) => (
+                <a
+                  key={p.name}
+                  href={p.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 text-sm font-semibold text-ink-soft transition-colors hover:text-ink"
+                >
+                  <img src={p.logo} alt="" className="h-5 w-5 shrink-0 rounded-[4px] object-contain" />
+                  {p.name}
+                </a>
+              ))}
             </div>
           </Reveal>
         </div>
