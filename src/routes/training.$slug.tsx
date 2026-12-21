@@ -187,7 +187,7 @@ function EngagementPage() {
           </section>
 
           {(morePhotos.length > 0 || !e.published) && (
-            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+            <div className={`mt-10 grid gap-4 sm:grid-cols-2 ${morePhotos.length === 3 ? "lg:grid-cols-3" : ""}`}>
               {morePhotos.map((ph) => (
                 <figure key={ph.src} className="overflow-hidden rounded-2xl border border-rule">
                   <img

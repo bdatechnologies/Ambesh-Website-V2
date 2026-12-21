@@ -96,11 +96,11 @@ const TRUSTED_ORGS: { name: string; slug: string; logo?: string; w?: number; h?:
   { name: "Landmark Group", slug: "ai-training-in-landmark-group", logo: "/logos/landmark-group.png", w: 253, h: 78 },
   { name: "Tata Digital", slug: "ai-training-in-tata-digital", logo: "/logos/clients/tata-digital.png", w: 112, h: 71 },
   { name: "Ministry of Finance, Tanzania", slug: "ai-training-in-ministry-of-finance-tanzania", logo: "/logos/tanzania-mof.png", w: 300, h: 297 },
-  { name: "Bank of Tanzania", slug: "ai-training-in-bank-of-tanzania" },
-  { name: "Bank of Sudan", slug: "ai-training-in-bank-of-sudan" },
-  { name: "IEEE", slug: "ai-training-in-ieee" },
-  { name: "IFERP", slug: "ai-training-in-iferp" },
-  { name: "Growth School", slug: "ai-training-in-growth-school" },
+  { name: "Bank of Tanzania", slug: "ai-training-in-bank-of-tanzania", logo: "/logos/clients/bank-of-tanzania.webp", w: 226, h: 221 },
+  { name: "Bank of Sudan", slug: "ai-training-in-bank-of-sudan", logo: "/logos/clients/central-bank-of-sudan.webp", w: 217, h: 154 },
+  { name: "IEEE", slug: "ai-training-in-ieee", logo: "/logos/clients/ieee.webp", w: 480, h: 141 },
+  { name: "IFERP", slug: "ai-training-in-iferp", logo: "/logos/clients/iferp.webp", w: 480, h: 168 },
+  { name: "Growth School", slug: "ai-training-in-growth-school", logo: "/logos/clients/growth-school.webp", w: 480, h: 205 },
 ];
 
 function parseStat(
@@ -290,14 +290,14 @@ function TrainingPage() {
           >
             Organisations I have delivered AI education for
           </p>
-          <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
+          <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-6 lg:gap-x-9">
             {TRUSTED_ORGS.map((o) => (
               <li key={o.name}>
                 <Link
                   to="/training/$slug"
                   params={{ slug: o.slug }}
                   title={o.name}
-                  className="flex h-12 items-center opacity-75 grayscale transition hover:opacity-100 hover:grayscale-0"
+                  className="flex h-12 items-center transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   {o.logo ? (
                     <img
@@ -307,7 +307,7 @@ function TrainingPage() {
                       height={o.h}
                       loading="lazy"
                       decoding="async"
-                      className="h-10 w-auto object-contain"
+                      className="h-10 w-auto max-w-[7.5rem] object-contain"
                     />
                   ) : (
                     <span className="font-display text-lg font-extrabold tracking-tight text-ink">{o.name}</span>
@@ -402,6 +402,41 @@ function TrainingPage() {
         </div>
       </section>
 
+      {/* ENGAGEMENTS (all nine documented engagements) */}
+      <section
+        id="engagements"
+        className="relative isolate scroll-mt-24 overflow-hidden bg-premium-side-gradient py-14 md:py-24 lg:py-32"
+      >
+        <GridVignetteBackground
+          className="hidden dark:block opacity-40"
+          x={50}
+          y={50}
+          intensity={100}
+          size={48}
+          horizontalVignetteSize={80}
+          verticalVignetteSize={60}
+        />
+        <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
+        <div className="container-edit relative">
+          <Reveal>
+            <p className="eyebrow flex items-center gap-2">
+              <MapPin className="h-3.5 w-3.5" /> {cms.engagements.eyebrow}
+            </p>
+            <h2 className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] md:text-5xl text-ink">
+              <RichHeading text={cms.engagements.heading} />
+            </h2>
+          </Reveal>
+
+          <EngagementGrid />
+        </div>
+      </section>
+
+      {/* VERIFIED TESTIMONIALS (hidden live until approved quotes are added) */}
+      <TrainingTestimonials />
+
+      {/* INDUSTRIES */}
+      <TrainingIndustries />
+
       {/* BEYOND THE CLASSROOM */}
       <section id="beyond-the-classroom" className="relative bg-canvas pb-14 md:pb-24 lg:pb-32">
         <div className="container-edit">
@@ -494,41 +529,6 @@ function TrainingPage() {
           </div>
         </div>
       </section>
-
-      {/* ENGAGEMENTS (all nine documented engagements) */}
-      <section
-        id="engagements"
-        className="relative isolate scroll-mt-24 overflow-hidden bg-premium-side-gradient py-14 md:py-24 lg:py-32"
-      >
-        <GridVignetteBackground
-          className="hidden dark:block opacity-40"
-          x={50}
-          y={50}
-          intensity={100}
-          size={48}
-          horizontalVignetteSize={80}
-          verticalVignetteSize={60}
-        />
-        <div className="home-grid-light pointer-events-none absolute inset-0" aria-hidden />
-        <div className="container-edit relative">
-          <Reveal>
-            <p className="eyebrow flex items-center gap-2">
-              <MapPin className="h-3.5 w-3.5" /> {cms.engagements.eyebrow}
-            </p>
-            <h2 className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] md:text-5xl text-ink">
-              <RichHeading text={cms.engagements.heading} />
-            </h2>
-          </Reveal>
-
-          <EngagementGrid />
-        </div>
-      </section>
-
-      {/* VERIFIED TESTIMONIALS (hidden live until approved quotes are added) */}
-      <TrainingTestimonials />
-
-      {/* INDUSTRIES */}
-      <TrainingIndustries />
 
       {/* FAQ */}
       <TrainingFaq />

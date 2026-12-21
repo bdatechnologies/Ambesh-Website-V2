@@ -149,9 +149,38 @@ export const ENGAGEMENTS: Engagement[] = [
     seoTitle: "ICSI | AI Education Engagement | Ambesh Kumar Tiwari",
     metaDescription:
       "Since 2023, Ambesh Kumar Tiwari has conducted more than ten AI sessions for the Institute of Company Secretaries of India (ICSI), reaching a reported 3,000+ professionals.",
-    photos: [],
+    photos: [
+      {
+        src: "/training/ai-training-icsi-nirc-group-new-delhi.webp",
+        alt: "Ambesh Kumar Tiwari with company secretaries after the ICSI-NIRC certificate course on AI in New Delhi",
+        caption: "ICSI Certificate Course on AI for Company Secretaries, ICSI-NIRC, New Delhi.",
+        width: 1600,
+        height: 700,
+      },
+      {
+        src: "/training/ambesh-kumar-tiwari-icsi-certificate-course-ai-company-secretaries.webp",
+        alt: "Ambesh Kumar Tiwari presenting AI-Assisted Secretarial Practice at the ICSI-NIRC certificate course on AI",
+        caption: "Session on AI-Assisted Secretarial Practice, ICSI-NIRC, New Delhi.",
+        width: 1200,
+        height: 900,
+      },
+      {
+        src: "/training/ambesh-kumar-tiwari-guest-speaker-icsi-punjab-state-conference.webp",
+        alt: "Ambesh Kumar Tiwari honoured as guest speaker at the ICSI Punjab State Conference 2026",
+        caption: "Guest speaker, ICSI Punjab State Conference 2026.",
+        width: 1200,
+        height: 900,
+      },
+      {
+        src: "/training/ambesh-kumar-tiwari-icsi-bareilly-chapter-teachers-conference.webp",
+        alt: "Ambesh Kumar Tiwari felicitated at the ICSI Bareilly Chapter Teachers' Conference on artificial intelligence",
+        caption: "Teachers' Conference, ICSI Bareilly Chapter.",
+        width: 1200,
+        height: 900,
+      },
+    ],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -214,7 +243,7 @@ export const ENGAGEMENTS: Engagement[] = [
       },
     ],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -273,7 +302,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "Ambesh delivered recurring five-day AI training programmes for Bank of Tanzania professionals through Traincrest.",
     photos: [],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -335,7 +364,7 @@ export const ENGAGEMENTS: Engagement[] = [
       },
     ],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -390,7 +419,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "Ambesh and his team worked directly with Tata Digital to support an online AI learning programme associated with Tata Neu.",
     photos: [],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -444,7 +473,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "Ambesh was invited by IEEE, Visakhapatnam, to deliver an online session on how engineers can use AI in 2023.",
     photos: [],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -495,7 +524,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "Ambesh delivered AI-focused online sessions for members of IFERP (Institute For Engineering Research and Publication) during 2023 and 2024 as an invited speaker and trainer.",
     photos: [],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -546,7 +575,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "Ambesh was invited by Growth School as a mentor to deliver a live guest training session on Gen AI in B2B Business in 2024.",
     photos: [],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
   {
@@ -599,7 +628,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "In 2025, Ambesh delivered a four-day AI training programme for five professionals from the Bank of Sudan in Gurugram, India, through Traincrest.",
     photos: [],
     evidenceLinks: [],
-    published: false,
+    published: true,
     lastUpdated: "2026-12-15",
   },
 ];

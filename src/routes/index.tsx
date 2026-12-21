@@ -518,7 +518,7 @@ function HomePage() {
                 imageAlt: "Ambesh Kumar Tiwari speaking at the ICSI-NIRC certificate course on AI in New Delhi",
                 // Keep the face in view as the card widens on hover.
                 imagePosition: "50% 15%",
-                href: "https://bdatechnologies.com/ai-training",
+                href: "/training",
                 cta: "Explore Training",
               },
             ].map(({ num, title, eyebrow, desc, image, imageAlt, imagePosition, href, cta, search }: any, i) => {
