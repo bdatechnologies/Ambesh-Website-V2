@@ -11,6 +11,7 @@ import { SITE_URL, DEFAULT_OG_IMAGE, jsonLd, siteGraph } from "@/lib/seo";
 import { applyElevenLabsTheme, applyElevenLabsLayout } from "@/lib/elevenLabsTheme";
 import { enhanceElevenLabsAnimations, updateElevenLabsOrbTheme } from "@/lib/elevenLabsAnimations";
 import { setupElevenLabsCollapse } from "@/lib/elevenLabsCollapse";
+import { captureAttribution, installVentureLinkTagging } from "@/lib/attribution";
 
 import appCss from "../styles.css?url";
 
@@ -199,6 +200,13 @@ function RootComponent() {
       return () => clearTimeout(timer);
     }
   }, [location.pathname, displayPath]);
+
+  // Remember where the visitor came from (UTMs / referrer) and tag links to
+  // Ambesh's ventures with ambesh.com UTMs.
+  useEffect(() => {
+    captureAttribution();
+    return installVentureLinkTagging();
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;

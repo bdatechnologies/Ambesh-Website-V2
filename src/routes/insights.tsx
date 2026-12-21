@@ -21,6 +21,7 @@ import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_INSIGHTS_CONTENT } from "@/lib/cms-defaults";
 import { RichHeading } from "@/components/RichHeading";
 import { submitLeadToGHL } from "@/lib/ghl";
+import { getAttribution } from "@/lib/attribution";
 
 export const Route = createFileRoute("/insights")({
   loader: async () => {
@@ -223,6 +224,7 @@ function InsightsPage() {
             email,
             serviceLabel: "Newsletter - Private Letter Signup",
             pageUrl: typeof window !== "undefined" ? window.location.href : "",
+            attribution: getAttribution(),
           },
         });
       }

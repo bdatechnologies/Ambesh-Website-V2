@@ -13,6 +13,7 @@ import { Reveal } from "@/components/Reveal";
 import { buildMeta, jsonLd, breadcrumbSchema, faqSchema, SITE_URL } from "@/lib/seo";
 import { whatsappUrl, WA_MESSAGES } from "@/lib/wa";
 import { submitLeadToGHL } from "@/lib/ghl";
+import { getAttribution } from "@/lib/attribution";
 import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_CONTACT_CONTENT } from "@/lib/cms-defaults";
@@ -186,6 +187,7 @@ function ContactPage() {
             challenge: field("challenge"),
             serviceLabel: isPodcast ? "Podcast guest pitch" : serviceLabel,
             pageUrl: typeof window !== "undefined" ? window.location.href : "",
+            attribution: getAttribution(),
           },
         });
       }
