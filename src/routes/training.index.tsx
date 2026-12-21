@@ -297,7 +297,7 @@ function TrainingPage() {
                   to="/training/$slug"
                   params={{ slug: o.slug }}
                   title={o.name}
-                  className="flex h-12 items-center opacity-75 grayscale transition hover:opacity-100 hover:grayscale-0"
+                  className="flex h-12 items-center transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   {o.logo ? (
                     <img
