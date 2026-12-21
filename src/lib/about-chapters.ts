@@ -45,7 +45,8 @@ export const CHAPTER_EARLY_YEARS: StoryChapter = {
     "In 2017, I left my corporate job to pursue that dream. Life had different plans, but the discipline and sense of purpose stayed with me.",
   ],
   photo: {
-    alt: "Ambesh during his college or early career years",
+    image: "/story/early-years-defence.jpg",
+    alt: "Collage of Ambesh at defence events: on the steps of an Indian Air Force jet, with Air Force officers, aiming a rifle, and at a defence exhibition stand",
     title: "College or early career photograph",
     hint: "Army selection memories, if available",
     tone: "sage",
