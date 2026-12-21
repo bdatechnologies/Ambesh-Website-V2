@@ -558,8 +558,8 @@ function HomePage() {
                     className="absolute inset-0 transition-[background] duration-1500"
                     style={{
                       background: isHovered
-                        ? "linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0.1) 70%, rgba(0,0,0,0) 100%)"
-                        : "linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.68) 45%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0.05) 100%)",
+                        ? "linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.78) 35%, rgba(0,0,0,0.45) 65%, rgba(0,0,0,0.15) 100%)"
+                        : "linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 40%, rgba(0,0,0,0.5) 68%, rgba(0,0,0,0.2) 100%)",
                     }}
                   />
 
