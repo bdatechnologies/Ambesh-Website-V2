@@ -121,13 +121,35 @@ export const personEntity = {
   ],
 };
 
+// Contact details and city are the ones already published on the site
+// (contact page, privacy policy and terms); no street address is published.
+export const BDA_EMAIL = "hello@ambesh.com";
+export const BDA_TELEPHONE = "+91-8929465115";
+
 export const bdaEntity = {
   "@type": "Organization",
   "@id": BDA_ID,
   name: "BDA Technologies",
+  legalName: "BDA Technologies Pvt. Ltd.",
   url: "https://bdatechnologies.com/",
   founder: { "@id": PERSON_ID },
   foundingDate: "2017",
+  email: BDA_EMAIL,
+  telephone: BDA_TELEPHONE,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Delhi",
+    addressRegion: "Delhi",
+    addressCountry: "IN",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    email: BDA_EMAIL,
+    telephone: BDA_TELEPHONE,
+    areaServed: ["IN", "AE", "TZ"],
+    availableLanguage: ["English", "Hindi"],
+  },
 };
 
 export const websiteEntity = {

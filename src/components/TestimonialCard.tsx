@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Facebook, Globe, Instagram, Linkedin, Mail, Quote, Star, Youtube } from "lucide-react";
+import { ArrowRight, Facebook, Globe, Instagram, Linkedin, Mail, Quote, Youtube } from "lucide-react";
+import { StarRow } from "@/components/StarIcon";
 import type { ReactNode } from "react";
 import type { Testimonial, TestimonialSource } from "@/lib/testimonials";
 
@@ -188,11 +189,13 @@ export function TestimonialCard({
         </p>
       )}
 
-      <div className="flex gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
-        {Array.from({ length: rating }).map((_, i) => (
-          <Star key={i} className="testimonial-star h-4 w-4 fill-current text-accent dark:text-white" />
-        ))}
-      </div>
+      <StarRow
+        total={rating}
+        heightClass="h-4"
+        className="testimonial-star"
+        filledClass="fill-current text-accent dark:text-white"
+        label={`${rating} out of 5 stars`}
+      />
 
       {t.highlight && (
         <p className="mt-4 w-fit rounded-full bg-accent-soft px-3 py-1 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-accent">

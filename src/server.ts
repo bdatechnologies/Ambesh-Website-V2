@@ -21,9 +21,13 @@ import { legacyImageRedirect, legacyRedirect } from "./lib/legacy-redirects";
 
 type FetchArgs = Parameters<typeof handler.fetch>;
 
-/** Page routes only: skip server functions, internal paths and files with an extension. */
-function isPagePath(pathname: string): boolean {
-  if (pathname.startsWith("/_") || pathname.startsWith("/api/")) return false;
+/**
+ * Page routes only: skip server functions, API routes and files with an
+ * extension. Only the framework's own `/_serverFn/` prefix is internal, so other
+ * underscore paths (for example `/__probe`) still get the Markdown 404.
+ */
+export function isPagePath(pathname: string): boolean {
+  if (pathname.startsWith("/_serverFn") || pathname.startsWith("/api/")) return false;
   return !/\.[a-z0-9]+$/i.test(pathname);
 }
 

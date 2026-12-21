@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ArrowUpRight, Globe, Star } from "lucide-react";
+import { ArrowUpRight, Globe } from "lucide-react";
+import { StarRow } from "@/components/StarIcon";
 import { GoogleLogo } from "@/components/TestimonialCard";
 import type { Testimonial } from "@/lib/testimonials";
 
@@ -19,16 +20,15 @@ function avatarColor(name: string) {
 }
 
 export function Stars({ rating, size = "h-3.5 w-3.5" }: { rating: number; size?: string }) {
+  const heightClass = size.split(/\s+/).find((c) => c.startsWith("h-")) ?? "h-3.5";
   return (
-    <span className="flex items-center gap-0.5" role="img" aria-label={`${rating} out of 5 stars`}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <Star
-          key={i}
-          className={`${size} ${i <= Math.round(rating) ? "fill-[#FBBC05] text-[#FBBC05]" : "fill-gray-200 text-gray-200 dark:fill-white/15 dark:text-white/15"}`}
-          aria-hidden
-        />
-      ))}
-    </span>
+    <StarRow
+      filled={Math.round(rating)}
+      heightClass={heightClass}
+      filledClass="fill-[#FBBC05] text-[#FBBC05]"
+      emptyClass="fill-gray-200 text-gray-200 dark:fill-white/15 dark:text-white/15"
+      label={`${rating} out of 5 stars`}
+    />
   );
 }
 
