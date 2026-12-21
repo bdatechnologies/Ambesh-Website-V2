@@ -10,24 +10,23 @@ const r = {
 const CARDS = [
   {
     label: "01",
-    image: "/ambesh-tiwari.jpg",
-    alt: "Ambesh Kumar Tiwari, founder of BDA Technologies",
-    position: "object-top",
+    image: "/ambesh-kumar-tiwari-with-bda-technologies-team.webp",
+    alt: "Ambesh Kumar Tiwari with his BDA Technologies team at a team celebration",
+    position: "object-center",
     title: "Entrepreneur.",
     body: "Since founding BDA Technologies in 2017, I've felt the excitement of building, the pain of failure and the satisfaction of creating something of value.",
   },
   {
     label: "02",
-    // Add a photo of you building (a product demo, your desk, a launch) and set its path here.
-    image: undefined as string | undefined,
-    alt: "Ambesh building an AI product",
+    image: "/ambesh-kumar-tiwari-receiving-award.webp" as string | undefined,
+    alt: "Ambesh Kumar Tiwari receiving an award on stage",
     position: "object-center",
     title: "Builder.",
     body: "I've built things since childhood, from broken toys to technology products. Today, AI lets me bring ideas to life that once seemed out of reach.",
   },
   {
     label: "03",
-    image: "/training/landmark-group-dubai.webp",
+    image: "/training/ai-training-landmark-group-dubai.webp",
     alt: "Ambesh with the Landmark Group team after an AI workshop in Dubai",
     position: "object-center",
     title: "Educator.",

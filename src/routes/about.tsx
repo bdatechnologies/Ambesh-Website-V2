@@ -105,7 +105,14 @@ function AboutPage() {
             </Reveal>
           </div>
           <Reveal delay={200} eager className="md:col-span-5">
-            <Monogram className="aspect-[4/5] w-full" since={cms.hero.since} />
+            <Monogram
+              className="aspect-[4/5] w-full"
+              since={cms.hero.since}
+              photo={{
+                src: "/ambesh-kumar-tiwari-author-ai-educator-delhi.webp",
+                alt: "Ambesh Kumar Tiwari smiling, seated in front of a bookshelf with a globe and podcast microphone",
+              }}
+            />
           </Reveal>
         </div>
       </section>

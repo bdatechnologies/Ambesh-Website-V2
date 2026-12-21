@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { legacyRedirect } from "./legacy-redirects.ts";
+import { legacyImageRedirect, legacyRedirect } from "./legacy-redirects.ts";
 
 test("old About URL redirects to /about, with or without trailing slash", () => {
   assert.equal(legacyRedirect("/about-ambesh-tiwari/"), "/about");
@@ -25,4 +25,12 @@ test("current pages and unknown paths are left alone", () => {
   for (const p of ["/", "/about", "/training", "/insights", "/contact", "/no-such-page"]) {
     assert.equal(legacyRedirect(p), null, p);
   }
+});
+
+test("renamed images point to their new descriptive file names", () => {
+  assert.equal(legacyImageRedirect("/service-os.webp"), "/ai-business-operating-system-dashboards.webp");
+  assert.equal(legacyImageRedirect("/ambesh-tiwari.jpg"), "/ambesh-kumar-tiwari-portrait.jpg");
+  assert.equal(legacyImageRedirect("/training/landmark-group-dubai.webp"), "/training/ai-training-landmark-group-dubai.webp");
+  assert.equal(legacyImageRedirect("/og-image.jpg"), null);
+  assert.equal(legacyImageRedirect("/ambesh-kumar-tiwari-portrait.jpg"), null);
 });

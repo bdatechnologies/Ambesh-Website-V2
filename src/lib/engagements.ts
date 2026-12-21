@@ -206,7 +206,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "Ambesh delivered an eight-hour, in-person workshop at Landmark Group's Dubai office through NetCom.",
     photos: [
       {
-        src: "/training/landmark-group-dubai.webp",
+        src: "/training/ai-training-landmark-group-dubai.webp",
         alt: "Workshop participants with Ambesh Kumar Tiwari at Landmark Group's office in Dubai",
         caption: "Landmark Group workshop, Dubai, October 2025.",
         width: 900,
@@ -326,7 +326,7 @@ export const ENGAGEMENTS: Engagement[] = [
       "Ambesh delivered a seven-day AI programme for five professionals from Tanzania's Ministry of Finance, through Traincrest.",
     photos: [
       {
-        src: "/training/ministry-of-finance-tanzania.webp",
+        src: "/training/ai-training-ministry-of-finance-tanzania.webp",
         alt: "Professionals from Tanzania's Ministry of Finance with Ambesh Kumar Tiwari during their AI programme in Gurugram",
         caption: "Ministry of Finance, Tanzania programme, Gurugram, 2024.",
         width: 900,

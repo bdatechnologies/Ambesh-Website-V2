@@ -4,6 +4,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export type ServiceCarouselCard = {
   image: string;
+  /** Describes the photo for screen readers and search; falls back to the title. */
+  alt?: string;
   title: string;
   desc: string;
   href: string;
@@ -114,7 +116,7 @@ export function ServiceCarousel({ cards, className = "" }: ServiceCarouselProps)
         {/* Full-bleed image — object-cover always fills 100% */}
         <img
           src={card.image}
-          alt={card.title}
+          alt={card.alt || card.title}
           loading="lazy"
           className="absolute inset-0 h-full w-full object-cover"
         />

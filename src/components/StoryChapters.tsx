@@ -46,12 +46,46 @@ function Photo({ photo, className = "" }: { photo: StoryPhoto; className?: strin
   );
 }
 
+/** One early product: the screenshot sits in its own tinted frame so it reads as a card, not part of the page. */
+function ProductCard({ photo, index }: { photo: StoryPhoto; index: number }) {
+  return (
+    <figure className="group flex flex-col rounded-[20px] border border-ink/10 bg-canvas p-2.5 shadow-lift transition-transform duration-300 hover:-translate-y-1 dark:border-white/10">
+      <div className="overflow-hidden rounded-[14px] bg-gradient-to-br from-[#e9edf5] to-[#dfe5f0] ring-1 ring-inset ring-ink/5 dark:from-white/5 dark:to-white/[0.02]">
+        {photo.image ? (
+          <img
+            src={photo.image}
+            alt={photo.alt}
+            loading="lazy"
+            className="aspect-[4/3] w-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <Photo photo={photo} className="aspect-[4/3] rounded-none" />
+        )}
+      </div>
+      <figcaption className="px-2.5 pb-2 pt-4">
+        <div className="flex items-baseline gap-3">
+          <span className="font-mono text-xs font-bold tracking-[0.18em] text-accent">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <span className="font-display text-lg font-bold tracking-tight text-ink">{photo.title}</span>
+        </div>
+        <p className="mt-1 pl-[2.1rem] text-sm text-ink-muted">{photo.hint}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
 function ChapterRow({ chapter }: { chapter: StoryChapter }) {
   return (
     <Reveal>
       <div className="grid items-start gap-8 md:grid-cols-2 md:gap-10">
         <div className={chapter.photoRight ? "md:order-2" : ""}>
-          <Photo photo={chapter.photo} className="aspect-[4/3] md:aspect-auto md:min-h-[24rem]" />
+          <Photo
+            photo={chapter.photo}
+            // Real photos keep their own shape so nobody is cropped out;
+            // placeholders fill a fixed block.
+            className={chapter.photo.image ? "h-auto shadow-lift" : "aspect-[4/3] md:aspect-auto md:min-h-[24rem]"}
+          />
         </div>
         <div className={chapter.photoRight ? "md:order-1" : ""}>
           <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent">
@@ -114,8 +148,8 @@ export function StoryChapters() {
 
       <Reveal>
         <div className="grid gap-4 md:grid-cols-3 md:gap-5">
-          {STORY_PRODUCTS.map((p) => (
-            <Photo key={p.title} photo={p} className="min-h-[12rem]" />
+          {STORY_PRODUCTS.map((p, i) => (
+            <ProductCard key={p.title} photo={p} index={i} />
           ))}
         </div>
         <p className="mt-8 max-w-4xl text-lg leading-[1.7] text-ink-soft md:text-xl">

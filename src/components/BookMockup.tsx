@@ -2,7 +2,7 @@
  * Premium 3D mockup of the book: a standing paperback with spine and page edge, and a
  * Kindle showing the same cover. Pure CSS 3D, no extra images beyond the cover itself.
  */
-const COVER = "/book-cover-1100.jpg";
+const COVER = "/accelerate-with-ai-book-cover.jpg";
 
 export function BookMockup() {
   return (

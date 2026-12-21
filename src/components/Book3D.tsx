@@ -58,7 +58,7 @@ export function Book3D({ progress, isMobile = false }: Book3DProps) {
           {/* First Page (displayed under the cover leaf) */}
           <div className="book-first-page select-none flex flex-col justify-start overflow-visible">
             <img
-              src="/book-pages/contents.webp"
+              src="/book-pages/accelerate-with-ai-table-of-contents.webp"
               alt="Table of contents of Accelerate with AI"
               className="absolute inset-0 h-full w-full rounded-[inherit] object-cover object-top"
               loading="lazy"
@@ -88,7 +88,7 @@ export function Book3D({ progress, isMobile = false }: Book3DProps) {
             {/* Front Cover Outer Face */}
             <div className="book-cover-side book-cover-front">
               <img
-                src="/kindle-cover.webp"
+                src="/accelerate-with-ai-kindle-cover.webp"
                 alt="Accelerate with AI - book cover by Ambesh Kumar Tiwari"
                 className="h-full w-full object-fill"
                 loading="lazy"
@@ -99,7 +99,7 @@ export function Book3D({ progress, isMobile = false }: Book3DProps) {
             {/* Front Cover Inner Face */}
             <div className="book-cover-side book-cover-back select-none flex flex-col justify-between">
               <img
-                src="/book-pages/foreword.webp"
+                src="/book-pages/accelerate-with-ai-foreword.webp"
                 alt="Foreword of Accelerate with AI, with endorsements from industry leaders"
                 className="absolute inset-0 h-full w-full rounded-[inherit] object-cover object-top"
                 loading="lazy"

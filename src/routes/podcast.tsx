@@ -112,7 +112,7 @@ function PodcastPage() {
       guest: "Shankar K, SEBI Registered RIA",
       blurb:
         "Explore how your relationship with money shapes your wealth, decisions and financial freedom.",
-      image: "/podcast/episodes/money-mindset.jpg",
+      image: "/podcast/episodes/inspire-podcast-money-mindset.jpg",
     },
     {
       id: "6UYBVH2toT4",
@@ -120,7 +120,7 @@ function PodcastPage() {
       guest: "Amitabh Tiwari, aka Political Baaba",
       blurb:
         "Rethink conventional career advice and discover why following your passion isn't always the best path.",
-      image: "/podcast/episodes/dont-follow-passion.jpg",
+      image: "/podcast/episodes/inspire-podcast-dont-follow-your-passion.jpg",
     },
     {
       id: "eKMpZpd7o0Y",
@@ -128,7 +128,7 @@ function PodcastPage() {
       guest: "Rishi Tanna, Known Industry expert",
       blurb:
         "Discover how setbacks can become opportunities and why resilience matters.",
-      image: "/podcast/episodes/lemons-lemonade.jpg",
+      image: "/podcast/episodes/inspire-podcast-lemons-to-lemonade.jpg",
     },
   ].map((e) => ({ ...e, link: `https://www.youtube.com/watch?v=${e.id}` }));
 
@@ -184,7 +184,7 @@ function PodcastPage() {
             <Reveal delay={200} eager className="md:col-span-5">
               <div className="overflow-hidden rounded-3xl bg-[#0f4388] text-center text-white shadow-lift">
                 <img
-                  src="/podcast/inspire-cover.jpg"
+                  src="/podcast/inspire-with-ambesh-tiwari-podcast-cover.jpg"
                   alt="Inspire with Ambesh podcast cover art"
                   className="aspect-square w-full object-cover"
                 />
@@ -304,7 +304,7 @@ function PodcastPage() {
             <Reveal className="md:col-span-5">
               <div className="relative aspect-square w-full overflow-hidden rounded-3xl shadow-glow">
                 <img
-                  src="/podcast/ambesh-podcast.jpg"
+                  src="/podcast/ambesh-kumar-tiwari-inspire-podcast-host.jpg"
                   alt="Ambesh Kumar Tiwari recording an episode of Inspire with Ambesh"
                   loading="lazy"
                   className="h-full w-full object-cover object-[50%_20%] transition-transform duration-700 hover:scale-105"

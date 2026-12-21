@@ -81,7 +81,7 @@ const heroStats = [
 
 // Responsive WebP versions of the hero portrait (the page's LCP image).
 const HERO_SRCSET =
-  "/ambesh-hero-cutout-400.webp 400w, /ambesh-hero-cutout-640.webp 640w, /ambesh-hero-cutout-940.webp 940w";
+  "/ambesh-kumar-tiwari-ai-educator-400.webp 400w, /ambesh-kumar-tiwari-ai-educator-640.webp 640w, /ambesh-kumar-tiwari-ai-educator-940.webp 940w";
 const HERO_SIZES = "(min-width: 1024px) 480px, 90vw";
 
 // AI logos sit exactly on the dotted orbit: each one is placed by its angle on
@@ -326,7 +326,7 @@ function HomePage() {
                     ))}
                   </div>
                   <img
-                    src="/ambesh-hero-cutout-640.webp"
+                    src="/ambesh-kumar-tiwari-ai-educator-640.webp"
                     srcSet={HERO_SRCSET}
                     sizes={HERO_SIZES}
                     width={940}
@@ -491,7 +491,9 @@ function HomePage() {
                 title: cms.howIHelp?.card1_title || "Build.",
                 eyebrow: cms.howIHelp?.card1_eyebrow || "AI Solutions & Automation",
                 desc: cms.howIHelp?.card1_desc || "I build AI products and intelligent systems that simplify work and unlock new possibilities for businesses.",
-                image: "/service-os.webp",
+                image: "/ambesh-kumar-tiwari-building-ai-at-his-desk.webp",
+                imageAlt: "Ambesh Kumar Tiwari at his desk with a laptop and podcast microphone, in front of a bookshelf",
+                imagePosition: "51% 0%",
                 href: "/ventures",
                 cta: "Explore My Ventures",
               },
@@ -500,7 +502,9 @@ function HomePage() {
                 title: cms.howIHelp?.card2_title || "Advise.",
                 eyebrow: cms.howIHelp?.card2_eyebrow || "AI Strategy & Adoption",
                 desc: cms.howIHelp?.card2_desc || "I help business leaders identify AI opportunities, make informed decisions and move from exploration to implementation.",
-                image: "/service-transformation.webp",
+                image: "/ambesh-kumar-tiwari-ai-strategy-advisory-session.webp",
+                imageAlt: "Ambesh Kumar Tiwari advising a team on AI strategy in a meeting",
+                imagePosition: "60% 0%",
                 href: "/contact",
                 search: { service: "strategy" },
                 cta: "Work With Me",
@@ -510,11 +514,14 @@ function HomePage() {
                 title: cms.howIHelp?.card3_title || "Educate.",
                 eyebrow: cms.howIHelp?.card3_eyebrow || "AI Training & Speaking",
                 desc: cms.howIHelp?.card3_desc || "I help teams and professionals understand AI, develop practical skills and confidently apply them in everyday work.",
-                image: "/service-ai-training.webp",
+                image: "/ambesh-kumar-tiwari-ai-training-icsi-nirc-new-delhi.webp",
+                imageAlt: "Ambesh Kumar Tiwari speaking at the ICSI-NIRC certificate course on AI in New Delhi",
+                // Keep the face in view as the card widens on hover.
+                imagePosition: "50% 15%",
                 href: "https://bdatechnologies.com/ai-training",
                 cta: "Explore Training",
               },
-            ].map(({ num, title, eyebrow, desc, image, href, cta, search }: any, i) => {
+            ].map(({ num, title, eyebrow, desc, image, imageAlt, imagePosition, href, cta, search }: any, i) => {
               const isHovered = hoveredService === i;
               const isExternal = /^https?:\/\//.test(href);
               const CardLink: any = isExternal ? "a" : Link;
@@ -539,18 +546,21 @@ function HomePage() {
                   {/* Background Image */}
                   <img
                     src={image}
-                    alt={title}
+                    alt={imageAlt || title}
                     loading="lazy"
+                    style={imagePosition ? { objectPosition: imagePosition } : undefined}
                     className={`absolute inset-0 h-full w-full object-cover transition-all duration-1500 ease-out ${isHovered ? "scale-100" : "scale-105"
                       }`}
                   />
 
-                  {/* Gradient Overlay */}
+                  {/* Gradient Overlay: dark only behind the text, so the photo stays bright above it. */}
                   <div
-                    className={`absolute inset-0 transition-opacity duration-1500 ${isHovered
-                        ? "bg-gradient-to-t from-black/95 via-black/55 to-black/15"
-                        : "bg-gradient-to-t from-black/95 via-black/75 to-black/40"
-                      }`}
+                    className="absolute inset-0 transition-[background] duration-1500"
+                    style={{
+                      background: isHovered
+                        ? "linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.78) 35%, rgba(0,0,0,0.45) 65%, rgba(0,0,0,0.15) 100%)"
+                        : "linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.82) 40%, rgba(0,0,0,0.5) 68%, rgba(0,0,0,0.2) 100%)",
+                    }}
                   />
 
                   {/* Service Number Badge */}
@@ -559,7 +569,7 @@ function HomePage() {
                   </span>
 
                   {/* Card Content */}
-                  <div className="relative p-6 md:p-8 w-full">
+                  <div className="relative w-full p-6 [text-shadow:0_1px_10px_rgba(0,0,0,0.55)] md:p-8">
                     <h3
                       className={`font-display leading-tight tracking-tight text-white transition-all duration-1000 ${isHovered
                           ? "text-2xl md:text-[30px] font-extrabold"
@@ -771,38 +781,47 @@ function HomePage() {
               {
                 title: "Landmark Group, Dubai",
                 desc: "Hands-on AI and n8n automation workshop for non-technical teams.",
-                image: "/training/landmark-group-dubai.webp",
+                image: "/training/ai-training-landmark-group-dubai.webp",
                 href: "/training/ai-training-in-landmark-group",
               },
               {
-                title: "Tata Digital",
-                desc: "Team contribution: AI modules, assignments, capstone and learner support.",
-                image: "/service-transformation.webp",
-                href: "/training/ai-training-in-tata-digital",
+                title: "ICSI-NIRC, New Delhi",
+                desc: "ICSI Certificate Course on AI for company secretaries.",
+                image: "/training/ai-training-icsi-nirc-certificate-course-company-secretaries.webp",
+                alt: "Ambesh Kumar Tiwari with company secretaries after the ICSI-NIRC certificate course on AI in New Delhi",
+                href: "/training/ai-training-in-icsi",
               },
               {
-                title: "NICASA of NIRC of ICAI",
-                desc: "AI training for finance professionals across ICAI chapters.",
-                image: "/training/icai-nirc-new-delhi.webp",
-                href: "/training",
+                title: "ICSI Punjab State Conference 2026",
+                desc: "Guest speaker on AI for company secretaries across Punjab.",
+                image: "/training/ambesh-kumar-tiwari-guest-speaker-icsi-punjab-state-conference-2026.webp",
+                alt: "Ambesh Kumar Tiwari honoured as guest speaker at the ICSI Punjab State Conference 2026",
+                href: "/training/ai-training-in-icsi",
               },
               {
                 title: "Ministry of Finance, Tanzania",
                 desc: "AI awareness & practical use program for government officials.",
-                image: "/training/ministry-of-finance-tanzania.webp",
+                image: "/training/ai-training-ministry-of-finance-tanzania.webp",
                 href: "/training/ai-training-in-ministry-of-finance-tanzania",
               },
               {
-                title: "Future Engagements",
-                desc: "New case studies and training programs are added regularly.",
-                image: "/service-os.webp",
+                title: "ICSI Bareilly Chapter",
+                desc: "Teachers' Conference session on artificial intelligence.",
+                image: "/training/ambesh-kumar-tiwari-icsi-bareilly-teachers-conference-ai.webp",
+                alt: "Ambesh Kumar Tiwari felicitated at the ICSI Bareilly Chapter Teachers' Conference on AI",
+                href: "/training/ai-training-in-icsi",
+              },
+              {
+                title: "NICASA of NIRC of ICAI",
+                desc: "AI training for finance professionals across ICAI chapters.",
+                image: "/training/ai-training-icai-nirc-new-delhi.webp",
                 href: "/training",
               },
               {
-                title: "Recent Workshops",
-                desc: "Fresh AI workshops and consulting across emerging industries.",
-                image: "/service-ai-training.webp",
-                href: "/training",
+                title: "Tata Digital",
+                desc: "Team contribution: AI modules, assignments, capstone and learner support.",
+                image: "/ai-business-transformation-strategy.webp",
+                href: "/training/ai-training-in-tata-digital",
               },
             ]}
           />

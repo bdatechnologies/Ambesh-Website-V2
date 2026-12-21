@@ -31,7 +31,7 @@ export const Route = createFileRoute("/ventures")({
 });
 
 // Optional hero photo shown on the right of the page header. Leave undefined to show a placeholder.
-const HERO_PHOTO: string | undefined = "/ventures/hero.webp";
+const HERO_PHOTO: string | undefined = "/ventures/ambesh-kumar-tiwari-founder-bda-technologies.webp";
 
 type Tone = "mint" | "blue" | "sand";
 
@@ -362,9 +362,12 @@ function VenturesPage() {
               {HERO_PHOTO ? (
                 <img
                   src={HERO_PHOTO}
-                  alt="Illustration of Ambesh Kumar Tiwari surrounded by hand-drawn notes: AI, automation, lead generation, branding, digital business and agents"
-                  className="aspect-[4/3] w-full rounded-3xl border border-rule object-cover object-[52%_50%] shadow-soft"
+                  alt="Ambesh Kumar Tiwari, founder of BDA Technologies, in a navy blazer in his office"
+                  width={880}
+                  height={1100}
+                  className="aspect-[4/5] w-full rounded-3xl border border-rule object-cover object-top shadow-lift"
                   loading="eager"
+                  fetchPriority="high"
                 />
               ) : (
                 <div

@@ -248,7 +248,7 @@ export const SPOTLIGHT_TESTIMONIAL: Testimonial = {
   name: "William Koehler, Ph.D.",
   role: "Dean, Sloane School of Business & Communication",
   company: "Regis College, Massachusetts, USA",
-  avatar: "/endorsements/william-koehler.webp",
+  avatar: "/endorsements/william-koehler-accelerate-with-ai-endorsement.webp",
   rating: 5,
   cta: { label: "Read Full Endorsement", href: "/book" },
 };

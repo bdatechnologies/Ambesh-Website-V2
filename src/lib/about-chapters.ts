@@ -29,7 +29,8 @@ export const CHAPTER_CURIOUS_KID: StoryChapter = {
     "My parents saw an engineer in me. I saw endless possibilities in the things I could take apart and build again.",
   ],
   photo: {
-    alt: "Ambesh as a child",
+    image: "/story/ambesh-kumar-tiwari-childhood-school-cadets.jpg",
+    alt: "Ambesh with classmates in school uniform, performing at a school function",
     title: "Your childhood photograph",
     hint: "Original family or school photograph",
     tone: "sand",
@@ -44,7 +45,8 @@ export const CHAPTER_EARLY_YEARS: StoryChapter = {
     "In 2017, I left my corporate job to pursue that dream. Life had different plans, but the discipline and sense of purpose stayed with me.",
   ],
   photo: {
-    alt: "Ambesh during his college or early career years",
+    image: "/story/ambesh-kumar-tiwari-defence-events.jpg",
+    alt: "Collage of Ambesh at defence events: on the steps of an Indian Air Force jet, with Air Force officers, aiming a rifle, and at a defence exhibition stand",
     title: "College or early career photograph",
     hint: "Army selection memories, if available",
     tone: "sage",
@@ -60,7 +62,8 @@ export const CHAPTER_ENTREPRENEUR: StoryChapter = {
     "Digital marketing paid the bills, but building products remained my passion. Social Phone, ApnaBharat, MilkMetrics and several other experiments followed.",
   ],
   photo: {
-    alt: "The early BDA Technologies office",
+    image: "/story/ambesh-kumar-tiwari-bda-technologies-office.jpg",
+    alt: "Ambesh at his desk with a laptop in the early BDA Technologies office",
     title: "Early BDA office photograph",
     hint: "First team, workspace or product",
     tone: "slate",
@@ -70,9 +73,9 @@ export const CHAPTER_ENTREPRENEUR: StoryChapter = {
 export const STORY_PULL_QUOTE = "I lost money, but I never lost my curiosity.";
 
 export const STORY_PRODUCTS: StoryPhoto[] = [
-  { alt: "Social Phone", title: "Social Phone", hint: "Original product screenshot", tone: "slate" },
-  { alt: "ApnaBharat", title: "ApnaBharat", hint: "Original product screenshot", tone: "slate" },
-  { alt: "MilkMetrics", title: "MilkMetrics", hint: "Original product screenshot", tone: "slate" },
+  { image: "/story/social-phone-app-by-ambesh-kumar-tiwari.webp", alt: "Social Phone app screens: splash screen, daily schedule and profile", title: "Social Phone", hint: "Mobile app", tone: "slate" },
+  { image: "/story/apnabharat-india-travel-guide-app-by-ambesh-kumar-tiwari.webp", alt: "ApnaBharat India travel guide app: welcome screen, monument search and About screen, built by BDA Technologies", title: "ApnaBharat", hint: "Your digital guide to India", tone: "slate" },
+  { image: "/story/milkmetrics-dairy-management-app-by-ambesh-kumar-tiwari.webp", alt: "MilkMetrics dairy management app: login screen and dashboard showing milk collected, milk sold, farmers and revenue", title: "MilkMetrics", hint: "Dairy management app", tone: "slate" },
 ];
 
 export const STORY_IRONICALLY =
@@ -87,7 +90,8 @@ export const CHAPTER_AI: StoryChapter = {
     "For the kid who grew up building things out of broken toys, it felt like coming full circle.",
   ],
   photo: {
-    alt: "Ambesh teaching or demonstrating AI",
+    image: "/story/ambesh-kumar-tiwari-ai-training-and-bda-technologies-team.webp",
+    alt: "Ambesh Kumar Tiwari's AI training: ICSI certificate course on AI in New Delhi, Landmark Group in Dubai, Bank of Tanzania in Gurugram, the ICSI Punjab State Conference, and his team at BDA Technologies",
     title: "Your AI training photograph",
     hint: "Teaching, building or demonstrating AI",
     tone: "sky",

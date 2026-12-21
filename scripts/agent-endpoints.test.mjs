@@ -299,3 +299,20 @@ describe("engagement library", () => {
     }
   });
 });
+
+describe("renamed images", () => {
+  it("old image URLs 301 to the new file, which loads", async () => {
+    for (const [oldPath, newPath] of [
+      ["/service-os.webp", "/ai-business-operating-system-dashboards.webp"],
+      ["/ambesh-hero-cutout-640.webp", "/ambesh-kumar-tiwari-ai-educator-640.webp"],
+      ["/podcast/inspire-cover.jpg", "/podcast/inspire-with-ambesh-tiwari-podcast-cover.jpg"],
+    ]) {
+      const res = await fetch(BASE + oldPath, { redirect: "manual" });
+      assert.equal(res.status, 301, oldPath);
+      assert.equal(res.headers.get("location"), newPath);
+      const img = await fetch(BASE + newPath);
+      assert.equal(img.status, 200, newPath);
+      assert.match(img.headers.get("content-type") ?? "", /^image\//);
+    }
+  });
+});
