@@ -764,7 +764,7 @@ function HomePage() {
       {/* SELECTED WORK */}
       <section
         id="work"
-        className="relative overflow-hidden bg-canvas py-16 md:py-28 lg:py-36 home-section-alt"
+        className="relative overflow-hidden bg-canvas pt-16 pb-6 md:pt-28 md:pb-8 lg:pt-36 lg:pb-8 home-section-alt"
       >
         <div className="container-edit relative">
           <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-12">
