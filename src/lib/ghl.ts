@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { describeAttribution, sanitizeAttribution, type Attribution } from "./attribution";
 
 const GHL_API_BASE = "https://services.leadconnectorhq.com";
 const GHL_API_VERSION = "2021-07-28";
@@ -18,6 +19,7 @@ type LeadPayload = {
   challenge?: string;
   serviceLabel?: string;
   pageUrl: string;
+  attribution?: Attribution;
 };
 
 export const submitLeadToGHL = createServerFn({ method: "POST" })
@@ -30,6 +32,16 @@ export const submitLeadToGHL = createServerFn({ method: "POST" })
       console.warn("LEADCONNECTOR_API_KEY is missing. Skipping CRM sync.");
       return { success: false, reason: "missing_api_key" };
     }
+
+    const attribution = sanitizeAttribution(data.attribution);
+    const firstTouch = attribution?.first;
+    const lastTouch = attribution?.last ?? firstTouch;
+    const sourceTags = [
+      firstTouch ? `source: ${firstTouch.source}` : "",
+      lastTouch && lastTouch.source !== firstTouch?.source ? `source: ${lastTouch.source}` : "",
+      firstTouch?.campaign ? `campaign: ${firstTouch.campaign}` : "",
+      lastTouch?.campaign && lastTouch.campaign !== firstTouch?.campaign ? `campaign: ${lastTouch.campaign}` : "",
+    ];
 
     const [firstName, ...lastNameParts] = data.name.trim().split(" ");
     const lastName = lastNameParts.join(" ");
@@ -49,7 +61,8 @@ export const submitLeadToGHL = createServerFn({ method: "POST" })
         email: data.email,
         ...(data.phone ? { phone: data.phone } : {}),
         companyName: data.company,
-        tags: ["ambesh.com", data.interest, data.serviceLabel].filter(Boolean),
+        source: firstTouch ? `ambesh.com (${firstTouch.source} / ${firstTouch.medium})` : "ambesh.com",
+        tags: ["ambesh.com", data.interest, data.serviceLabel, ...sourceTags].filter(Boolean),
         customFields: [
           {
             id: "9SrE2BqAumcvaZMeESO6", // Page source
@@ -102,6 +115,7 @@ export const submitLeadToGHL = createServerFn({ method: "POST" })
         `Page source: ${data.pageUrl}`,
         data.challenge ? "\nMessage:" : "",
         data.challenge || "",
+        ...describeAttribution(attribution),
       ]
         .filter(Boolean)
         .join("\n");

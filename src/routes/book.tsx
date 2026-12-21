@@ -7,6 +7,7 @@ import { Book3D } from "@/components/Book3D";
 import { BookMockup } from "@/components/BookMockup";
 import { buildMeta, jsonLd, breadcrumbSchema, SITE_URL, DEFAULT_OG_IMAGE, PERSON_ID } from "@/lib/seo";
 import { submitLeadToGHL } from "@/lib/ghl";
+import { getAttribution } from "@/lib/attribution";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
@@ -161,6 +162,7 @@ function BookPage() {
             email,
             serviceLabel: "Book - Chapter 1 request",
             pageUrl: typeof window !== "undefined" ? window.location.href : "",
+            attribution: getAttribution(),
           },
         });
       }

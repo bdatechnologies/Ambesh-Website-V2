@@ -5,6 +5,7 @@ import { GridVignetteBackground } from "@/components/ui/vignette-grid-background
 import { GridPulse } from "@/components/GridPulse";
 import { RichHeading } from "@/components/RichHeading";
 import { submitLeadToGHL } from "@/lib/ghl";
+import { getAttribution } from "@/lib/attribution";
 import type { Testimonial } from "@/lib/testimonials";
 
 // A newsletter reader's note shown beside the signup form.
@@ -58,6 +59,7 @@ export function AiWithAmbeshSignup() {
           email,
           serviceLabel: "AI with Ambesh newsletter",
           pageUrl: typeof window !== "undefined" ? window.location.href : "",
+          attribution: getAttribution(),
         },
       });
       if (result && result.success) {
