@@ -73,7 +73,7 @@ export const CHAPTER_ENTREPRENEUR: StoryChapter = {
 export const STORY_PULL_QUOTE = "I lost money, but I never lost my curiosity.";
 
 export const STORY_PRODUCTS: StoryPhoto[] = [
-  { alt: "Social Phone", title: "Social Phone", hint: "Original product screenshot", tone: "slate" },
+  { image: "/story/social-phone-app-by-ambesh-kumar-tiwari.webp", alt: "Social Phone app screens: splash screen, daily schedule and profile", title: "Social Phone", hint: "Original product screenshot", tone: "slate" },
   { alt: "ApnaBharat", title: "ApnaBharat", hint: "Original product screenshot", tone: "slate" },
   { alt: "MilkMetrics", title: "MilkMetrics", hint: "Original product screenshot", tone: "slate" },
 ];

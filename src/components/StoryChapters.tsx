@@ -120,7 +120,7 @@ export function StoryChapters() {
       <Reveal>
         <div className="grid gap-4 md:grid-cols-3 md:gap-5">
           {STORY_PRODUCTS.map((p) => (
-            <Photo key={p.title} photo={p} className="min-h-[12rem]" />
+            <Photo key={p.title} photo={p} className="aspect-[4/3]" />
           ))}
         </div>
         <p className="mt-8 max-w-4xl text-lg leading-[1.7] text-ink-soft md:text-xl">
