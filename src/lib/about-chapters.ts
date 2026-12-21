@@ -90,8 +90,8 @@ export const CHAPTER_AI: StoryChapter = {
     "For the kid who grew up building things out of broken toys, it felt like coming full circle.",
   ],
   photo: {
-    image: "/story/ambesh-kumar-tiwari-ai-training-icsi-landmark-group-bank-of-tanzania.webp",
-    alt: "Ambesh Kumar Tiwari's AI training: ICSI certificate course on AI in New Delhi, Landmark Group in Dubai, Bank of Tanzania in Gurugram and the ICSI Punjab State Conference",
+    image: "/story/ambesh-kumar-tiwari-ai-training-and-bda-technologies-team.webp",
+    alt: "Ambesh Kumar Tiwari's AI training: ICSI certificate course on AI in New Delhi, Landmark Group in Dubai, Bank of Tanzania in Gurugram, the ICSI Punjab State Conference, and his team at BDA Technologies",
     title: "Your AI training photograph",
     hint: "Teaching, building or demonstrating AI",
     tone: "sky",
