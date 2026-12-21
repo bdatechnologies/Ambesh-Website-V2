@@ -27,11 +27,6 @@ export function Monogram({
           fetchPriority="high"
           className="absolute inset-0 h-full w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-linear-to-t from-black/65 via-black/0 to-black/0" />
-        <div className="absolute bottom-6 left-6 right-6 flex justify-between text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white">
-          <span>{location}</span>
-          <span>{since}</span>
-        </div>
       </figure>
     );
   }
