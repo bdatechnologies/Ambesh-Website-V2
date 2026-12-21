@@ -35,6 +35,19 @@ import { GridPulse } from "@/components/GridPulse";
 import { HOMEPAGE_REVIEWS, SPOTLIGHT_TESTIMONIAL } from "@/lib/testimonials";
 import { ParticleField } from "@/components/ParticleField";
 
+/** The nine organisations from the Training page's engagement list, shown under the work carousel. */
+const CLIENT_LOGOS: { name: string; src: string; slug: string }[] = [
+  { name: "ICSI", src: "/logos/clients/icsi.png", slug: "ai-training-in-icsi" },
+  { name: "Landmark Group", src: "/logos/landmark-group.png", slug: "ai-training-in-landmark-group" },
+  { name: "Tata Digital", src: "/logos/clients/tata-digital.png", slug: "ai-training-in-tata-digital" },
+  { name: "Ministry of Finance, Tanzania", src: "/logos/tanzania-mof.png", slug: "ai-training-in-ministry-of-finance-tanzania" },
+  { name: "Bank of Tanzania", src: "/logos/clients/bank-of-tanzania.webp", slug: "ai-training-in-bank-of-tanzania" },
+  { name: "Bank of Sudan", src: "/logos/clients/central-bank-of-sudan.webp", slug: "ai-training-in-bank-of-sudan" },
+  { name: "IEEE", src: "/logos/clients/ieee.webp", slug: "ai-training-in-ieee" },
+  { name: "IFERP", src: "/logos/clients/iferp.webp", slug: "ai-training-in-iferp" },
+  { name: "Growth School", src: "/logos/clients/growth-school.webp", slug: "ai-training-in-growth-school" },
+];
+
 export const Route = createFileRoute("/")({
   loader: async () => {
     return await getPageContent("home");
@@ -826,6 +839,33 @@ function HomePage() {
               },
             ]}
           />
+
+          {/* CLIENT LOGOS (same nine as the Training page) */}
+          <div className="mt-14 md:mt-16">
+            <p className="text-center text-xs uppercase tracking-widest text-ink-muted">
+              Organisations I have delivered AI education for
+            </p>
+            <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-6 lg:gap-x-9">
+              {CLIENT_LOGOS.map((l) => (
+                <li key={l.name}>
+                  <Link
+                    to="/training/$slug"
+                    params={{ slug: l.slug }}
+                    title={l.name}
+                    className="flex h-12 items-center transition-transform duration-300 hover:-translate-y-0.5"
+                  >
+                    <img
+                      src={l.src}
+                      alt={l.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-10 w-auto max-w-[7.5rem] object-contain"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
