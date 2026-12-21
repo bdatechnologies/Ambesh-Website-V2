@@ -18,9 +18,8 @@ const CARDS = [
   },
   {
     label: "02",
-    // Add a photo of you building (a product demo, your desk, a launch) and set its path here.
-    image: undefined as string | undefined,
-    alt: "Ambesh building an AI product",
+    image: "/ambesh-kumar-tiwari-receiving-award.webp" as string | undefined,
+    alt: "Ambesh Kumar Tiwari receiving an award on stage",
     position: "object-center",
     title: "Builder.",
     body: "I've built things since childhood, from broken toys to technology products. Today, AI lets me bring ideas to life that once seemed out of reach.",
