@@ -120,6 +120,7 @@ function BookPage() {
         "Dean, Sloane School of Business & Communication, Regis College, Massachusetts, USA",
       q: endorsementsSec.featured_quote || "",
       initials: endorsementsSec.featured_initials || "WK",
+      photo: "/endorsements/william-koehler-accelerate-with-ai-endorsement.webp",
     }),
     [endorsementsSec],
   );
@@ -130,21 +131,25 @@ function BookPage() {
         name: endorsementsSec.end1_name || "Madhu C Dutta-Koehler, PhD, MIT",
         role: endorsementsSec.end1_role || "Founder and President, The Greener Health Corp.",
         q: endorsementsSec.end1_quote || "",
+        photo: "/endorsements/madhu-dutta-koehler-accelerate-with-ai-endorsement.webp",
       },
       {
         name: endorsementsSec.end2_name || "Aditya Lohia",
         role: endorsementsSec.end2_role || "Executive Director, Lohia Industries (P) Ltd.",
         q: endorsementsSec.end2_quote || "",
+        photo: "/endorsements/aditya-lohia-accelerate-with-ai-endorsement.webp",
       },
       {
         name: endorsementsSec.end3_name || "Shyam Sunder",
         role: endorsementsSec.end3_role || "AI Researcher, CSIR-CEERI, Pilani",
         q: endorsementsSec.end3_quote || "",
+        photo: "/endorsements/shyam-sunder-accelerate-with-ai-endorsement.webp",
       },
       {
         name: endorsementsSec.end4_name || "Prabhat Sinha",
         role: endorsementsSec.end4_role || "IT Expert, Entrepreneur & Best-selling Author",
         q: endorsementsSec.end4_quote || "",
+        photo: "/endorsements/prabhat-sinha-accelerate-with-ai-endorsement.webp",
       },
     ],
     [endorsementsSec],
@@ -397,9 +402,14 @@ function BookPage() {
                 "{featuredEndorsement.q}"
               </p>
               <div className="mt-8 flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-brand font-mono text-sm font-bold text-white shrink-0">
-                  {featuredEndorsement.initials}
-                </div>
+                <img
+                  src={featuredEndorsement.photo}
+                  alt={featuredEndorsement.name}
+                  width={56}
+                  height={56}
+                  loading="lazy"
+                  className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-white shadow-soft"
+                />
                 <div>
                   <p className="text-lg font-bold tracking-tight">{featuredEndorsement.name}</p>
                   <p className="text-sm text-ink-muted">{featuredEndorsement.role}</p>
@@ -414,9 +424,19 @@ function BookPage() {
               <Reveal key={e.name} delay={80}>
                 <div className="custom-theme-card h-full rounded-3xl p-8">
                   <p className="font-serif text-lg italic leading-snug text-ink">"{e.q}"</p>
-                  <div className="mt-6">
-                    <p className="text-base font-bold tracking-tight">{e.name}</p>
-                    <p className="text-sm text-ink-muted">{e.role}</p>
+                  <div className="mt-6 flex items-center gap-4">
+                    <img
+                      src={e.photo}
+                      alt={e.name}
+                      width={48}
+                      height={48}
+                      loading="lazy"
+                      className="h-12 w-12 shrink-0 rounded-full object-cover ring-2 ring-white shadow-soft"
+                    />
+                    <div>
+                      <p className="text-base font-bold tracking-tight">{e.name}</p>
+                      <p className="text-sm text-ink-muted">{e.role}</p>
+                    </div>
                   </div>
                 </div>
               </Reveal>
