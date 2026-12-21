@@ -221,13 +221,13 @@ function TrainingPage() {
             )}
           </Reveal>
           <Reveal delay={220} eager>
-            <div className="mt-10 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 to="/contact"
                 search={{ service: "training" }}
-                className="btn-premium inline-flex h-12 items-center justify-center rounded-full px-2 min-[360px]:px-4 md:px-6 text-[9.5px] min-[340px]:text-[10px] min-[360px]:text-[11px] min-[390px]:text-xs sm:text-sm md:text-[15px] font-semibold whitespace-nowrap w-full sm:w-auto"
+                className="btn-premium inline-flex h-12 items-center justify-center rounded-full px-6 text-sm md:text-[15px] font-semibold whitespace-nowrap w-full sm:w-auto"
               >
-                <span className="relative z-10 flex items-center gap-1 min-[360px]:gap-2">
+                <span className="relative z-10 flex items-center gap-2">
                   {cms.hero.primary_btn_text}
                   <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                 </span>
@@ -236,7 +236,7 @@ function TrainingPage() {
                 <a
                   href={cms.cta.profile_pdf}
                   download
-                  className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-ink/15 bg-canvas/80 px-2 min-[360px]:px-4 md:px-6 text-[9.5px] min-[340px]:text-[10px] min-[360px]:text-[11px] min-[390px]:text-xs sm:text-sm md:text-[15px] font-semibold text-ink backdrop-blur transition-all hover:border-ink/40 hover:bg-canvas whitespace-nowrap w-full sm:w-auto"
+                  className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-ink/15 bg-canvas/80 px-6 text-sm md:text-[15px] font-semibold text-ink backdrop-blur transition-all hover:border-ink/40 hover:bg-canvas whitespace-nowrap w-full sm:w-auto"
                 >
                   {cms.cta.profile_btn_text}
                   <ArrowDown className="h-3.5 w-3.5 shrink-0" />
@@ -244,7 +244,7 @@ function TrainingPage() {
               ) : (
                             <a
                 href="#formats"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-ink/15 bg-canvas/80 px-2 min-[360px]:px-4 md:px-6 text-[9.5px] min-[340px]:text-[10px] min-[360px]:text-[11px] min-[390px]:text-xs sm:text-sm md:text-[15px] font-semibold text-ink backdrop-blur transition-all hover:border-ink/40 hover:bg-canvas whitespace-nowrap w-full sm:w-auto"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-ink/15 bg-canvas/80 px-6 text-sm md:text-[15px] font-semibold text-ink backdrop-blur transition-all hover:border-ink/40 hover:bg-canvas whitespace-nowrap w-full sm:w-auto"
               >
                 {cms.hero.secondary_btn_text}
               </a>
@@ -345,41 +345,43 @@ function TrainingPage() {
       </section>
 
       {/* FORMATS */}
-      <section id="formats" className="relative overflow-hidden bg-canvas py-14 md:py-24 lg:py-32">
+      <section id="formats" className="relative overflow-hidden bg-canvas py-12 md:py-16 lg:py-20">
         <div className="container-edit relative">
-          <div className="grid gap-12 md:grid-cols-12 md:items-end">
+          <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
             <Reveal className={cms.formats.subheading ? "md:col-span-7" : "md:col-span-12"}>
               <p className="eyebrow flex items-center gap-2">
                 <Users className="h-3.5 w-3.5" /> {cms.formats.eyebrow}
               </p>
-              <h2 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.03em] md:text-5xl text-ink">
+              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] md:text-4xl text-ink">
                 <RichHeading text={cms.formats.heading} />
               </h2>
             </Reveal>
             {cms.formats.subheading && (
               <Reveal delay={100} className="md:col-span-5">
-                <p className="text-lg text-ink-soft">{cms.formats.subheading}</p>
+                <p className="text-base text-ink-soft">{cms.formats.subheading}</p>
               </Reveal>
             )}
           </div>
-          <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {formatsList.map((p, i) => (
               <Reveal key={p.title} delay={60 + (i % 3) * 60}>
-                <div className="custom-theme-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-8">
+                <div className="custom-theme-card group relative flex h-full flex-col overflow-hidden rounded-2xl p-5 md:p-6">
                   <div
                     className="pointer-events-none absolute -top-24 -right-24 h-48 w-48 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-60"
                     style={{ background: "var(--accent-soft)" }}
                     aria-hidden
                   />
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-brand text-white shadow-glow">
-                    <p.icon className="h-5 w-5" />
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-brand text-white shadow-glow">
+                      <p.icon className="h-[18px] w-[18px]" />
+                    </div>
+                    <h3 className="font-display text-lg font-extrabold leading-[1.2] tracking-[-0.02em] text-ink md:text-xl">
+                      {p.title}
+                    </h3>
                   </div>
-                  <h3 className="mt-7 font-display text-[1.5rem] font-extrabold leading-[1.15] tracking-[-0.025em] text-ink md:text-[1.65rem]">
-                    {p.title}
-                  </h3>
-                  <p className="mt-2 font-serif text-base italic text-ink-soft">{p.audience}</p>
-                  <p className="mt-4 flex-1 text-[15px] leading-[1.65] text-ink-soft">{p.body}</p>
-                  <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-5">
+                  <p className="mt-3 font-serif text-[15px] italic text-ink-soft">{p.audience}</p>
+                  <p className="mt-2 hidden flex-1 text-sm leading-[1.6] text-ink-soft sm:block">{p.body}</p>
+                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-4">
                     <span className="rounded-full border border-rule px-3 py-1 font-mono text-[0.68rem] font-bold uppercase tracking-[0.12em] text-ink-muted">
                       {p.duration}
                     </span>

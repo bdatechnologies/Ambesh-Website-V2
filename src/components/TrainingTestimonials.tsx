@@ -59,7 +59,7 @@ export function TrainingTestimonials() {
   if (items.length === 0) return null;
 
   return (
-    <section id="testimonials" className="relative bg-canvas pb-14 md:pb-24 lg:pb-32">
+    <section id="testimonials" className="relative bg-canvas pt-14 pb-14 md:pt-20 md:pb-24 lg:pt-24 lg:pb-32">
       <div className="container-edit">
         <Reveal>
           <p className="eyebrow flex items-center gap-2">
