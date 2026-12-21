@@ -73,9 +73,9 @@ export const CHAPTER_ENTREPRENEUR: StoryChapter = {
 export const STORY_PULL_QUOTE = "I lost money, but I never lost my curiosity.";
 
 export const STORY_PRODUCTS: StoryPhoto[] = [
-  { image: "/story/social-phone-app-by-ambesh-kumar-tiwari.webp", alt: "Social Phone app screens: splash screen, daily schedule and profile", title: "Social Phone", hint: "Original product screenshot", tone: "slate" },
-  { image: "/story/apnabharat-india-travel-guide-app-by-ambesh-kumar-tiwari.webp", alt: "ApnaBharat India travel guide app: welcome screen, monument search and About screen, built by BDA Technologies", title: "ApnaBharat", hint: "Original product screenshot", tone: "slate" },
-  { image: "/story/milkmetrics-dairy-management-app-by-ambesh-kumar-tiwari.webp", alt: "MilkMetrics dairy management app: login screen and dashboard showing milk collected, milk sold, farmers and revenue", title: "MilkMetrics", hint: "Original product screenshot", tone: "slate" },
+  { image: "/story/social-phone-app-by-ambesh-kumar-tiwari.webp", alt: "Social Phone app screens: splash screen, daily schedule and profile", title: "Social Phone", hint: "Mobile app", tone: "slate" },
+  { image: "/story/apnabharat-india-travel-guide-app-by-ambesh-kumar-tiwari.webp", alt: "ApnaBharat India travel guide app: welcome screen, monument search and About screen, built by BDA Technologies", title: "ApnaBharat", hint: "Your digital guide to India", tone: "slate" },
+  { image: "/story/milkmetrics-dairy-management-app-by-ambesh-kumar-tiwari.webp", alt: "MilkMetrics dairy management app: login screen and dashboard showing milk collected, milk sold, farmers and revenue", title: "MilkMetrics", hint: "Dairy management app", tone: "slate" },
 ];
 
 export const STORY_IRONICALLY =
