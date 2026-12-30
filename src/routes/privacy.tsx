@@ -123,6 +123,52 @@ function PrivacyPage() {
           <Section title={clauses.sec12_title || "12. Governing law and jurisdiction"}>
             <p>{clauses.sec12_body}</p>
           </Section>
+
+          <Section title="13. Analytics and cookies">
+            <p>
+              We use Google Analytics 4 and Microsoft Clarity, loaded through Google Tag Manager, to
+              understand how this website is used. They record pages viewed, clicks, scrolling,
+              device and browser details, approximate location, the referring site and actions such
+              as sending a form or clicking a WhatsApp or email link. Clarity also produces heatmaps
+              and session replays, with form fields masked. We do not send names, email addresses,
+              phone numbers or message text to Google Analytics.
+            </p>
+            <p>
+              These tools set cookies such as _ga (Google Analytics) and _clck and _clsk (Clarity).
+              You choose whether to allow analytics and advertising cookies in the cookie banner,
+              and can change your choice at any time under &quot;Cookie settings&quot; at the foot of
+              any page. Visitors in the European Economic Area, the United Kingdom and Switzerland
+              have analytics cookies off until they allow them. Elsewhere they are on unless you
+              reject them. Advertising cookies are off until you allow them. Unless you reject
+              analytics, the website also keeps a note in your browser&apos;s local storage of how you
+              first and last found us, and includes it when you submit a form. In Europe nothing is
+              noted until you have chosen. If you reject advertising cookies, ad click identifiers are
+              left out.
+            </p>
+            <p>
+              If you allow advertising cookies, we also use AdsAssist, our group&apos;s ad and lead
+              tracking service. It records pages viewed, clicks, the ad or link that brought you and
+              what you type into our forms, including your name, email address, phone number and
+              message, even if you do not send the form. It sets the _aa_did, _aa_attr and
+              _aa_consent cookies. It does not load unless you allow advertising.
+            </p>
+            <p>
+              If you allow advertising cookies, we also use the Meta Pixel. It tells Meta which pages
+              you view and when you send an enquiry, so we can measure and show our ads on Facebook
+              and Instagram. It sets cookies such as _fbp. We do not pass it what you type.
+            </p>
+            <p>
+              You can block or delete cookies in your browser settings. See how{" "}
+              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="underline">
+                Google
+              </a>{" "}
+              and{" "}
+              <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer" className="underline">
+                Microsoft
+              </a>{" "}
+              handle this data.
+            </p>
+          </Section>
         </article>
       </section>
     </div>

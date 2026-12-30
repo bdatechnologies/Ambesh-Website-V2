@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, useMemo, type FormEvent } from "react";
+import { useState, useMemo, type FormEvent, useRef } from "react";
 import { Reveal } from "@/components/Reveal";
 import { buildMeta, jsonLd, breadcrumbSchema } from "@/lib/seo";
 import {
@@ -22,6 +22,9 @@ import { EXACT_DEFAULT_INSIGHTS_CONTENT } from "@/lib/cms-defaults";
 import { RichHeading } from "@/components/RichHeading";
 import { submitLeadToGHL } from "@/lib/ghl";
 import { getAttribution } from "@/lib/attribution";
+import { trackEvent } from "@/lib/analytics";
+import { formSucceeded } from "@/lib/page-tracking";
+import { adsassistLead } from "@/lib/adsassist";
 
 export const Route = createFileRoute("/insights")({
   loader: async () => {
@@ -212,13 +215,18 @@ function InsightsPage() {
     });
   }, [articleList, selectedCategory, searchQuery]);
 
+  // Stops a double click sending the request, and counting it, twice.
+  const sending = useRef(false);
+
   async function onNewsletterSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending.current) return;
+    sending.current = true;
     const email = (new FormData(e.currentTarget).get("email") as string) || "";
 
     try {
       if (typeof submitLeadToGHL === "function") {
-        await submitLeadToGHL({
+        const result = await submitLeadToGHL({
           data: {
             name: email.split("@")[0] || "Insights Reader",
             email,
@@ -227,10 +235,18 @@ function InsightsPage() {
             attribution: getAttribution(),
           },
         });
+        if (result?.success) {
+          formSucceeded("newsletter_insights");
+          adsassistLead({ email });
+          trackEvent("newsletter_subscribe", { form_id: "newsletter_insights" });
+        } else {
+          trackEvent("form_error", { form_id: "newsletter_insights" });
+        }
       }
     } catch (error) {
       console.warn("GHL sync notice:", error);
     }
+    sending.current = false;
 
     setSubscribed(true);
     const recipient = newsletter.recipient_email || "hello@ambesh.com";
@@ -424,7 +440,8 @@ function InsightsPage() {
                   Thank you for subscribing! Check your inbox soon.
                 </p>
               ) : (
-                <form
+                <form method="post"
+                  data-form-id="newsletter_insights" data-adsassist-manual
                   onSubmit={onNewsletterSubmit}
                   className="mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row"
                 >
