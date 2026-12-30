@@ -8,7 +8,7 @@
 // 2. Outgoing: links to Ambesh's own ventures get utm_source=ambesh.com so
 //    those sites' analytics credit traffic sent from here.
 
-import { CONSENT_KEY } from "./analytics.ts";
+import { CONSENT_KEY, needsConsent } from "./analytics.ts";
 
 export type Touch = {
   source: string;
@@ -235,15 +235,15 @@ function read(key: string): Touch | undefined {
 export function captureAttribution(): void {
   if (typeof window === "undefined") return;
   try {
-    // A visitor who rejected analytics is not remembered. In Europe, where
-    // consent comes first, nothing is stored until they have chosen.
+    // A visitor who rejected analytics is not remembered. Where consent comes
+    // first, nothing is stored until they have chosen.
     const choice = JSON.parse(localStorage.getItem(CONSENT_KEY) ?? "null");
     if (choice?.analytics === false) {
       localStorage.removeItem(FIRST_KEY);
       localStorage.removeItem(LAST_KEY);
       return;
     }
-    if (!choice && Intl.DateTimeFormat().resolvedOptions().timeZone?.startsWith("Europe/")) return;
+    if (!choice && needsConsent()) return;
     const prev: Attribution = { first: read(FIRST_KEY), last: read(LAST_KEY) };
     const { href, hostname, pathname, search } = window.location;
     const touch = resolveTouch(href, document.referrer, hostname);

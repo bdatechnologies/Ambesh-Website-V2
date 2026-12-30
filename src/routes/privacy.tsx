@@ -135,25 +135,24 @@ function PrivacyPage() {
             </p>
             <p>
               These tools set cookies such as _ga (Google Analytics) and _clck and _clsk (Clarity).
-              You choose whether to allow analytics and advertising cookies in the cookie banner,
-              and can change your choice at any time under &quot;Cookie settings&quot; at the foot of
-              any page. Visitors in the European Economic Area, the United Kingdom and Switzerland
-              have analytics cookies off until they allow them. Elsewhere they are on unless you
-              reject them. Advertising cookies are off until you allow them. Unless you reject
-              analytics, the website also keeps a note in your browser&apos;s local storage of how you
-              first and last found us, and includes it when you submit a form. In Europe nothing is
-              noted until you have chosen. If you reject advertising cookies, ad click identifiers are
-              left out.
+              Visitors in Europe, including the European Economic Area, the United Kingdom and
+              Switzerland, are asked first: analytics and advertising cookies stay off until they
+              allow them, and no note of how they found us is kept until they have chosen.
+              Elsewhere both are on when you visit and no banner is shown. Wherever you are, you can
+              change your choice at any time under &quot;Cookie settings&quot; at the foot of any page.
+              Unless you reject analytics, the website also keeps a note in your browser&apos;s local
+              storage of how you first and last found us, and includes it when you submit a form. If
+              you reject advertising cookies, ad click identifiers are left out.
             </p>
             <p>
-              If you allow advertising cookies, we also use AdsAssist, our group&apos;s ad and lead
+              Where advertising cookies are on, we also use AdsAssist, our group&apos;s ad and lead
               tracking service. It records pages viewed, clicks, the ad or link that brought you and
               what you type into our forms, including your name, email address, phone number and
               message, even if you do not send the form. It sets the _aa_did, _aa_attr and
-              _aa_consent cookies. It does not load unless you allow advertising.
+              _aa_consent cookies. It does not load when advertising is off.
             </p>
             <p>
-              If you allow advertising cookies, we also use the Meta Pixel. It tells Meta which pages
+              Where advertising cookies are on, we also use the Meta Pixel. It tells Meta which pages
               you view and when you send an enquiry, so we can measure and show our ads on Facebook
               and Instagram. It sets cookies such as _fbp. We do not pass it what you type.
             </p>

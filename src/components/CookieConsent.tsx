@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { OPEN_CONSENT_EVENT, readConsent, saveConsent, type Consent } from "@/lib/consent";
 import { captureAttribution } from "@/lib/attribution";
 import { clearAdsassistStorage } from "@/lib/adsassist";
+import { needsConsent } from "@/lib/analytics";
 
 const secondary =
   "inline-flex h-12 items-center justify-center rounded-full border border-rule px-6 text-sm font-semibold text-ink transition hover:bg-sand";
@@ -27,12 +28,14 @@ export function CookieConsent() {
   };
 
   useEffect(() => {
-    if (!readConsent()) setOpen(true);
+    // Elsewhere it opens only from "Cookie settings" in the footer.
+    if (!readConsent() && needsConsent()) setOpen(true);
     // The pixel writes once more while a page is being left, so clear again.
     if (readConsent()?.ads === false) clearAdsassistStorage();
     const reopen = () => {
       opener.current = document.activeElement as HTMLElement | null;
-      setDraft(readConsent() ?? { analytics: false, ads: false });
+      const on = !needsConsent();
+      setDraft(readConsent() ?? { analytics: on, ads: on });
       setChoosing(true);
       setOpen(true);
     };
@@ -52,8 +55,8 @@ export function CookieConsent() {
     <div
       ref={dialog}
       tabIndex={-1}
-      // Escape closes it only once a choice has been made.
-      onKeyDown={(e) => e.key === "Escape" && readConsent() && close()}
+      // Where consent comes first, Escape closes it only once a choice is made.
+      onKeyDown={(e) => e.key === "Escape" && (readConsent() || !needsConsent()) && close()}
       data-no-track
       role="dialog"
       aria-labelledby="cookie-title"
