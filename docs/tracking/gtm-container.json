@@ -259,7 +259,7 @@
           {
             "type": "TEMPLATE",
             "key": "html",
-            "value": "<script type=\"text/javascript\">\n(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\nt=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\ny=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,\"clarity\",\"script\",\"1016z6u7nmv\");\n</script>"
+            "value": "<script type=\"text/javascript\">\n(function(c,l,a,r,i,t,y){if(c[a])return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};\nt=l.createElement(r);t.async=1;t.src=\"https://www.clarity.ms/tag/\"+i;\ny=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,\"clarity\",\"script\",\"1016z6u7nmv\");\n</script>"
           },
           {
             "type": "BOOLEAN",
@@ -271,7 +271,7 @@
           "2147479553",
           "103"
         ],
-        "tagFiringOption": "ONCE_PER_LOAD",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
           "consentStatus": "NEEDED",
           "consentType": {
@@ -330,7 +330,7 @@
           {
             "type": "TEMPLATE",
             "key": "html",
-            "value": "<script>\n(function(){var s=document.createElement(\"script\");s.async=true;\ns.src=\"https://api.adsassist.in/pixel.js?key=aa_l4_IwcpExlLt-OpoB6gm5j3lcnMPw7Yv\";\ns.onload=function(){window.adsassist&&window.adsassist.consent(true)};\ndocument.head.appendChild(s)})();\n</script>"
+            "value": "<script>\n(function(){if(window.adsassist||window.__aaRequested)return;window.__aaRequested=true;var s=document.createElement(\"script\");s.async=true;\ns.src=\"https://api.adsassist.in/pixel.js?key=aa_l4_IwcpExlLt-OpoB6gm5j3lcnMPw7Yv\";\ns.onload=function(){window.adsassist&&window.adsassist.consent(true)};\ndocument.head.appendChild(s)})();\n</script>"
           },
           {
             "type": "BOOLEAN",
@@ -342,7 +342,7 @@
           "2147479553",
           "103"
         ],
-        "tagFiringOption": "ONCE_PER_LOAD",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
           "consentStatus": "NEEDED",
           "consentType": {
@@ -366,7 +366,7 @@
           {
             "type": "TEMPLATE",
             "key": "html",
-            "value": "<script>\n!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version=\"2.0\";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;\ns=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,\"script\",\"https://connect.facebook.net/en_US/fbevents.js\");\nfbq(\"set\",\"autoConfig\",false,\"263180316356883\");fbq(\"init\",\"263180316356883\");fbq(\"track\",\"PageView\");\n</script>"
+            "value": "<script>\n(function(){if(window.fbq)return;\n!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version=\"2.0\";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;\ns=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,\"script\",\"https://connect.facebook.net/en_US/fbevents.js\");\nfbq(\"set\",\"autoConfig\",false,\"263180316356883\");fbq(\"init\",\"263180316356883\");fbq(\"track\",\"PageView\");})();\n</script>"
           },
           {
             "type": "BOOLEAN",
@@ -378,7 +378,7 @@
           "2147479553",
           "103"
         ],
-        "tagFiringOption": "ONCE_PER_LOAD",
+        "tagFiringOption": "ONCE_PER_EVENT",
         "consentSettings": {
           "consentStatus": "NEEDED",
           "consentType": {

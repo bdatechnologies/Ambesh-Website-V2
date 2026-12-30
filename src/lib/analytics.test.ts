@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { contactClickEvent, GTM_SCRIPT, linkEvents, redact, safeDestination, pageType } from "./analytics.ts";
+import { contactClickEvent, GTM_SCRIPT, linkEvents, needsConsent, redact, safeDestination, pageType } from "./analytics.ts";
 
 test("contact links map to their events", () => {
   assert.equal(contactClickEvent("https://wa.me/918929465115?text=Hi"), "whatsapp_click");
@@ -44,4 +44,13 @@ test("link text and destinations carry no contact details", () => {
   assert.equal(safeDestination("https://wa.me/918929465115?text=Hi"), "https://wa.me/[phone]");
   assert.equal(pageType("/"), "homepage");
   assert.equal(pageType("/work/acme"), "work_detail");
+});
+
+test("only visitors who must agree first are asked", () => {
+  for (const zone of ["Europe/London", "Europe/Berlin", "Atlantic/Reykjavik", "Asia/Nicosia", ""]) {
+    assert.equal(needsConsent(zone), true, zone);
+  }
+  for (const zone of ["Asia/Kolkata", "America/New_York", "Asia/Dubai", "Australia/Sydney", "Atlantic/Bermuda"]) {
+    assert.equal(needsConsent(zone), false, zone);
+  }
 });

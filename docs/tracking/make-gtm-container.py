@@ -44,15 +44,17 @@ def tag(i, name, kind, params, firing, once="ONCE_PER_EVENT", needs=None):
     return t
 
 
+# Consent-gated loaders use ONCE_PER_EVENT: Tag Manager counts a blocked attempt
+# as the one firing per page, which stopped them loading after "Accept".
 rows = [{"type": "MAP", "map": [text("parameter", k), text("parameterValue", "{{DLV - %s}}" % k)]} for k in PARAMS]
 clarity = '''<script type="text/javascript">
-(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+(function(c,l,a,r,i,t,y){if(c[a])return;c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
 t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","%s");
 </script>''' % CLARITY_ID
 # The tag only fires with advertising consent, so it can tell the pixel so.
 adsassist = '''<script>
-(function(){var s=document.createElement("script");s.async=true;
+(function(){if(window.adsassist||window.__aaRequested)return;window.__aaRequested=true;var s=document.createElement("script");s.async=true;
 s.src="https://api.adsassist.in/pixel.js?key=%s";
 s.onload=function(){window.adsassist&&window.adsassist.consent(true)};
 document.head.appendChild(s)})();
@@ -60,10 +62,11 @@ document.head.appendChild(s)})();
 # autoConfig off: Meta does not read buttons and page content by itself. No
 # visitor details are passed to init, so advanced matching sends nothing from us.
 meta = '''<script>
+(function(){if(window.fbq)return;
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
 if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
 s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
-fbq("set","autoConfig",false,"%s");fbq("init","%s");fbq("track","PageView");
+fbq("set","autoConfig",false,"%s");fbq("init","%s");fbq("track","PageView");})();
 </script>''' % (META_PIXEL_ID, META_PIXEL_ID)
 meta_lead = '<script>window.fbq&&window.fbq("track","Lead");</script>'
 clarity_event = '<script>window.clarity&&window.clarity("event",{{Event}});</script>'
@@ -73,11 +76,11 @@ tags = [
     tag("2", "GA4 - site events", "gaawe", [flag("sendEcommerceData", "false"), text("eventName", "{{Event}}"),
         text("measurementIdOverride", GA4_ID), {"type": "LIST", "key": "eventSettingsTable", "list": rows}], "101"),
     # Clarity waits for analytics consent, so a visitor who rejects is not recorded.
-    tag("3", "Microsoft Clarity", "html", [text("html", clarity), flag("supportDocumentWrite", "false")], [ALL_PAGES, "103"], "ONCE_PER_LOAD", "analytics_storage"),
+    tag("3", "Microsoft Clarity", "html", [text("html", clarity), flag("supportDocumentWrite", "false")], [ALL_PAGES, "103"], "ONCE_PER_EVENT", "analytics_storage"),
     tag("4", "Clarity - conversion tags", "html", [text("html", clarity_event), flag("supportDocumentWrite", "false")], "102", needs="analytics_storage"),
     # Sends what is typed into forms, so it waits for advertising consent.
-    tag("5", "AdsAssist pixel", "html", [text("html", adsassist), flag("supportDocumentWrite", "false")], [ALL_PAGES, "103"], "ONCE_PER_LOAD", "ad_storage"),
-    tag("6", "Meta Pixel", "html", [text("html", meta), flag("supportDocumentWrite", "false")], [ALL_PAGES, "103"], "ONCE_PER_LOAD", "ad_storage"),
+    tag("5", "AdsAssist pixel", "html", [text("html", adsassist), flag("supportDocumentWrite", "false")], [ALL_PAGES, "103"], "ONCE_PER_EVENT", "ad_storage"),
+    tag("6", "Meta Pixel", "html", [text("html", meta), flag("supportDocumentWrite", "false")], [ALL_PAGES, "103"], "ONCE_PER_EVENT", "ad_storage"),
     tag("7", "Meta Pixel - Lead", "html", [text("html", meta_lead), flag("supportDocumentWrite", "false")], "104", needs="ad_storage"),
 ]
 

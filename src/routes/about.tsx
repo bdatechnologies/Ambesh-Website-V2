@@ -5,7 +5,7 @@ import { Monogram } from "@/components/Monogram";
 import { AboutLogo } from "@/components/AboutLogos";
 import { GridPulse } from "@/components/GridPulse";
 import { BeliefLogo } from "@/components/BeliefLogos";
-import { buildMeta, jsonLd, breadcrumbSchema } from "@/lib/seo";
+import { buildMeta, jsonLd, breadcrumbSchema, SITE_URL, PERSON_ID, WEBSITE_ID } from "@/lib/seo";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
@@ -33,6 +33,15 @@ export const Route = createFileRoute("/about")({
     return {
       ...m,
       scripts: [
+        jsonLd({
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          "@id": `${SITE_URL}/about#profile`,
+          url: `${SITE_URL}/about`,
+          isPartOf: { "@id": WEBSITE_ID },
+          // The Person is described once, site-wide, in lib/seo.ts.
+          mainEntity: { "@id": PERSON_ID },
+        }),
         jsonLd(
           breadcrumbSchema([
             { name: "Home", path: "/" },

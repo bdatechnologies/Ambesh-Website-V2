@@ -60,7 +60,18 @@ const OPT_IN_REGIONS = [
   "IS", "LI", "NO", "GB", "CH",
 ];
 
-const ADS_DENIED = "ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'";
+// The same places recognised in the browser, by timezone, to decide who sees the
+// cookie banner. All of Europe/ is included, so it errs towards asking.
+const OPT_IN_TIMEZONES =
+  /^(Europe\/|Arctic\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)$|Asia\/(Nicosia|Famagusta)$|Africa\/Ceuta$|America\/(Cayenne|Guadeloupe|Martinique|Marigot)$|Indian\/(Reunion|Mayotte)$)/;
+
+/** Whether this visitor must agree before cookies are set. Unknown means yes. */
+export function needsConsent(timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone): boolean {
+  return !timeZone || OPT_IN_TIMEZONES.test(timeZone);
+}
+
+const consentState = (v: "granted" | "denied") =>
+  `analytics_storage:'${v}',ad_storage:'${v}',ad_user_data:'${v}',ad_personalization:'${v}'`;
 
 /**
  * Inline <head> script. Sets Google Consent Mode v2 defaults, applies a saved
@@ -70,8 +81,10 @@ const ADS_DENIED = "ad_storage:'denied',ad_user_data:'denied',ad_personalization
 export const GTM_SCRIPT = `(function(w,d){
 w.dataLayer=w.dataLayer||[];
 function gtag(){w.dataLayer.push(arguments)}
-gtag('consent','default',{analytics_storage:'denied',${ADS_DENIED},region:${JSON.stringify(OPT_IN_REGIONS)}});
-gtag('consent','default',{analytics_storage:'granted',${ADS_DENIED}});
+gtag('consent','default',{${consentState("denied")},region:${JSON.stringify(OPT_IN_REGIONS)}});
+var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+if(!z||${OPT_IN_TIMEZONES}.test(z))gtag('consent','default',{${consentState("denied")}});
+else gtag('consent','default',{${consentState("granted")}});
 try{var c=JSON.parse(w.localStorage.getItem('${CONSENT_KEY}'));
 if(c){var a=c.ads?'granted':'denied';gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied',ad_storage:a,ad_user_data:a,ad_personalization:a})}}catch(e){}
 if(!${LIVE_HOST}.test(w.location.hostname)||/^\\/admin(\\/|$)/.test(w.location.pathname))return;
