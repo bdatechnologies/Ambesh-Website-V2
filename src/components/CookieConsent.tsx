@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { OPEN_CONSENT_EVENT, readConsent, saveConsent, type Consent } from "@/lib/consent";
 import { captureAttribution } from "@/lib/attribution";
@@ -61,63 +61,85 @@ export function CookieConsent() {
       role="dialog"
       aria-labelledby="cookie-title"
       data-lenis-prevent
-      // Above the voice assistant, which sits in the bottom corner.
-      className="fixed inset-x-4 bottom-4 z-[2147483647] max-h-[80vh] max-w-md overflow-y-auto rounded-3xl border border-rule bg-canvas p-6 shadow-lift md:left-6 md:right-auto md:bottom-6"
+      // A bar along the bottom, above the voice assistant in the corner.
+      className="fixed inset-x-0 bottom-0 z-[2147483647] max-h-[80vh] overflow-y-auto border-t border-rule bg-canvas shadow-lift"
     >
-      <h2 id="cookie-title" className="font-display text-lg font-bold tracking-tight text-ink">
-        Your cookie choices
-      </h2>
-      <p className="mt-2 text-sm text-ink-muted">
-        We use cookies to see how the site is used and, if you allow it, to measure our ads. See our{" "}
-        <Link to="/privacy" className="underline">
-          Privacy Policy
-        </Link>
-        .
-      </p>
-
-      {choosing && (
-        <div className="mt-4 space-y-3 text-sm text-ink">
-          {(
-            [
-              ["analytics", "Analytics", "Visits, clicks and session replays."],
-              ["ads", "Advertising", "Ad measurement and follow-up, including details you type into our forms."],
-            ] as const
-          ).map(([key, label, note]) => (
-            <label key={key} className="flex items-start gap-3">
-              <input
-                type="checkbox"
-                className="mt-1 h-4 w-4"
-                checked={draft[key]}
-                onChange={(e) => setDraft({ ...draft, [key]: e.target.checked })}
-              />
-              <span>
-                <span className="font-semibold">{label}</span>
-                <span className="block text-ink-muted">{note}</span>
-              </span>
-            </label>
-          ))}
+      <div className="container-edit py-4">
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <h2 id="cookie-title" className="font-display text-base font-bold tracking-tight text-ink">
+              Your cookie choices
+            </h2>
+            <p className="mt-1 text-sm text-ink-muted">
+              We use cookies to see how the site is used and, if you allow it, to measure our ads. See our{" "}
+              <Link to="/privacy" className="underline">
+                Privacy Policy
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            {!choosing && (
+              <button type="button" onClick={() => setChoosing(true)} className={secondary}>
+                Preferences
+              </button>
+            )}
+            <button type="button" onClick={() => decide({ analytics: false, ads: false })} className={secondary}>
+              Reject all
+            </button>
+            <button
+              type="button"
+              onClick={() => decide({ analytics: true, ads: true })}
+              className="btn-premium inline-flex h-12 items-center justify-center rounded-full px-8 text-sm font-semibold"
+            >
+              Accept all
+            </button>
+          </div>
         </div>
-      )}
 
-      <div className="mt-5 grid grid-cols-2 gap-3">
-        <button
-          type="button"
-          onClick={() => decide({ analytics: true, ads: true })}
-          className="btn-premium inline-flex h-12 items-center justify-center rounded-full px-6 text-sm font-semibold"
-        >
-          Accept all
-        </button>
-        <button type="button" onClick={() => decide({ analytics: false, ads: false })} className={secondary}>
-          Reject all
-        </button>
-        <button
-          type="button"
-          onClick={() => (choosing ? decide(draft) : setChoosing(true))}
-          className={`${secondary} col-span-2`}
-        >
-          {choosing ? "Save my choices" : "Choose"}
-        </button>
+        {choosing && (
+          <div className="mt-4 divide-y divide-rule border-t border-rule text-sm text-ink">
+            <Category title="Strictly necessary" detail="Remembers your cookie choice and keeps the site working.">
+              <span className="eyebrow eyebrow-blue">Always active</span>
+            </Category>
+            {(
+              [
+                ["analytics", "Performance", "Google Analytics and Microsoft Clarity: visits, clicks and session replays."],
+                ["ads", "Targeting", "Meta Pixel and AdsAssist: ad measurement and follow-up, including details you type into our forms."],
+              ] as const
+            ).map(([key, title, detail]) => (
+              <Category key={key} title={`${title} cookies`} detail={detail}>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  aria-label={`${title} cookies`}
+                  className="h-5 w-5"
+                  checked={draft[key]}
+                  onChange={(e) => setDraft({ ...draft, [key]: e.target.checked })}
+                />
+              </Category>
+            ))}
+            <div className="flex justify-end pt-3">
+              <button type="button" onClick={() => decide(draft)} className={secondary}>
+                Save my preferences
+              </button>
+            </div>
+          </div>
+        )}
       </div>
+    </div>
+  );
+}
+
+/** One row of the preferences list: a title that opens its description, and its control. */
+function Category({ title, detail, children }: { title: string; detail: string; children: ReactNode }) {
+  return (
+    <div className="flex items-start justify-between gap-4 py-3">
+      <details className="flex-1">
+        <summary className="cursor-pointer font-semibold">{title}</summary>
+        <p className="mt-1 text-ink-muted">{detail}</p>
+      </details>
+      {children}
     </div>
   );
 }
