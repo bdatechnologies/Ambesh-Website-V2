@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { contactClickEvent, GTM_SCRIPT } from "./analytics.ts";
+import { contactClickEvent, GTM_SCRIPT, linkEvents, redact, safeDestination, pageType } from "./analytics.ts";
 
 test("contact links map to their events", () => {
   assert.equal(contactClickEvent("https://wa.me/918929465115?text=Hi"), "whatsapp_click");
@@ -28,4 +28,20 @@ test("the container loads on the live site only, never in admin", () => {
   assert.equal(loadedScripts("localhost", "/").length, 0);
   assert.equal(loadedScripts("preview.vercel.app", "/").length, 0);
   assert.equal(loadedScripts("ambesh.com", "/admin/pages").length, 0);
+});
+
+test("call-to-action links map to their named events", () => {
+  assert.deepEqual(linkEvents("/contact?service=training", "Book training"), ["training_enquiry_click"]);
+  assert.deepEqual(linkEvents("/contact?service=strategy", "Work with me"), ["book_call_click"]);
+  assert.deepEqual(linkEvents("https://www.linkedin.com/in/x", ""), ["social_click"]);
+  assert.deepEqual(linkEvents("/book", "The book"), ["book_click"]);
+  assert.deepEqual(linkEvents("/bookings", ""), []);
+});
+
+test("link text and destinations carry no contact details", () => {
+  assert.equal(redact("Email  hello@ambesh.com or +91 89294 65115"), "Email [email] or [phone]");
+  assert.equal(safeDestination("mailto:hello@ambesh.com?body=x"), "mailto:");
+  assert.equal(safeDestination("https://wa.me/918929465115?text=Hi"), "https://wa.me/[phone]");
+  assert.equal(pageType("/"), "homepage");
+  assert.equal(pageType("/work/acme"), "work_detail");
 });

@@ -1,0 +1,70 @@
+"""Builds the Tag Manager import file for one website.
+
+Usage: python3 make-gtm-container.py > gtm-container.json
+Import it in Tag Manager (Admin > Import container > Overwrite), then publish.
+To reuse on another site, change the IDs below.
+"""
+import json
+
+ACCOUNT, CONTAINER, PUBLIC_ID, SITE = "6324380702", "235438331", "GTM-5HMW8Q3H", "www.ambesh.com"
+GA4_ID, CLARITY_ID = "G-EVW4V6R9VY", "1016z6u7nmv"
+
+# Must match PARAM_KEYS and AnalyticsEvent in src/lib/analytics.ts.
+PARAMS = ["cta_id", "cta_text", "cta_location", "destination_url", "page_type", "service_type",
+          "lead_type", "form_id", "percent", "seconds", "section_name", "website_id"]
+EVENTS = ["generate_lead", "newsletter_subscribe", "lead_magnet_download", "cta_click",
+          "book_call_click", "ai_audit_click", "training_enquiry_click", "speaking_enquiry_click",
+          "whatsapp_click", "phone_click", "email_click", "social_click", "book_click", "form_view",
+          "form_start", "form_error", "form_submit_attempt", "form_abandon", "scroll_depth",
+          "engaged_visitor", "section_view", "testimonial_view", "case_study_view", "page_not_found"]
+CONVERSIONS = ["generate_lead", "newsletter_subscribe", "lead_magnet_download", "whatsapp_click"]
+
+base = {"accountId": ACCOUNT, "containerId": CONTAINER}
+text = lambda k, v: {"type": "TEMPLATE", "key": k, "value": v}
+flag = lambda k, v: {"type": "BOOLEAN", "key": k, "value": v}
+INIT, ALL_PAGES = "2147479573", "2147479553"
+
+
+def trigger(i, name, events):
+    match = {"type": "MATCH_REGEX", "parameter": [text("arg0", "{{_event}}"), text("arg1", "^(%s)$" % "|".join(events))]}
+    return {**base, "triggerId": i, "name": name, "type": "CUSTOM_EVENT", "customEventFilter": [match]}
+
+
+def variable(i, key):
+    return {**base, "variableId": str(200 + i), "name": "DLV - " + key, "type": "v", "parameter": [
+        {"type": "INTEGER", "key": "dataLayerVersion", "value": "2"}, flag("setDefaultValue", "false"), text("name", key)]}
+
+
+def tag(i, name, kind, params, firing, once="ONCE_PER_EVENT", needs=None):
+    t = {**base, "tagId": i, "name": name, "type": kind, "parameter": params, "firingTriggerId": firing if isinstance(firing, list) else [firing], "tagFiringOption": once}
+    if needs:
+        t["consentSettings"] = {"consentStatus": "NEEDED", "consentType": {"type": "LIST", "list": [{"type": "TEMPLATE", "value": needs}]}}
+    return t
+
+
+rows = [{"type": "MAP", "map": [text("parameter", k), text("parameterValue", "{{DLV - %s}}" % k)]} for k in PARAMS]
+clarity = '''<script type="text/javascript">
+(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","%s");
+</script>''' % CLARITY_ID
+clarity_event = '<script>window.clarity&&window.clarity("event",{{Event}});</script>'
+
+tags = [
+    tag("1", "Google tag - GA4", "googtag", [text("tagId", GA4_ID)], INIT),
+    tag("2", "GA4 - site events", "gaawe", [flag("sendEcommerceData", "false"), text("eventName", "{{Event}}"),
+        text("measurementIdOverride", GA4_ID), {"type": "LIST", "key": "eventSettingsTable", "list": rows}], "101"),
+    # Clarity waits for analytics consent, so a visitor who rejects is not recorded.
+    tag("3", "Microsoft Clarity", "html", [text("html", clarity), flag("supportDocumentWrite", "false")], [ALL_PAGES, "103"], "ONCE_PER_LOAD", "analytics_storage"),
+    tag("4", "Clarity - conversion tags", "html", [text("html", clarity_event), flag("supportDocumentWrite", "false")], "102", needs="analytics_storage"),
+]
+
+version = {"path": f"accounts/{ACCOUNT}/containers/{CONTAINER}/versions/0", **base, "containerVersionId": "0",
+    "container": {"path": f"accounts/{ACCOUNT}/containers/{CONTAINER}", **base, "name": SITE, "publicId": PUBLIC_ID, "usageContext": ["WEB"]},
+    "tag": tags,
+    "trigger": [trigger("101", "Site events", EVENTS), trigger("102", "Conversion events", CONVERSIONS),
+                # So Clarity also starts when a visitor accepts after the page has loaded.
+                trigger("103", "Consent changed", ["consent_update"])],
+    "variable": [variable(i, k) for i, k in enumerate(PARAMS)],
+    "builtInVariable": [{**base, "type": "EVENT", "name": "Event"}]}
+print(json.dumps({"exportFormatVersion": 2, "exportTime": "2026-12-30 00:00:00", "containerVersion": version}, indent=2))

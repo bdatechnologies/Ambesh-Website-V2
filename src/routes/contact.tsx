@@ -15,6 +15,7 @@ import { whatsappUrl, WA_MESSAGES } from "@/lib/wa";
 import { submitLeadToGHL } from "@/lib/ghl";
 import { getAttribution } from "@/lib/attribution";
 import { trackEvent } from "@/lib/analytics";
+import { formSucceeded } from "@/lib/page-tracking";
 import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_CONTACT_CONTENT } from "@/lib/cms-defaults";
@@ -193,12 +194,17 @@ function ContactPage() {
         });
         // Counted only once the CRM has accepted it. The type is a fixed label, never typed text.
         if (result?.success) {
+          formSucceeded("contact");
           trackEvent("generate_lead", {
+            form_id: "contact",
             lead_type: isPodcast ? "podcast" : service in SERVICE_LABELS ? service : "general",
           });
+        } else {
+          trackEvent("form_error", { form_id: "contact" });
         }
       }
     } catch (error) {
+      trackEvent("form_error", { form_id: "contact" });
       console.warn("GHL sync notice:", error);
     }
 
@@ -244,6 +250,7 @@ function ContactPage() {
           <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-14">
             <Reveal>
               <form method="post"
+                data-form-id="contact"
                 onSubmit={onSubmit}
                 className="rounded-3xl border border-rule bg-canvas p-5 shadow-lift md:p-8"
               >

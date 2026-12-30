@@ -1,3 +1,4 @@
+import { formSucceeded } from "@/lib/page-tracking";
 import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Play, Star, User } from "lucide-react";
@@ -367,8 +368,11 @@ function PodcastPage() {
                 </p>
               </div>
               <form method="post"
+                data-form-id="podcast_updates"
                 onSubmit={(e) => {
                   e.preventDefault();
+                  // Opens the visitor's email app; there is no confirmation to count.
+                  formSucceeded("podcast_updates");
                   const email = (new FormData(e.currentTarget).get("email") as string) || "";
                   window.location.href = `mailto:hello@ambesh.com?subject=Subscribe%20to%20podcast%20updates&body=Subscribe%20${encodeURIComponent(email)}`;
                 }}

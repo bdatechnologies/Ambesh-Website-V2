@@ -8,12 +8,17 @@
 // 2. Outgoing: links to Ambesh's own ventures get utm_source=ambesh.com so
 //    those sites' analytics credit traffic sent from here.
 
+import { CONSENT_KEY } from "./analytics.ts";
+
 export type Touch = {
   source: string;
   medium: string;
   campaign?: string;
   term?: string;
   content?: string;
+  id?: string;
+  gclid?: string;
+  fbclid?: string;
   landingPage: string;
   referrer?: string;
   at: string;
@@ -21,7 +26,7 @@ export type Touch = {
 
 export type Attribution = { first?: Touch; last?: Touch };
 
-const UTM_KEYS = ["source", "medium", "campaign", "term", "content"] as const;
+const UTM_KEYS = ["source", "medium", "campaign", "term", "content", "id"] as const;
 const MAX_LEN = 150;
 
 const clean = (v: string | null | undefined) => {
@@ -87,6 +92,11 @@ export function resolveTouch(href: string, referrer: string, ownHost: string, no
   const external = refHost && refHost !== own && !refHost.endsWith(`.${own}`) ? referrer.slice(0, MAX_LEN) : undefined;
   const at = now.toISOString();
   const p = url.searchParams;
+  const clickIds: Pick<Touch, "gclid" | "fbclid"> = {};
+  for (const k of ["gclid", "fbclid"] as const) {
+    const v = clean(p.get(k));
+    if (v) clickIds[k] = v;
+  }
 
   const utm: Partial<Record<(typeof UTM_KEYS)[number], string>> = {};
   for (const k of UTM_KEYS) {
@@ -100,16 +110,18 @@ export function resolveTouch(href: string, referrer: string, ownHost: string, no
       campaign: utm.campaign,
       term: utm.term,
       content: utm.content,
+      ...(utm.id ? { id: utm.id } : {}),
+      ...clickIds,
       landingPage,
       referrer: external,
       at,
     };
   }
 
-  if (p.get("gclid") || p.get("gbraid") || p.get("wbraid")) return { source: "google", medium: "cpc", landingPage, referrer: external, at };
+  if (p.get("gclid") || p.get("gbraid") || p.get("wbraid")) return { source: "google", medium: "cpc", ...clickIds, landingPage, referrer: external, at };
   if (p.get("msclkid")) return { source: "bing", medium: "cpc", landingPage, referrer: external, at };
   if (p.get("li_fat_id")) return { source: "linkedin", medium: "paid-social", landingPage, referrer: external, at };
-  if (p.get("fbclid")) return { source: "facebook", medium: "social", landingPage, referrer: external, at };
+  if (p.get("fbclid")) return { source: "facebook", medium: "social", ...clickIds, landingPage, referrer: external, at };
 
   if (external) {
     const host = hostOf(external);
@@ -135,6 +147,9 @@ export function describeAttribution(a: Attribution | undefined): string[] {
       t.campaign ? `  Campaign: ${t.campaign}` : "",
       t.content ? `  Content: ${t.content}` : "",
       t.term ? `  Term: ${t.term}` : "",
+      t.id ? `  Campaign ID: ${t.id}` : "",
+      t.gclid ? `  gclid: ${t.gclid}` : "",
+      t.fbclid ? `  fbclid: ${t.fbclid}` : "",
       `  Landing page: ${t.landingPage}`,
       t.referrer ? `  Referrer: ${t.referrer}` : "",
       `  When: ${t.at}`,
@@ -161,6 +176,9 @@ export function sanitizeAttribution(input: unknown): Attribution | undefined {
       campaign: s("campaign"),
       term: s("term"),
       content: s("content"),
+      id: s("id"),
+      gclid: s("gclid"),
+      fbclid: s("fbclid"),
       landingPage: s("landingPage") ?? "/",
       referrer: s("referrer"),
       at: s("at") ?? "",
@@ -217,13 +235,28 @@ function read(key: string): Touch | undefined {
 export function captureAttribution(): void {
   if (typeof window === "undefined") return;
   try {
+    // A visitor who rejected analytics is not remembered. In Europe, where
+    // consent comes first, nothing is stored until they have chosen.
+    const choice = JSON.parse(localStorage.getItem(CONSENT_KEY) ?? "null");
+    if (choice?.analytics === false) {
+      localStorage.removeItem(FIRST_KEY);
+      localStorage.removeItem(LAST_KEY);
+      return;
+    }
+    if (!choice && Intl.DateTimeFormat().resolvedOptions().timeZone?.startsWith("Europe/")) return;
     const prev: Attribution = { first: read(FIRST_KEY), last: read(LAST_KEY) };
     const { href, hostname, pathname, search } = window.location;
     const touch = resolveTouch(href, document.referrer, hostname);
     const direct: Touch = { source: "(direct)", medium: "(none)", landingPage: pathname + search, at: new Date().toISOString() };
     const next = mergeAttribution(prev, touch, direct);
-    if (next.first && next.first !== prev.first) localStorage.setItem(FIRST_KEY, JSON.stringify(next.first));
-    if (next.last && next.last !== prev.last) localStorage.setItem(LAST_KEY, JSON.stringify(next.last));
+    // Ad click identifiers are dropped if advertising was rejected.
+    const save = (key: string, t: Touch | undefined) => {
+      if (!t) return;
+      const kept = choice?.ads === false ? { ...t, gclid: undefined, fbclid: undefined } : t;
+      localStorage.setItem(key, JSON.stringify(kept));
+    };
+    save(FIRST_KEY, next.first);
+    save(LAST_KEY, next.last);
   } catch {
     // Storage blocked (private mode, strict settings): attribution is best effort.
   }

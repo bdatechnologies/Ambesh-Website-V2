@@ -135,10 +135,15 @@ function PrivacyPage() {
             </p>
             <p>
               These tools set cookies such as _ga (Google Analytics) and _clck and _clsk (Clarity).
-              For visitors in the European Economic Area, the United Kingdom and Switzerland,
-              analytics cookies are switched off. The website also keeps a note in your browser&apos;s
-              local storage of how you first and last found us, and includes it when you submit a
-              form.
+              You choose whether to allow analytics and advertising cookies in the cookie banner,
+              and can change your choice at any time under &quot;Cookie settings&quot; at the foot of
+              any page. Visitors in the European Economic Area, the United Kingdom and Switzerland
+              have analytics cookies off until they allow them. Elsewhere they are on unless you
+              reject them. Advertising cookies are off until you allow them. Unless you reject
+              analytics, the website also keeps a note in your browser&apos;s local storage of how you
+              first and last found us, and includes it when you submit a form. In Europe nothing is
+              noted until you have chosen. If you reject advertising cookies, ad click identifiers are
+              left out.
             </p>
             <p>
               You can block or delete cookies in your browser settings. See how{" "}

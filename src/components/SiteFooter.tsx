@@ -1,3 +1,4 @@
+import { openCookieSettings } from "@/lib/consent";
 import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Linkedin, Twitter, Youtube } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
@@ -172,6 +173,10 @@ export function SiteFooter() {
                 <Link to="/terms" className="transition-colors hover:text-ink">
                   Terms
                 </Link>
+                <span aria-hidden> · </span>
+                <button type="button" onClick={openCookieSettings} className="transition-colors hover:text-ink">
+                  Cookie settings
+                </button>
               </p>
             </div>
           </div>

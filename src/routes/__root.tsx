@@ -13,7 +13,9 @@ import { enhanceElevenLabsAnimations, updateElevenLabsOrbTheme } from "@/lib/ele
 import { setupElevenLabsCollapse } from "@/lib/elevenLabsCollapse";
 import { captureAttribution, installVentureLinkTagging } from "@/lib/attribution";
 import { StarSymbol } from "@/components/StarIcon";
-import { GTM_ID, GTM_SCRIPT, installContactClickTracking } from "@/lib/analytics";
+import { GTM_ID, GTM_SCRIPT, installClickTracking, trackEvent } from "@/lib/analytics";
+import { trackPage } from "@/lib/page-tracking";
+import { CookieConsent } from "@/components/CookieConsent";
 
 import appCss from "../styles.css?url";
 
@@ -41,6 +43,7 @@ const FONT_SWAP_SCRIPT = `(function(){var l=document.getElementById("google-font
 const WIDGET_LOADER_SCRIPT = `(function(){var done=false,ev=["pointerdown","keydown","touchstart","scroll","mousemove"];function load(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,load,{passive:true})});var s=document.createElement("script");s.src="https://unpkg.com/@elevenlabs/convai-widget-embed";s.async=true;document.head.appendChild(s)}ev.forEach(function(e){addEventListener(e,load,{passive:true,once:true})});addEventListener("load",function(){setTimeout(load,8000)})})();`;
 
 function NotFoundComponent() {
+  useEffect(() => trackEvent("page_not_found"), []);
   return (
     <div className="flex min-h-screen items-center justify-center bg-canvas px-4">
       <div className="max-w-md text-center">
@@ -215,7 +218,8 @@ function RootComponent() {
     }
   }, [location.pathname, displayPath]);
 
-  useEffect(() => installContactClickTracking(), []);
+  useEffect(() => installClickTracking(), []);
+  useEffect(() => trackPage(location.pathname), [location.pathname]);
 
   // Remember where the visitor came from (UTMs / referrer) and tag links to
   // Ambesh's ventures with ambesh.com UTMs.
@@ -351,6 +355,7 @@ function RootComponent() {
         </FrozenRoute>
       </main>
       <SiteFooter />
+      <CookieConsent />
       {/* COMMENTED OUT: sticky "Free 30-minute strategy call" bar. Ask to add it back.
       <StickyCTABar />
       */}
