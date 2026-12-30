@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { OPEN_CONSENT_EVENT, readConsent, saveConsent, type Consent } from "@/lib/consent";
 import { captureAttribution } from "@/lib/attribution";
+import { clearAdsassistStorage } from "@/lib/adsassist";
 
 const secondary =
   "inline-flex h-12 items-center justify-center rounded-full border border-rule px-6 text-sm font-semibold text-ink transition hover:bg-sand";
@@ -27,6 +28,8 @@ export function CookieConsent() {
 
   useEffect(() => {
     if (!readConsent()) setOpen(true);
+    // The pixel writes once more while a page is being left, so clear again.
+    if (readConsent()?.ads === false) clearAdsassistStorage();
     const reopen = () => {
       opener.current = document.activeElement as HTMLElement | null;
       setDraft(readConsent() ?? { analytics: false, ads: false });
@@ -74,7 +77,7 @@ export function CookieConsent() {
           {(
             [
               ["analytics", "Analytics", "Visits, clicks and session replays."],
-              ["ads", "Advertising", "Ad measurement and remarketing."],
+              ["ads", "Advertising", "Ad measurement and follow-up, including details you type into our forms."],
             ] as const
           ).map(([key, label, note]) => (
             <label key={key} className="flex items-start gap-3">

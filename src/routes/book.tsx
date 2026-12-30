@@ -10,6 +10,7 @@ import { submitLeadToGHL } from "@/lib/ghl";
 import { getAttribution } from "@/lib/attribution";
 import { trackEvent } from "@/lib/analytics";
 import { formSucceeded } from "@/lib/page-tracking";
+import { adsassistLead } from "@/lib/adsassist";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
@@ -178,6 +179,7 @@ function BookPage() {
         });
         if (result?.success) {
           formSucceeded("book_chapter");
+          adsassistLead({ email });
           trackEvent("lead_magnet_download", { form_id: "book_chapter" });
         } else {
           trackEvent("form_error", { form_id: "book_chapter" });
@@ -499,7 +501,7 @@ function BookPage() {
                     <BookOpen className="h-4 w-4" /> {chapterCta.training_link_text}
                   </Link>
                 </div>
-                <form method="post" data-form-id="book_chapter" onSubmit={onChapterSubmit} className="flex flex-col gap-3 sm:flex-row">
+                <form method="post" data-form-id="book_chapter" data-adsassist-manual onSubmit={onChapterSubmit} className="flex flex-col gap-3 sm:flex-row">
                   <input
                     type="email"
                     name="email"

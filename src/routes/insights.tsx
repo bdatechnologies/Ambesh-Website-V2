@@ -24,6 +24,7 @@ import { submitLeadToGHL } from "@/lib/ghl";
 import { getAttribution } from "@/lib/attribution";
 import { trackEvent } from "@/lib/analytics";
 import { formSucceeded } from "@/lib/page-tracking";
+import { adsassistLead } from "@/lib/adsassist";
 
 export const Route = createFileRoute("/insights")({
   loader: async () => {
@@ -236,6 +237,7 @@ function InsightsPage() {
         });
         if (result?.success) {
           formSucceeded("newsletter_insights");
+          adsassistLead({ email });
           trackEvent("newsletter_subscribe", { form_id: "newsletter_insights" });
         } else {
           trackEvent("form_error", { form_id: "newsletter_insights" });
@@ -439,7 +441,7 @@ function InsightsPage() {
                 </p>
               ) : (
                 <form method="post"
-                  data-form-id="newsletter_insights"
+                  data-form-id="newsletter_insights" data-adsassist-manual
                   onSubmit={onNewsletterSubmit}
                   className="mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row"
                 >

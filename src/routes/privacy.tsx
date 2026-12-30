@@ -146,6 +146,13 @@ function PrivacyPage() {
               left out.
             </p>
             <p>
+              If you allow advertising cookies, we also use AdsAssist, our group&apos;s ad and lead
+              tracking service. It records pages viewed, clicks, the ad or link that brought you and
+              what you type into our forms, including your name, email address, phone number and
+              message, even if you do not send the form. It sets the _aa_did, _aa_attr and
+              _aa_consent cookies. It does not load unless you allow advertising.
+            </p>
+            <p>
               You can block or delete cookies in your browser settings. See how{" "}
               <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="underline">
                 Google

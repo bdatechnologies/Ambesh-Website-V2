@@ -3,6 +3,7 @@
 // applied by the inline script in analytics.ts before the container loads.
 
 import { CONSENT_KEY } from "./analytics";
+import { stopAdsassist } from "./adsassist";
 
 export type Consent = { analytics: boolean; ads: boolean };
 
@@ -39,6 +40,7 @@ export function saveConsent(choice: Consent): void {
   });
   w.dataLayer.push({ event: "consent_update" });
   if (!choice.analytics) withdrawAnalytics();
+  if (!choice.ads) stopAdsassist();
 }
 
 // Consent Mode stops new collection; this also ends a session replay that is

@@ -319,6 +319,42 @@
             ]
           }
         }
+      },
+      {
+        "accountId": "6324380702",
+        "containerId": "235438331",
+        "tagId": "5",
+        "name": "AdsAssist pixel",
+        "type": "html",
+        "parameter": [
+          {
+            "type": "TEMPLATE",
+            "key": "html",
+            "value": "<script>\n(function(){var s=document.createElement(\"script\");s.async=true;\ns.src=\"https://api.adsassist.in/pixel.js?key=aa_l4_IwcpExlLt-OpoB6gm5j3lcnMPw7Yv\";\ns.onload=function(){window.adsassist&&window.adsassist.consent(true)};\ndocument.head.appendChild(s)})();\n</script>"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "supportDocumentWrite",
+            "value": "false"
+          }
+        ],
+        "firingTriggerId": [
+          "2147479553",
+          "103"
+        ],
+        "tagFiringOption": "ONCE_PER_LOAD",
+        "consentSettings": {
+          "consentStatus": "NEEDED",
+          "consentType": {
+            "type": "LIST",
+            "list": [
+              {
+                "type": "TEMPLATE",
+                "value": "ad_storage"
+              }
+            ]
+          }
+        }
       }
     ],
     "trigger": [

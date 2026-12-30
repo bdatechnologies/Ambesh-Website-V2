@@ -19,9 +19,10 @@ GA4 measures page views, sessions, first visits, outbound clicks, downloads and 
 - Search Console domain property `ambesh.com`
 
 ## Not connected yet
-Meta Pixel and Conversions API, AdsAssist pixel, ProspectFlow CRM events (`lead_qualified`, `meeting_attended`, `deal_won`), booking and payment events (the site has neither), video events (the site has no player).
+Meta Pixel and Conversions API, ProspectFlow CRM events (`lead_qualified`, `meeting_attended`, `deal_won`), booking and payment events (the site has neither), video events (the site has no player).
 
-The AdsAssist pixel records what visitors type into forms, before they submit. Load it only after advertising consent, with "require consent" on for its site key.
+## AdsAssist pixel
+Tag Manager loads it only after advertising consent, because it sends what visitors type into forms before they submit. Its server setting "require consent" is off for this site key; turning it on is a second safeguard, because the tag and the site already call `adsassist.consent`. Forms marked `data-adsassist-manual` report a lead only after the CRM accepts it.
 
 ## QA checklist
 1. Open the site with a test UTM link, visit a service page, click a call-to-action.

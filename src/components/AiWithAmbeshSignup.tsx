@@ -8,6 +8,7 @@ import { submitLeadToGHL } from "@/lib/ghl";
 import { getAttribution } from "@/lib/attribution";
 import { trackEvent } from "@/lib/analytics";
 import { formSucceeded } from "@/lib/page-tracking";
+import { adsassistLead } from "@/lib/adsassist";
 import type { Testimonial } from "@/lib/testimonials";
 
 // A newsletter reader's note shown beside the signup form.
@@ -67,6 +68,7 @@ export function AiWithAmbeshSignup() {
       if (result && result.success) {
         setStatus("success");
         formSucceeded("newsletter_home");
+        adsassistLead({ name, email });
         trackEvent("newsletter_subscribe", { form_id: "newsletter_home" });
         form.reset();
       } else {
@@ -137,7 +139,7 @@ export function AiWithAmbeshSignup() {
                   You're in. Check your inbox for what's next.
                 </p>
               ) : (
-                <form method="post" data-form-id="newsletter_home" onSubmit={onSubmit}>
+                <form method="post" data-form-id="newsletter_home" data-adsassist-manual onSubmit={onSubmit}>
                   <div className="grid gap-6 md:grid-cols-2 md:gap-10">
                     <label className="block">
                       <span className="text-sm font-semibold text-ink">Full name</span>

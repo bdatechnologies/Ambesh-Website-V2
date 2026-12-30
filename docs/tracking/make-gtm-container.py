@@ -8,6 +8,7 @@ import json
 
 ACCOUNT, CONTAINER, PUBLIC_ID, SITE = "6324380702", "235438331", "GTM-5HMW8Q3H", "www.ambesh.com"
 GA4_ID, CLARITY_ID = "G-EVW4V6R9VY", "1016z6u7nmv"
+ADSASSIST_KEY = "aa_l4_IwcpExlLt-OpoB6gm5j3lcnMPw7Yv"  # public site key
 
 # Must match PARAM_KEYS and AnalyticsEvent in src/lib/analytics.ts.
 PARAMS = ["cta_id", "cta_text", "cta_location", "destination_url", "page_type", "service_type",
@@ -48,6 +49,13 @@ clarity = '''<script type="text/javascript">
 t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","%s");
 </script>''' % CLARITY_ID
+# The tag only fires with advertising consent, so it can tell the pixel so.
+adsassist = '''<script>
+(function(){var s=document.createElement("script");s.async=true;
+s.src="https://api.adsassist.in/pixel.js?key=%s";
+s.onload=function(){window.adsassist&&window.adsassist.consent(true)};
+document.head.appendChild(s)})();
+</script>''' % ADSASSIST_KEY
 clarity_event = '<script>window.clarity&&window.clarity("event",{{Event}});</script>'
 
 tags = [
@@ -57,6 +65,8 @@ tags = [
     # Clarity waits for analytics consent, so a visitor who rejects is not recorded.
     tag("3", "Microsoft Clarity", "html", [text("html", clarity), flag("supportDocumentWrite", "false")], [ALL_PAGES, "103"], "ONCE_PER_LOAD", "analytics_storage"),
     tag("4", "Clarity - conversion tags", "html", [text("html", clarity_event), flag("supportDocumentWrite", "false")], "102", needs="analytics_storage"),
+    # Sends what is typed into forms, so it waits for advertising consent.
+    tag("5", "AdsAssist pixel", "html", [text("html", adsassist), flag("supportDocumentWrite", "false")], [ALL_PAGES, "103"], "ONCE_PER_LOAD", "ad_storage"),
 ]
 
 version = {"path": f"accounts/{ACCOUNT}/containers/{CONTAINER}/versions/0", **base, "containerVersionId": "0",
