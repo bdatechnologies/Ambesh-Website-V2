@@ -4,7 +4,7 @@ import { Reveal } from "@/components/Reveal";
 import { GridVignetteBackground } from "@/components/ui/vignette-grid-background";
 import { GridPulse } from "@/components/GridPulse";
 import { RichHeading } from "@/components/RichHeading";
-import { submitLeadToGHL } from "@/lib/ghl";
+import { submitLead } from "@/lib/lead";
 import { getAttribution } from "@/lib/attribution";
 import { trackEvent } from "@/lib/analytics";
 import { formSucceeded } from "@/lib/page-tracking";
@@ -56,7 +56,7 @@ export function AiWithAmbeshSignup() {
 
     setStatus("submitting");
     try {
-      const result = await submitLeadToGHL({
+      const result = await submitLead({
         data: {
           name,
           email,

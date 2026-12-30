@@ -79,6 +79,10 @@ function PrivacyPage() {
 
           <Section title={clauses.sec4_title || "4. Sharing and disclosure"}>
             <p>{clauses.sec4_body}</p>
+            <p>
+              Website forms are delivered to us by email through FormSubmit (formsubmit.co), which
+              receives what you enter in order to pass it on.
+            </p>
           </Section>
 
           <Section title={clauses.sec5_title || "5. Data storage and security"}>
