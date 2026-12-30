@@ -153,6 +153,11 @@ function PrivacyPage() {
               _aa_consent cookies. It does not load unless you allow advertising.
             </p>
             <p>
+              If you allow advertising cookies, we also use the Meta Pixel. It tells Meta which pages
+              you view and when you send an enquiry, so we can measure and show our ads on Facebook
+              and Instagram. It sets cookies such as _fbp. We do not pass it what you type.
+            </p>
+            <p>
               You can block or delete cookies in your browser settings. See how{" "}
               <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="underline">
                 Google

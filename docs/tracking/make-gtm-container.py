@@ -9,6 +9,7 @@ import json
 ACCOUNT, CONTAINER, PUBLIC_ID, SITE = "6324380702", "235438331", "GTM-5HMW8Q3H", "www.ambesh.com"
 GA4_ID, CLARITY_ID = "G-EVW4V6R9VY", "1016z6u7nmv"
 ADSASSIST_KEY = "aa_l4_IwcpExlLt-OpoB6gm5j3lcnMPw7Yv"  # public site key
+META_PIXEL_ID = "263180316356883"
 
 # Must match PARAM_KEYS and AnalyticsEvent in src/lib/analytics.ts.
 PARAMS = ["cta_id", "cta_text", "cta_location", "destination_url", "page_type", "service_type",
@@ -56,6 +57,15 @@ s.src="https://api.adsassist.in/pixel.js?key=%s";
 s.onload=function(){window.adsassist&&window.adsassist.consent(true)};
 document.head.appendChild(s)})();
 </script>''' % ADSASSIST_KEY
+# autoConfig off: Meta does not read buttons and page content by itself. No
+# visitor details are passed to init, so advanced matching sends nothing from us.
+meta = '''<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("set","autoConfig",false,"%s");fbq("init","%s");fbq("track","PageView");
+</script>''' % (META_PIXEL_ID, META_PIXEL_ID)
+meta_lead = '<script>window.fbq&&window.fbq("track","Lead");</script>'
 clarity_event = '<script>window.clarity&&window.clarity("event",{{Event}});</script>'
 
 tags = [
@@ -67,6 +77,8 @@ tags = [
     tag("4", "Clarity - conversion tags", "html", [text("html", clarity_event), flag("supportDocumentWrite", "false")], "102", needs="analytics_storage"),
     # Sends what is typed into forms, so it waits for advertising consent.
     tag("5", "AdsAssist pixel", "html", [text("html", adsassist), flag("supportDocumentWrite", "false")], [ALL_PAGES, "103"], "ONCE_PER_LOAD", "ad_storage"),
+    tag("6", "Meta Pixel", "html", [text("html", meta), flag("supportDocumentWrite", "false")], [ALL_PAGES, "103"], "ONCE_PER_LOAD", "ad_storage"),
+    tag("7", "Meta Pixel - Lead", "html", [text("html", meta_lead), flag("supportDocumentWrite", "false")], "104", needs="ad_storage"),
 ]
 
 version = {"path": f"accounts/{ACCOUNT}/containers/{CONTAINER}/versions/0", **base, "containerVersionId": "0",
@@ -74,7 +86,8 @@ version = {"path": f"accounts/{ACCOUNT}/containers/{CONTAINER}/versions/0", **ba
     "tag": tags,
     "trigger": [trigger("101", "Site events", EVENTS), trigger("102", "Conversion events", CONVERSIONS),
                 # So Clarity also starts when a visitor accepts after the page has loaded.
-                trigger("103", "Consent changed", ["consent_update"])],
+                trigger("103", "Consent changed", ["consent_update"]),
+                trigger("104", "Lead accepted", ["generate_lead"])],
     "variable": [variable(i, k) for i, k in enumerate(PARAMS)],
     "builtInVariable": [{**base, "type": "EVENT", "name": "Event"}]}
 print(json.dumps({"exportFormatVersion": 2, "exportTime": "2026-12-30 00:00:00", "containerVersion": version}, indent=2))

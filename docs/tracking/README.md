@@ -19,7 +19,7 @@ GA4 measures page views, sessions, first visits, outbound clicks, downloads and 
 - Search Console domain property `ambesh.com`
 
 ## Not connected yet
-Meta Pixel and Conversions API, ProspectFlow CRM events (`lead_qualified`, `meeting_attended`, `deal_won`), booking and payment events (the site has neither), video events (the site has no player).
+Meta Conversions API (needs a server-side access token), ProspectFlow CRM events (`lead_qualified`, `meeting_attended`, `deal_won`), booking and payment events (the site has neither), video events (the site has no player).
 
 ## AdsAssist pixel
 Tag Manager loads it only after advertising consent, because it sends what visitors type into forms before they submit. Its server setting "require consent" is off for this site key; turning it on is a second safeguard, because the tag and the site already call `adsassist.consent`. Forms marked `data-adsassist-manual` report a lead only after the CRM accepts it.
@@ -30,3 +30,6 @@ Tag Manager loads it only after advertising consent, because it sends what visit
 3. Check the CRM note shows the campaign.
 4. Reject cookies in a new private window and repeat: no `_ga` or `_clck` cookies, no Clarity recording.
 5. Check on mobile and desktop.
+
+## Meta Pixel
+ID 263180316356883, loaded by Tag Manager only after advertising consent. PageView on load and route changes, Lead on `generate_lead`. Automatic configuration is off. Turn off automatic advanced matching in Events Manager as well.
