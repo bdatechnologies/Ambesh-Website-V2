@@ -6,7 +6,7 @@ import { Marquee } from "@/components/Marquee";
 import { Book3D } from "@/components/Book3D";
 import { BookMockup } from "@/components/BookMockup";
 import { buildMeta, jsonLd, breadcrumbSchema, SITE_URL, DEFAULT_OG_IMAGE, PERSON_ID } from "@/lib/seo";
-import { submitLeadToGHL } from "@/lib/ghl";
+import { submitLead } from "@/lib/lead";
 import { getAttribution } from "@/lib/attribution";
 import { trackEvent } from "@/lib/analytics";
 import { formSucceeded } from "@/lib/page-tracking";
@@ -167,8 +167,8 @@ function BookPage() {
     const email = (new FormData(e.currentTarget).get("email") as string) || "";
 
     try {
-      if (typeof submitLeadToGHL === "function") {
-        const result = await submitLeadToGHL({
+      if (typeof submitLead === "function") {
+        const result = await submitLead({
           data: {
             name: email.split("@")[0] || "Book reader",
             email,

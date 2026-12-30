@@ -12,7 +12,7 @@ import {
 import { Reveal } from "@/components/Reveal";
 import { buildMeta, jsonLd, breadcrumbSchema, faqSchema, SITE_URL } from "@/lib/seo";
 import { whatsappUrl, WA_MESSAGES } from "@/lib/wa";
-import { submitLeadToGHL } from "@/lib/ghl";
+import { submitLead } from "@/lib/lead";
 import { getAttribution } from "@/lib/attribution";
 import { trackEvent } from "@/lib/analytics";
 import { formSucceeded } from "@/lib/page-tracking";
@@ -176,8 +176,8 @@ function ContactPage() {
     const field = (key: string) => String(data.get(key) || "");
 
     try {
-      if (typeof submitLeadToGHL === "function") {
-        const result = await submitLeadToGHL({
+      if (typeof submitLead === "function") {
+        const result = await submitLead({
           data: {
             name: field("name"),
             email: field("email"),
@@ -193,7 +193,7 @@ function ContactPage() {
             attribution: getAttribution(),
           },
         });
-        // Counted only once the CRM has accepted it. The type is a fixed label, never typed text.
+        // Counted only once the inbox or the CRM has accepted it. The type is a fixed label, never typed text.
         if (result?.success) {
           formSucceeded("contact");
           adsassistLead({ name: field("name"), email: field("email"), phone: field("phone") });

@@ -20,7 +20,7 @@ import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_INSIGHTS_CONTENT } from "@/lib/cms-defaults";
 import { RichHeading } from "@/components/RichHeading";
-import { submitLeadToGHL } from "@/lib/ghl";
+import { submitLead } from "@/lib/lead";
 import { getAttribution } from "@/lib/attribution";
 import { trackEvent } from "@/lib/analytics";
 import { formSucceeded } from "@/lib/page-tracking";
@@ -225,8 +225,8 @@ function InsightsPage() {
     const email = (new FormData(e.currentTarget).get("email") as string) || "";
 
     try {
-      if (typeof submitLeadToGHL === "function") {
-        const result = await submitLeadToGHL({
+      if (typeof submitLead === "function") {
+        const result = await submitLead({
           data: {
             name: email.split("@")[0] || "Insights Reader",
             email,
