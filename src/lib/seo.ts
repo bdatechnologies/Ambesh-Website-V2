@@ -97,27 +97,34 @@ export const SOCIAL_PROFILES = [
   { label: "X", url: "https://x.com/iambeshtiwari" },
   { label: "Facebook", url: "https://www.facebook.com/ambeshtiwariofficial" },
 ] as const;
-export const BDA_ID = `${SITE_URL}/#bda`;
+export const BDA_ID = "https://bdatechnologies.com/#organization";
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 export const personEntity = {
   "@type": "Person",
   "@id": PERSON_ID,
   name: "Ambesh Kumar Tiwari",
-  alternateName: "Ambesh Tiwari",
+  givenName: "Ambesh",
+  additionalName: "Kumar",
+  familyName: "Tiwari",
+  alternateName: ["Ambesh Tiwari", "Ambesh"],
   url: `${SITE_URL}/`,
-  jobTitle: "AI Educator, Entrepreneur and Author",
+  jobTitle: "Founder and AI Educator",
   description:
-    "AI educator, entrepreneur, author of Accelerate with AI and founder of BDA Technologies.",
+    "Ambesh Kumar Tiwari is an entrepreneur, author of Accelerate with AI, AI educator and founder of BDA Technologies.",
   worksFor: { "@id": BDA_ID },
   nationality: { "@type": "Country", name: "India" },
-  sameAs: SOCIAL_PROFILES.map((s) => s.url),
+  sameAs: [...SOCIAL_PROFILES.map((s) => s.url), "https://topmate.io/ambeshtiwari"],
   knowsAbout: [
-    "Artificial intelligence education",
+    "Artificial Intelligence",
     "Generative AI",
-    "AI adoption",
-    "Workflow automation",
-    "AI-powered product development",
+    "AI Agents",
+    "Business Automation",
+    "Business Operating Systems",
+    "Digital Transformation",
+    "AI Training",
+    "Business Process Automation",
+    "Entrepreneurship",
   ],
 };
 
@@ -130,7 +137,7 @@ export const bdaEntity = {
   "@type": "Organization",
   "@id": BDA_ID,
   name: "BDA Technologies",
-  legalName: "BDA Technologies Pvt. Ltd.",
+  legalName: "BDA Technologies Private Limited",
   url: "https://bdatechnologies.com/",
   founder: { "@id": PERSON_ID },
   foundingDate: "2017",
