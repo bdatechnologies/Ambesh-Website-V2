@@ -81,12 +81,9 @@ export function CookieConsent() {
           <div className="flex shrink-0 flex-wrap gap-3">
             {!choosing && (
               <button type="button" onClick={() => setChoosing(true)} className={secondary}>
-                Preferences
+                Manage preferences
               </button>
             )}
-            <button type="button" onClick={() => decide({ analytics: false, ads: false })} className={secondary}>
-              Reject all
-            </button>
             <button
               type="button"
               onClick={() => decide({ analytics: true, ads: true })}
@@ -119,7 +116,10 @@ export function CookieConsent() {
                 />
               </Category>
             ))}
-            <div className="flex justify-end pt-3">
+            <div className="flex flex-wrap justify-end gap-3 pt-3">
+              <button type="button" onClick={() => decide({ analytics: false, ads: false })} className={secondary}>
+                Reject all
+              </button>
               <button type="button" onClick={() => decide(draft)} className={secondary}>
                 Save my preferences
               </button>
