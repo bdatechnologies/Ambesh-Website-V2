@@ -13,6 +13,7 @@ import { enhanceElevenLabsAnimations, updateElevenLabsOrbTheme } from "@/lib/ele
 import { setupElevenLabsCollapse } from "@/lib/elevenLabsCollapse";
 import { captureAttribution, installVentureLinkTagging } from "@/lib/attribution";
 import { StarSymbol } from "@/components/StarIcon";
+import { GTM_ID, GTM_SCRIPT, installContactClickTracking } from "@/lib/analytics";
 
 import appCss from "../styles.css?url";
 
@@ -142,6 +143,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        {/* Google Tag Manager: Analytics and Clarity are configured inside the container. */}
+        <script dangerouslySetInnerHTML={{ __html: GTM_SCRIPT }} />
         {/* Light mode only: the day/night toggle was removed, so ignore any saved dark preference. */}
         {/* Load the font stylesheet without blocking first paint, then apply it. */}
         <link rel="stylesheet" href={GOOGLE_FONTS_URL} media="print" id="google-fonts" />
@@ -153,6 +156,15 @@ function RootShell({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: WIDGET_LOADER_SCRIPT }} />
       </head>
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            title="Google Tag Manager"
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         <StarSymbol />
         {children}
         <Scripts />
@@ -202,6 +214,8 @@ function RootComponent() {
       return () => clearTimeout(timer);
     }
   }, [location.pathname, displayPath]);
+
+  useEffect(() => installContactClickTracking(), []);
 
   // Remember where the visitor came from (UTMs / referrer) and tag links to
   // Ambesh's ventures with ambesh.com UTMs.
@@ -340,7 +354,7 @@ function RootComponent() {
       {/* COMMENTED OUT: sticky "Free 30-minute strategy call" bar. Ask to add it back.
       <StickyCTABar />
       */}
-      <elevenlabs-convai agent-id="agent_4201m0b292dtf5gvpf96ceb6ztkf"></elevenlabs-convai>
+      <elevenlabs-convai data-clarity-mask="true" agent-id="agent_4201m0b292dtf5gvpf96ceb6ztkf"></elevenlabs-convai>
     </div>
   );
 }

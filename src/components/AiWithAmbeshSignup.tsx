@@ -6,6 +6,7 @@ import { GridPulse } from "@/components/GridPulse";
 import { RichHeading } from "@/components/RichHeading";
 import { submitLeadToGHL } from "@/lib/ghl";
 import { getAttribution } from "@/lib/attribution";
+import { trackEvent } from "@/lib/analytics";
 import type { Testimonial } from "@/lib/testimonials";
 
 // A newsletter reader's note shown beside the signup form.
@@ -64,6 +65,7 @@ export function AiWithAmbeshSignup() {
       });
       if (result && result.success) {
         setStatus("success");
+        trackEvent("newsletter_signup", { form_location: "home" });
         form.reset();
       } else {
         setStatus("error");
@@ -131,7 +133,7 @@ export function AiWithAmbeshSignup() {
                   You're in. Check your inbox for what's next.
                 </p>
               ) : (
-                <form onSubmit={onSubmit}>
+                <form method="post" onSubmit={onSubmit}>
                   <div className="grid gap-6 md:grid-cols-2 md:gap-10">
                     <label className="block">
                       <span className="text-sm font-semibold text-ink">Full name</span>

@@ -123,6 +123,35 @@ function PrivacyPage() {
           <Section title={clauses.sec12_title || "12. Governing law and jurisdiction"}>
             <p>{clauses.sec12_body}</p>
           </Section>
+
+          <Section title="13. Analytics and cookies">
+            <p>
+              We use Google Analytics 4 and Microsoft Clarity, loaded through Google Tag Manager, to
+              understand how this website is used. They record pages viewed, clicks, scrolling,
+              device and browser details, approximate location, the referring site and actions such
+              as sending a form or clicking a WhatsApp or email link. Clarity also produces heatmaps
+              and session replays, with form fields masked. We do not send names, email addresses,
+              phone numbers or message text to Google Analytics.
+            </p>
+            <p>
+              These tools set cookies such as _ga (Google Analytics) and _clck and _clsk (Clarity).
+              For visitors in the European Economic Area, the United Kingdom and Switzerland,
+              analytics cookies are switched off. The website also keeps a note in your browser&apos;s
+              local storage of how you first and last found us, and includes it when you submit a
+              form.
+            </p>
+            <p>
+              You can block or delete cookies in your browser settings. See how{" "}
+              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="underline">
+                Google
+              </a>{" "}
+              and{" "}
+              <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer" className="underline">
+                Microsoft
+              </a>{" "}
+              handle this data.
+            </p>
+          </Section>
         </article>
       </section>
     </div>

@@ -909,7 +909,7 @@ export const EXACT_DEFAULT_PRIVACY_CONTENT = {
   header: {
     eyebrow: "Legal",
     title: "Privacy Policy",
-    last_updated: "April 19, 2026",
+    last_updated: "December 30, 2026",
   },
   intro: {
     intro_text:

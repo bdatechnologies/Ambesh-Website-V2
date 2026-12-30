@@ -485,7 +485,7 @@ function BookPage() {
                     <BookOpen className="h-4 w-4" /> {chapterCta.training_link_text}
                   </Link>
                 </div>
-                <form onSubmit={onChapterSubmit} className="flex flex-col gap-3 sm:flex-row">
+                <form method="post" onSubmit={onChapterSubmit} className="flex flex-col gap-3 sm:flex-row">
                   <input
                     type="email"
                     name="email"

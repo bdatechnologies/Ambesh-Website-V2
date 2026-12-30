@@ -14,6 +14,7 @@ import { buildMeta, jsonLd, breadcrumbSchema, faqSchema, SITE_URL } from "@/lib/
 import { whatsappUrl, WA_MESSAGES } from "@/lib/wa";
 import { submitLeadToGHL } from "@/lib/ghl";
 import { getAttribution } from "@/lib/attribution";
+import { trackEvent } from "@/lib/analytics";
 import { usePageContent } from "@/hooks/use-page-content";
 import { getPageContent } from "@/lib/supabase";
 import { EXACT_DEFAULT_CONTACT_CONTENT } from "@/lib/cms-defaults";
@@ -174,7 +175,7 @@ function ContactPage() {
 
     try {
       if (typeof submitLeadToGHL === "function") {
-        await submitLeadToGHL({
+        const result = await submitLeadToGHL({
           data: {
             name: field("name"),
             email: field("email"),
@@ -190,6 +191,12 @@ function ContactPage() {
             attribution: getAttribution(),
           },
         });
+        // Counted only once the CRM has accepted it. The type is a fixed label, never typed text.
+        if (result?.success) {
+          trackEvent("generate_lead", {
+            lead_type: isPodcast ? "podcast" : service in SERVICE_LABELS ? service : "general",
+          });
+        }
       }
     } catch (error) {
       console.warn("GHL sync notice:", error);
@@ -236,7 +243,7 @@ function ContactPage() {
         <div className="container-edit relative pb-20 -mt-6 md:-mt-12">
           <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-14">
             <Reveal>
-              <form
+              <form method="post"
                 onSubmit={onSubmit}
                 className="rounded-3xl border border-rule bg-canvas p-5 shadow-lift md:p-8"
               >

@@ -366,7 +366,7 @@ function PodcastPage() {
                   journey.
                 </p>
               </div>
-              <form
+              <form method="post"
                 onSubmit={(e) => {
                   e.preventDefault();
                   const email = (new FormData(e.currentTarget).get("email") as string) || "";

@@ -22,6 +22,7 @@ import { EXACT_DEFAULT_INSIGHTS_CONTENT } from "@/lib/cms-defaults";
 import { RichHeading } from "@/components/RichHeading";
 import { submitLeadToGHL } from "@/lib/ghl";
 import { getAttribution } from "@/lib/attribution";
+import { trackEvent } from "@/lib/analytics";
 
 export const Route = createFileRoute("/insights")({
   loader: async () => {
@@ -218,7 +219,7 @@ function InsightsPage() {
 
     try {
       if (typeof submitLeadToGHL === "function") {
-        await submitLeadToGHL({
+        const result = await submitLeadToGHL({
           data: {
             name: email.split("@")[0] || "Insights Reader",
             email,
@@ -227,6 +228,7 @@ function InsightsPage() {
             attribution: getAttribution(),
           },
         });
+        if (result?.success) trackEvent("newsletter_signup", { form_location: "insights" });
       }
     } catch (error) {
       console.warn("GHL sync notice:", error);
@@ -424,7 +426,7 @@ function InsightsPage() {
                   Thank you for subscribing! Check your inbox soon.
                 </p>
               ) : (
-                <form
+                <form method="post"
                   onSubmit={onNewsletterSubmit}
                   className="mx-auto mt-8 flex max-w-lg flex-col gap-3 sm:flex-row"
                 >
