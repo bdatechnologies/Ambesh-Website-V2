@@ -1,5 +1,7 @@
 import { formSucceeded } from "@/lib/page-tracking";
-import { useEffect, useState } from "react";
+import { getAttribution } from "@/lib/attribution";
+import { submitLead } from "@/lib/lead";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Play, Star, User } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
@@ -133,7 +135,34 @@ function PodcastPage() {
     },
   ].map((e) => ({ ...e, link: `https://www.youtube.com/watch?v=${e.id}` }));
 
-  // Dynamic Topics List
+  // Stops a double click sending the request twice.
+  const sending = useRef(false);
+
+  async function onUpdatesSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (sending.current) return;
+    sending.current = true;
+    const email = (new FormData(e.currentTarget).get("email") as string) || "";
+    formSucceeded("podcast_updates");
+
+    try {
+      await submitLead({
+        data: {
+          name: email.split("@")[0] || "Podcast listener",
+          email,
+          serviceLabel: "Podcast updates signup",
+          pageUrl: window.location.href,
+          attribution: getAttribution(),
+        },
+      });
+    } catch (error) {
+      console.warn("Podcast signup was not sent:", error);
+    }
+    sending.current = false;
+
+    window.location.href = `mailto:hello@ambesh.com?subject=Subscribe%20to%20podcast%20updates&body=Subscribe%20${encodeURIComponent(email)}`;
+  }
+
   return (
     <>
       {/* HERO */}
@@ -369,13 +398,7 @@ function PodcastPage() {
               </div>
               <form method="post"
                 data-form-id="podcast_updates"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  // Opens the visitor's email app; there is no confirmation to count.
-                  formSucceeded("podcast_updates");
-                  const email = (new FormData(e.currentTarget).get("email") as string) || "";
-                  window.location.href = `mailto:hello@ambesh.com?subject=Subscribe%20to%20podcast%20updates&body=Subscribe%20${encodeURIComponent(email)}`;
-                }}
+                onSubmit={onUpdatesSubmit}
                 className="flex flex-col gap-3"
               >
                 <input
